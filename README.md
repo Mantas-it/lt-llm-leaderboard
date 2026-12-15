@@ -4,11 +4,11 @@ Scores of 9 open language models on 63 Lithuanian text benchmarks, all run with 
 
 **[Open the interactive leaderboard](https://mantas-it.github.io/lt-llm-leaderboard/)**
 
-This repository holds scores only. The benchmarks belong to their authors; use the links below to get them, and check each one's licence.
+This repository holds scores only. The benchmarks belong to their authors. Use the links below to get them, and check each one's licence.
 
 ## Native Lithuanian benchmarks
 
-Written in Lithuanian, not translated. This is the fairest view of how well a model knows the language. The best score in each row is bold; lower is better for bits per byte.
+Written in Lithuanian, not translated. This is the fairest view of how well a model knows the language. The best score in each row is bold. Lower is better for bits per byte.
 
 | Benchmark | Measure | gemma-3-12b | gemma-2-9b | Llama-3.1-8B | Qwen2.5-7B | gemma-3-4b | Llama-3.2-3B | gemma-2-2b | EuroLLM-1.7B | Llama-3.2-1B |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -148,7 +148,7 @@ Click a topic to open it. Benchmarks that repeat the same questions are only in 
 
 ## How the models were tested
 
-- vLLM 0.35.0, bfloat16, up to 4,096 tokens of context; longer texts were cut.
+- vLLM 0.35.0, bfloat16, up to 4,096 tokens of context. Longer texts were cut.
 
 ## Where to get the benchmarks
 
@@ -157,24 +157,24 @@ Click a topic to open it. Benchmarks that repeat the same questions are only in 
 | Benchmark | Origin | Items | Where it comes from |
 |---|---|---:|---|
 | [EXAMS school history](https://github.com/mhardalov/exams-qa) | Native | 593 | Lithuanian school history exam questions (EXAMS). History only |
-| [INCLUDE exams (not in EXAMS)](https://huggingface.co/datasets/CohereLabs/include-base-44) | Native | 165 | Lithuanian academic and professional exam questions (INCLUDE). Only the 165 questions that are not in EXAMS; the full set has 534 |
+| [INCLUDE exams (not in EXAMS)](https://huggingface.co/datasets/CohereLabs/include-base-44) | Native | 165 | Lithuanian academic and professional exam questions (INCLUDE). Only the 165 questions that are not in EXAMS. The full set has 534 |
 | [MMLU (Neurotechnology)](https://huggingface.co/datasets/neurotechnology/lt_mmlu) | Machine translated | 14,042 | English benchmark translated with GPT-4 by Neurotechnology |
 | [ARC (Neurotechnology)](https://huggingface.co/datasets/neurotechnology/lt_arc) | Machine translated | 3,548 | English benchmark translated with GPT-4 by Neurotechnology |
 | [TruthfulQA (Neurotechnology)](https://huggingface.co/datasets/neurotechnology/lt_thruthful_qa) | Machine translated | 817 | English benchmark translated with GPT-4 by Neurotechnology |
-| [MMLU-Pro (MuBench)](https://huggingface.co/datasets/aialt/MuBench) | Machine translated | 11,350 | English benchmark translated automatically, with automatic checks; people checked a sample in 17 languages |
-| [GPQA (MuBench)](https://huggingface.co/datasets/aialt/MuBench) | Machine translated | 448 | English benchmark translated automatically, with automatic checks; people checked a sample in 17 languages |
-| [BMLAMA facts (MuBench)](https://huggingface.co/datasets/aialt/MuBench) | Machine translated | 6,016 | English benchmark translated automatically, with automatic checks; people checked a sample in 17 languages |
-| [Lithuanian History](https://github.com/OpenBabylon/NoDaLiDa2025-LT-History-Eval) | Native | 593 | The same 593 questions as EXAMS school history. Duplicate; do not count twice |
-| [INCLUDE exams (second release)](https://huggingface.co/datasets/zechen-nlp/include_bench) | Native | 534 | The same 534 questions as INCLUDE exams. Duplicate; do not count twice |
-| [MMLU (Global-MMLU)](https://huggingface.co/datasets/CohereLabs/Global-MMLU) | Machine translated | 14,042 | English MMLU, machine-translated; volunteers corrected part of the full collection |
+| [MMLU-Pro (MuBench)](https://huggingface.co/datasets/aialt/MuBench) | Machine translated | 11,350 | English benchmark translated automatically, with automatic checks. People checked a sample in 17 languages |
+| [GPQA (MuBench)](https://huggingface.co/datasets/aialt/MuBench) | Machine translated | 448 | English benchmark translated automatically, with automatic checks. People checked a sample in 17 languages |
+| [BMLAMA facts (MuBench)](https://huggingface.co/datasets/aialt/MuBench) | Machine translated | 6,016 | English benchmark translated automatically, with automatic checks. People checked a sample in 17 languages |
+| [Lithuanian History](https://github.com/OpenBabylon/NoDaLiDa2025-LT-History-Eval) | Native | 593 | The same 593 questions as EXAMS school history. Duplicate. Do not count twice |
+| [INCLUDE exams (second release)](https://huggingface.co/datasets/zechen-nlp/include_bench) | Native | 534 | The same 534 questions as INCLUDE exams. Duplicate. Do not count twice |
+| [MMLU (Global-MMLU)](https://huggingface.co/datasets/CohereLabs/Global-MMLU) | Machine translated | 14,042 | English MMLU, machine-translated. Volunteers corrected part of the full collection |
 | [MMLU (EU20)](https://huggingface.co/datasets/Eurolingua/mmlux) | Machine translated | 14,022 | English benchmark translated with DeepL (Thellmann et al. 2024) |
 | [MMLU (European Commission)](https://huggingface.co/datasets/EC-DGT-AI/EU-MMLU) | Translated by people | 871 | Part of the English MMLU, translated by European Commission translators and the EMT network |
 | [ARC (EU20)](https://huggingface.co/datasets/Eurolingua/arcx) | Machine translated | 3,548 | English benchmark translated with DeepL (Thellmann et al. 2024) |
 | [TruthfulQA (EU20)](https://huggingface.co/datasets/Eurolingua/truthfulqax) | Machine translated | 817 | English benchmark translated with DeepL (Thellmann et al. 2024) |
-| [MMLU (MuBench)](https://huggingface.co/datasets/aialt/MuBench) | Machine translated | 12,338 | English benchmark translated automatically, with automatic checks; people checked a sample in 17 languages |
-| [ARC easy (MuBench)](https://huggingface.co/datasets/aialt/MuBench) | Machine translated | 2,359 | English benchmark translated automatically, with automatic checks; people checked a sample in 17 languages |
-| [ARC challenge (MuBench)](https://huggingface.co/datasets/aialt/MuBench) | Machine translated | 1,164 | English benchmark translated automatically, with automatic checks; people checked a sample in 17 languages |
-| [TruthfulQA (MuBench)](https://huggingface.co/datasets/aialt/MuBench) | Machine translated | 588 | English benchmark translated automatically, with automatic checks; people checked a sample in 17 languages |
+| [MMLU (MuBench)](https://huggingface.co/datasets/aialt/MuBench) | Machine translated | 12,338 | English benchmark translated automatically, with automatic checks. People checked a sample in 17 languages |
+| [ARC easy (MuBench)](https://huggingface.co/datasets/aialt/MuBench) | Machine translated | 2,359 | English benchmark translated automatically, with automatic checks. People checked a sample in 17 languages |
+| [ARC challenge (MuBench)](https://huggingface.co/datasets/aialt/MuBench) | Machine translated | 1,164 | English benchmark translated automatically, with automatic checks. People checked a sample in 17 languages |
+| [TruthfulQA (MuBench)](https://huggingface.co/datasets/aialt/MuBench) | Machine translated | 588 | English benchmark translated automatically, with automatic checks. People checked a sample in 17 languages |
 
 ### Reasoning and maths
 
@@ -183,14 +183,14 @@ Click a topic to open it. Benchmarks that repeat the same questions are only in 
 | [HellaSwag (Neurotechnology)](https://huggingface.co/datasets/neurotechnology/lt_hellaswag) | Machine translated | 10,042 | English benchmark translated with GPT-4 by Neurotechnology |
 | [WinoGrande (Neurotechnology)](https://huggingface.co/datasets/neurotechnology/lt_winogrande) | Machine translated | 1,227 | English benchmark translated with GPT-4 by Neurotechnology |
 | [GSM8K maths (Neurotechnology)](https://huggingface.co/datasets/neurotechnology/lt_gsm8k) | Machine translated | 1,319 | English benchmark translated with GPT-4 by Neurotechnology |
-| [StoryCloze (MuBench)](https://huggingface.co/datasets/aialt/MuBench) | Machine translated | 1,292 | English benchmark translated automatically, with automatic checks; people checked a sample in 17 languages |
-| [MultiNLI (MuBench)](https://huggingface.co/datasets/aialt/MuBench) | Machine translated | 8,839 | English benchmark translated automatically, with automatic checks; people checked a sample in 17 languages |
-| [SNLI (MuBench)](https://huggingface.co/datasets/aialt/MuBench) | Machine translated | 8,958 | English benchmark translated automatically, with automatic checks; people checked a sample in 17 languages |
+| [StoryCloze (MuBench)](https://huggingface.co/datasets/aialt/MuBench) | Machine translated | 1,292 | English benchmark translated automatically, with automatic checks. People checked a sample in 17 languages |
+| [MultiNLI (MuBench)](https://huggingface.co/datasets/aialt/MuBench) | Machine translated | 8,839 | English benchmark translated automatically, with automatic checks. People checked a sample in 17 languages |
+| [SNLI (MuBench)](https://huggingface.co/datasets/aialt/MuBench) | Machine translated | 8,958 | English benchmark translated automatically, with automatic checks. People checked a sample in 17 languages |
 | [Global PIQA](https://huggingface.co/datasets/mrlbenchmarks/global-piqa-parallel) | Translated by people | 103 | Written in English, machine-translated, then corrected by native speakers. Only 103 items |
 | [HellaSwag (EU20)](https://huggingface.co/datasets/Eurolingua/hellaswagx) | Machine translated | 10,042 | English benchmark translated with DeepL (Thellmann et al. 2024) |
 | [GSM8K maths (EU20)](https://huggingface.co/datasets/Eurolingua/gsm8kx) | Machine translated | 1,319 | English benchmark translated with DeepL (Thellmann et al. 2024) |
-| [HellaSwag (MuBench)](https://huggingface.co/datasets/aialt/MuBench) | Machine translated | 9,044 | English benchmark translated automatically, with automatic checks; people checked a sample in 17 languages |
-| [WinoGrande (MuBench)](https://huggingface.co/datasets/aialt/MuBench) | Machine translated | 1,213 | English benchmark translated automatically, with automatic checks; people checked a sample in 17 languages |
+| [HellaSwag (MuBench)](https://huggingface.co/datasets/aialt/MuBench) | Machine translated | 9,044 | English benchmark translated automatically, with automatic checks. People checked a sample in 17 languages |
+| [WinoGrande (MuBench)](https://huggingface.co/datasets/aialt/MuBench) | Machine translated | 1,213 | English benchmark translated automatically, with automatic checks. People checked a sample in 17 languages |
 
 ### Reading and checking
 
@@ -217,7 +217,7 @@ Click a topic to open it. Benchmarks that repeat the same questions are only in 
 | [SIB-200 topics](https://huggingface.co/datasets/Davlan/sib200) | Translated by people | 204 | Topic labels on FLORES-200 sentences, translated from English by people. Only 204 items |
 | [Hate speech (KTU)](https://github.com/evavaic/KTU-Misijos-HIPSTer) | Native | 11,985 | Lithuanian online comments labelled for hate speech (KTU). No published test split, so all items are used |
 | [MultiEURLEX legal topics](https://huggingface.co/datasets/coastalcph/multi_eurlex) | EU legal | 5,000 | EU laws with EuroVoc topics |
-| [Review star ratings](https://huggingface.co/datasets/alexandrainst/lithuanian-sentiment-analysis) | Native text | 1,796 | Reviews from Review star ratings.lt; the task is to guess the star rating. Star ratings are subjective |
+| [Review star ratings](https://huggingface.co/datasets/alexandrainst/lithuanian-sentiment-analysis) | Native text | 1,796 | Reviews from atsiliepimai.lt. The task is to guess the star rating. Star ratings are subjective |
 | [GoEmotions](https://huggingface.co/datasets/SkyWater21/lt_emotions) | Machine translated | 4,968 | English Reddit comments translated with Google Translate |
 | [Twitter emotions](https://huggingface.co/datasets/SkyWater21/lt_emotions) | Machine translated | 41,681 | English tweets translated with Google Translate |
 | [NaLiBaSID intents](https://github.com/mainlp/NaLiBaSID) | Mixed | 827 | 327 requests by native speakers, 500 translated by hand. The two parts are scored separately in metrics.json |

@@ -87,7 +87,7 @@ const heat = (cell, best, worst) => { const v = cell.getValue(); if (v != null) 
 function modelTable() {
   const R = ranked(set), topics = D.topics.filter(t => R.some(r => r.topic === t)), num = { hozAlign: 'right', headerHozAlign: 'right', sorter: 'number', headerSortStartingDir: 'asc', minWidth: 136, formatter: c => heat(c, 1, N) };
   const rows = D.models.map((m, i) => ({ i, model: m.short, overall: mean(R.map(r => r.place[i])), wins: R.filter(r => fmt(r, r.scores[i]) === fmt(r, (r.low ? Math.min : Math.max)(...r.scores))).length, ...Object.fromEntries(topics.map((t, k) => ['t' + k, mean(R.filter(r => r.topic === t).map(r => r.place[i]))])) }));
-  $('explain').textContent = `Average place among the ${N} models across ${R.length} ${set === 'native' ? 'benchmarks written in Lithuanian, not translated' : 'benchmarks, native and translated'}. 1 is best; stronger colour is better. Text prediction (Wiki-40B) and benchmarks that repeat the same questions are not counted. Select a model for its strengths and weaknesses.`;
+  $('explain').textContent = `Average place among the ${N} models across ${R.length} ${set === 'native' ? 'benchmarks written in Lithuanian, not translated' : 'benchmarks, native and translated'}. 1 is best. Stronger colour is better. Text prediction (Wiki-40B) and benchmarks that repeat the same questions are not counted. Select a model for its strengths and weaknesses.`;
   t1?.destroy();
   t1 = new Tabulator('#t1', { data: rows, index: 'i', layout: 'fitColumns', selectableRows: false, initialSort: [{ column: 'overall', dir: 'asc' }], columns: [
     { title: 'Model', field: 'model', frozen: true, minWidth: 130, widthGrow: 1.6, formatter: c => nameButton(c.getValue(), () => showModel(c.getData().i)) },
@@ -103,7 +103,7 @@ function benchTable() {
     { title: 'Benchmark', field: 'name', frozen: true, width: innerWidth < 640 ? 150 : 240, formatter: c => nameButton(c.getValue(), () => showBench(c.getData().r)) },
     ...D.models.map((m, i) => ({ title: m.short, field: 'm' + i, hozAlign: 'right', headerHozAlign: 'right', sorter: 'number', headerSortStartingDir: 'desc', formatter: c => { const d = c.getData(), s = fmt(d.r, c.getValue()); if (s === d.best) { c.getElement().classList.add('best'); c.getElement().style.background = 'color-mix(in srgb, var(--heat) 35%, var(--bg))'; } return s; } })),
     { title: 'Origin', field: 'origin' }, { title: 'Measure', field: 'metric' }, { title: 'Items', field: 'items', hozAlign: 'right', headerHozAlign: 'right', sorter: 'number', formatter: c => c.getValue().toLocaleString('en') }] });
-  t2.on('dataFiltered', (f, rows) => { $('count').textContent = `${rows.length} of ${D.rows.length} benchmarks. The best score in each row is highlighted; compare scores within a row only. Select a benchmark for details and its source.`; });
+  t2.on('dataFiltered', (f, rows) => { $('count').textContent = `${rows.length} of ${D.rows.length} benchmarks. The best score in each row is highlighted. Compare scores within a row only. Select a benchmark for details and its source.`; });
 }
 const refilter = () => t2?.setFilter(shown);
 function panel(title, ...kids) { const d = $('detail'); d.replaceChildren(el('div', { className: 'head' }, el('h2', { tabIndex: -1 }, title), el('button', { className: 'plain', onclick: () => d.replaceChildren() }, 'Close')), ...kids); d.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); d.querySelector('h2').focus({ preventScroll: true }); }
