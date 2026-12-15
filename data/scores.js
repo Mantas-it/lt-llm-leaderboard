@@ -95,8 +95,8 @@ window.DATA = {
    ]
   },
   {
-   "id": "include_base_44",
-   "name": "INCLUDE exams (not in EXAMS)",
+   "id": "include_bench",
+   "name": "INCLUDE exams",
    "topic": "Exams and knowledge",
    "origin": "Native",
    "metric": "Accuracy",
@@ -104,10 +104,10 @@ window.DATA = {
    "low": false,
    "items": 165,
    "overlap": "",
-   "where": "Lithuanian academic and professional exam questions (INCLUDE)",
-   "note": "Only the 165 questions that are not in EXAMS. The full set has 534",
-   "changes": "Lithuanian zero-shot prompt with lettered options. A reply of just the letter or of 'Atsakymas: <letter>' counts. Test split only.",
-   "url": "https://huggingface.co/datasets/CohereLabs/include-base-44",
+   "where": "Lithuanian academic and professional exam questions (INCLUDE, second release)",
+   "note": "369 of 534 are also in EXAMS school history. The leaderboard uses only the other 165",
+   "changes": "Lithuanian zero-shot prompt with lettered options. A reply of just the letter or of 'Atsakymas: <letter>' counts.",
+   "url": "https://huggingface.co/datasets/zechen-nlp/include_bench",
    "chance": 0.25,
    "majority": null,
    "scores": [
@@ -118,7 +118,7 @@ window.DATA = {
     0.497,
     0.3273,
     0.3939,
-    0.2727,
+    0.2788,
     0.303
    ]
   },
@@ -319,8 +319,8 @@ window.DATA = {
    ]
   },
   {
-   "id": "include_bench",
-   "name": "INCLUDE exams (second release)",
+   "id": "include_base_44",
+   "name": "INCLUDE exams (first release)",
    "topic": "Exams and knowledge",
    "origin": "Native",
    "metric": "Accuracy",
@@ -328,10 +328,10 @@ window.DATA = {
    "low": false,
    "items": 534,
    "overlap": "INCLUDE exams (same questions)",
-   "where": "The same 534 questions as INCLUDE exams",
+   "where": "First release of INCLUDE, with the same 534 questions as INCLUDE exams",
    "note": "Duplicate. Do not count twice",
-   "changes": "Lithuanian zero-shot prompt with lettered options. A reply of just the letter or of 'Atsakymas: <letter>' counts.",
-   "url": "https://huggingface.co/datasets/zechen-nlp/include_bench",
+   "changes": "Lithuanian zero-shot prompt with lettered options. A reply of just the letter or of 'Atsakymas: <letter>' counts. Test split only. Scores are also split into questions shared with EXAMS and questions that are not.",
+   "url": "https://huggingface.co/datasets/CohereLabs/include-base-44",
    "chance": 0.25,
    "majority": null,
    "scores": [
@@ -342,8 +342,8 @@ window.DATA = {
     0.515,
     0.3277,
     0.4064,
-    0.2659,
-    0.2809
+    0.264,
+    0.2828
    ]
   },
   {

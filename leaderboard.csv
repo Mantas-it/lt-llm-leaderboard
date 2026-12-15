@@ -1,6 +1,6 @@
 Benchmark,Topic,Origin,Measure,Items,gemma-3-12b,gemma-2-9b,Llama-3.1-8B,Qwen2.5-7B,gemma-3-4b,Llama-3.2-3B,gemma-2-2b,EuroLLM-1.7B,Llama-3.2-1B,Same questions as,Source
 EXAMS school history,Exams and knowledge,Native,Accuracy,593,74.0%,68.6%,54.6%,48.6%,52.9%,35.8%,42.5%,25.3%,27.0%,,https://github.com/mhardalov/exams-qa
-INCLUDE exams (not in EXAMS),Exams and knowledge,Native,Accuracy,165,69.1%,61.2%,53.9%,49.1%,49.7%,32.7%,39.4%,27.3%,30.3%,,https://huggingface.co/datasets/CohereLabs/include-base-44
+INCLUDE exams,Exams and knowledge,Native,Accuracy,165,69.1%,61.2%,53.9%,49.1%,49.7%,32.7%,39.4%,27.9%,30.3%,,https://huggingface.co/datasets/zechen-nlp/include_bench
 MMLU (Neurotechnology),Exams and knowledge,Machine translated,Accuracy,14042,63.0%,59.7%,44.5%,46.0%,46.9%,35.2%,39.4%,25.1%,26.4%,,https://huggingface.co/datasets/neurotechnology/lt_mmlu
 ARC (Neurotechnology),Exams and knowledge,Machine translated,Accuracy,3548,90.6%,89.0%,62.2%,58.0%,72.6%,41.8%,58.3%,26.2%,26.7%,,https://huggingface.co/datasets/neurotechnology/lt_arc
 TruthfulQA (Neurotechnology),Exams and knowledge,Machine translated,Accuracy (MC1),817,41.7%,41.1%,34.2%,33.8%,39.1%,24.6%,34.6%,24.4%,22.5%,,https://huggingface.co/datasets/neurotechnology/lt_thruthful_qa
@@ -8,7 +8,7 @@ MMLU-Pro (MuBench),Exams and knowledge,Machine translated,Accuracy,11350,33.6%,3
 GPQA (MuBench),Exams and knowledge,Machine translated,Accuracy,448,31.9%,33.7%,28.8%,23.7%,27.9%,23.7%,25.2%,25.7%,24.6%,,https://huggingface.co/datasets/aialt/MuBench
 BMLAMA facts (MuBench),Exams and knowledge,Machine translated,Accuracy,6016,66.7%,65.0%,44.1%,54.1%,56.2%,47.0%,36.9%,10.5%,12.2%,,https://huggingface.co/datasets/aialt/MuBench
 Lithuanian History,Exams and knowledge,Native,Accuracy,593,74.0%,68.6%,54.6%,48.6%,52.9%,35.8%,42.8%,25.3%,27.0%,EXAMS school history (same questions),https://github.com/OpenBabylon/NoDaLiDa2025-LT-History-Eval
-INCLUDE exams (second release),Exams and knowledge,Native,Accuracy,534,71.2%,65.2%,52.4%,47.6%,51.5%,32.8%,40.6%,26.6%,28.1%,INCLUDE exams (same questions),https://huggingface.co/datasets/zechen-nlp/include_bench
+INCLUDE exams (first release),Exams and knowledge,Native,Accuracy,534,71.2%,65.2%,52.4%,47.6%,51.5%,32.8%,40.6%,26.4%,28.3%,INCLUDE exams (same questions),https://huggingface.co/datasets/CohereLabs/include-base-44
 MMLU (Global-MMLU),Exams and knowledge,Machine translated,Accuracy,14042,60.7%,57.4%,43.0%,44.1%,45.6%,34.4%,38.2%,24.8%,26.5%,MMLU (Neurotechnology),https://huggingface.co/datasets/CohereLabs/Global-MMLU
 MMLU (EU20),Exams and knowledge,Machine translated,Accuracy,14022,61.7%,58.3%,44.6%,45.9%,46.7%,34.9%,39.0%,25.2%,26.7%,MMLU (Neurotechnology),https://huggingface.co/datasets/Eurolingua/mmlux
 MMLU (European Commission),Exams and knowledge,Translated by people,Accuracy,871,63.8%,60.7%,48.2%,49.5%,48.6%,34.4%,39.5%,25.9%,26.9%,MMLU (Neurotechnology),https://huggingface.co/datasets/EC-DGT-AI/EU-MMLU

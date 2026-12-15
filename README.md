@@ -13,7 +13,7 @@ Written in Lithuanian, not translated. This is the fairest view of how well a mo
 | Benchmark | Measure | gemma-3-12b | gemma-2-9b | Llama-3.1-8B | Qwen2.5-7B | gemma-3-4b | Llama-3.2-3B | gemma-2-2b | EuroLLM-1.7B | Llama-3.2-1B |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | [EXAMS school history](https://github.com/mhardalov/exams-qa) | Accuracy | **74.0%** | 68.6% | 54.6% | 48.6% | 52.9% | 35.8% | 42.5% | 25.3% | 27.0% |
-| [INCLUDE exams (not in EXAMS)](https://huggingface.co/datasets/CohereLabs/include-base-44) | Accuracy | **69.1%** | 61.2% | 53.9% | 49.1% | 49.7% | 32.7% | 39.4% | 27.3% | 30.3% |
+| [INCLUDE exams](https://huggingface.co/datasets/zechen-nlp/include_bench) | Accuracy | **69.1%** | 61.2% | 53.9% | 49.1% | 49.7% | 32.7% | 39.4% | 27.9% | 30.3% |
 | [MultiWikiQA](https://huggingface.co/datasets/alexandrainst/multi-wiki-qa) | Word overlap F1 | 0.79 | **0.80** | 0.75 | 0.59 | 0.74 | 0.56 | 0.66 | 0.44 | 0.08 |
 | [Short answer matching](https://github.com/OpenBabylon/NoDaLiDa2025-Latvian-Lithuanian-SAM) | Macro F1 | **0.99** | **0.99** | 0.95 | 0.97 | 0.98 | 0.30 | 0.95 | 0.64 | 0.48 |
 | [ALKSNIS grammar pairs](https://github.com/mmiklovaitemm/lt-minimal-pairs) | Accuracy | 94.4% | 94.9% | 90.2% | 86.3% | 88.1% | 81.5% | 89.4% | **96.4%** | 74.0% |
@@ -35,7 +35,7 @@ Click a topic to open it. Benchmarks that repeat the same questions are only in 
 | Benchmark | Origin | Measure | gemma-3-12b | gemma-2-9b | Llama-3.1-8B | Qwen2.5-7B | gemma-3-4b | Llama-3.2-3B | gemma-2-2b | EuroLLM-1.7B | Llama-3.2-1B |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | [EXAMS school history](https://github.com/mhardalov/exams-qa) | Native | Accuracy | **74.0%** | 68.6% | 54.6% | 48.6% | 52.9% | 35.8% | 42.5% | 25.3% | 27.0% |
-| [INCLUDE exams (not in EXAMS)](https://huggingface.co/datasets/CohereLabs/include-base-44) | Native | Accuracy | **69.1%** | 61.2% | 53.9% | 49.1% | 49.7% | 32.7% | 39.4% | 27.3% | 30.3% |
+| [INCLUDE exams](https://huggingface.co/datasets/zechen-nlp/include_bench) | Native | Accuracy | **69.1%** | 61.2% | 53.9% | 49.1% | 49.7% | 32.7% | 39.4% | 27.9% | 30.3% |
 | [MMLU (Neurotechnology)](https://huggingface.co/datasets/neurotechnology/lt_mmlu) | Machine translated | Accuracy | **63.0%** | 59.7% | 44.5% | 46.0% | 46.9% | 35.2% | 39.4% | 25.1% | 26.4% |
 | [ARC (Neurotechnology)](https://huggingface.co/datasets/neurotechnology/lt_arc) | Machine translated | Accuracy | **90.6%** | 89.0% | 62.2% | 58.0% | 72.6% | 41.8% | 58.3% | 26.2% | 26.7% |
 | [TruthfulQA (Neurotechnology)](https://huggingface.co/datasets/neurotechnology/lt_thruthful_qa) | Machine translated | Accuracy (MC1) | **41.7%** | 41.1% | 34.2% | 33.8% | 39.1% | 24.6% | 34.6% | 24.4% | 22.5% |
@@ -157,7 +157,7 @@ Click a topic to open it. Benchmarks that repeat the same questions are only in 
 | Benchmark | Origin | Items | Where it comes from |
 |---|---|---:|---|
 | [EXAMS school history](https://github.com/mhardalov/exams-qa) | Native | 593 | Lithuanian school history exam questions (EXAMS). History only |
-| [INCLUDE exams (not in EXAMS)](https://huggingface.co/datasets/CohereLabs/include-base-44) | Native | 165 | Lithuanian academic and professional exam questions (INCLUDE). Only the 165 questions that are not in EXAMS. The full set has 534 |
+| [INCLUDE exams](https://huggingface.co/datasets/zechen-nlp/include_bench) | Native | 165 | Lithuanian academic and professional exam questions (INCLUDE, second release). 369 of 534 are also in EXAMS school history. The leaderboard uses only the other 165 |
 | [MMLU (Neurotechnology)](https://huggingface.co/datasets/neurotechnology/lt_mmlu) | Machine translated | 14,042 | English benchmark translated with GPT-4 by Neurotechnology |
 | [ARC (Neurotechnology)](https://huggingface.co/datasets/neurotechnology/lt_arc) | Machine translated | 3,548 | English benchmark translated with GPT-4 by Neurotechnology |
 | [TruthfulQA (Neurotechnology)](https://huggingface.co/datasets/neurotechnology/lt_thruthful_qa) | Machine translated | 817 | English benchmark translated with GPT-4 by Neurotechnology |
@@ -165,7 +165,7 @@ Click a topic to open it. Benchmarks that repeat the same questions are only in 
 | [GPQA (MuBench)](https://huggingface.co/datasets/aialt/MuBench) | Machine translated | 448 | English benchmark translated automatically, with automatic checks. People checked a sample in 17 languages |
 | [BMLAMA facts (MuBench)](https://huggingface.co/datasets/aialt/MuBench) | Machine translated | 6,016 | English benchmark translated automatically, with automatic checks. People checked a sample in 17 languages |
 | [Lithuanian History](https://github.com/OpenBabylon/NoDaLiDa2025-LT-History-Eval) | Native | 593 | The same 593 questions as EXAMS school history. Duplicate. Do not count twice |
-| [INCLUDE exams (second release)](https://huggingface.co/datasets/zechen-nlp/include_bench) | Native | 534 | The same 534 questions as INCLUDE exams. Duplicate. Do not count twice |
+| [INCLUDE exams (first release)](https://huggingface.co/datasets/CohereLabs/include-base-44) | Native | 534 | First release of INCLUDE, with the same 534 questions as INCLUDE exams. Duplicate. Do not count twice |
 | [MMLU (Global-MMLU)](https://huggingface.co/datasets/CohereLabs/Global-MMLU) | Machine translated | 14,042 | English MMLU, machine-translated. Volunteers corrected part of the full collection |
 | [MMLU (EU20)](https://huggingface.co/datasets/Eurolingua/mmlux) | Machine translated | 14,022 | English benchmark translated with DeepL (Thellmann et al. 2024) |
 | [MMLU (European Commission)](https://huggingface.co/datasets/EC-DGT-AI/EU-MMLU) | Translated by people | 871 | Part of the English MMLU, translated by European Commission translators and the EMT network |
