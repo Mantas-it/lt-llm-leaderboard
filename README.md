@@ -1,12 +1,8 @@
-# Lithuanian LLM benchmark scores
+# Lithuanian LLM leaderboard
 
 Scores of 9 open language models on 63 Lithuanian text benchmarks, all run with the same settings.
 
-**Explore the scores**
-
-- [Searchable table](leaderboard.csv): opens here on GitHub; type in the search box to filter, for example `Native` or `Grammar`.
-- Interactive table: `index.html`, with sorting, filters and details for each benchmark. Download the repository and open the file in a browser.
-- Every score by topic: open a section under [All scores](#all-scores).
+**[Open the interactive leaderboard](https://mantas-it.github.io/lt-llm-leaderboard/)**
 
 This repository holds scores only. The benchmarks belong to their authors; use the links below to get them, and check each one's licence.
 
@@ -31,7 +27,7 @@ Written in Lithuanian, not translated. This is the fairest view of how well a mo
 
 ## All scores
 
-Click a topic to open it. Benchmarks that repeat the same questions are only in the searchable and interactive tables.
+Click a topic to open it. Benchmarks that repeat the same questions are only in the interactive leaderboard and [`leaderboard.csv`](leaderboard.csv).
 
 <details>
 <summary><b>Exams and knowledge</b> (8)</summary>
@@ -150,27 +146,9 @@ Click a topic to open it. Benchmarks that repeat the same questions are only in 
 </details>
 
 
-## Models
-
-| Model | Revision | Run on | Note |
-|---|---|---|---|
-| [google/gemma-3-12b-it](https://huggingface.co/google/gemma-3-12b-it) | `96b6f1eccf38` | 2026-12-14 | Run across two GPUs. |
-| [google/gemma-2-9b-it](https://huggingface.co/google/gemma-2-9b-it) | `11c9b309abf7` | 2026-12-13 |  |
-| [meta-llama/Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct) | `0e9e39f249a1` | 2026-12-14 |  |
-| [Qwen/Qwen2.5-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct) | `a09a35458c70` | 2026-12-14 |  |
-| [google/gemma-3-4b-it](https://huggingface.co/google/gemma-3-4b-it) | `093f9f388b31` | 2026-12-13 |  |
-| [meta-llama/Llama-3.2-3B-Instruct](https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct) | `0cb88a4f764b` | 2026-12-14 |  |
-| [google/gemma-2-2b-it](https://huggingface.co/google/gemma-2-2b-it) | `299a8560bedf` | 2026-12-14 | Some multiple-choice scores are too low, because the model often opens with a phrase the scorer does not recognise. |
-| [utter-project/EuroLLM-1.7B-Instruct](https://huggingface.co/utter-project/EuroLLM-1.7B-Instruct) | `a128f91d7177` | 2026-12-13 | Favours one or two letters on multiple choice; its answer-text scores are more informative there. |
-| [meta-llama/Llama-3.2-1B-Instruct](https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct) | `9213176726f5` | 2026-12-14 | Near guessing on multiple choice; its scored letters were not compared with its free answers. |
-
 ## How the models were tested
 
 - vLLM 0.35.0, bfloat16, up to 4,096 tokens of context; longer texts were cut.
-- No worked examples in the prompt (entity recognition shows one format example), no sampling, and each model's own chat template. Grammar, HellaSwag, WinoGrande and Wiki-40B use plain text.
-- Multiple choice: the score is how often the model's most likely letter is correct. Where available, the answer-text score ranks the wording of each answer instead.
-- Prompts and scoring differ in places from the original publications, so do not compare these numbers directly with published ones. Each row in the interactive table says what was changed.
-- Some benchmarks share questions. The table hides these repeats unless you ask for them.
 
 ## Where to get the benchmarks
 

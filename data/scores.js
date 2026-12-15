@@ -1,12 +1,12 @@
 window.DATA = {
- "name": "Lithuanian LLM benchmark scores",
+ "name": "Lithuanian LLM leaderboard",
  "models": [
   {
    "id": "google/gemma-3-12b-it",
    "short": "gemma-3-12b",
    "revision": "96b6f1eccf38110c56df3a15bffe176da04bfd80",
    "date": "2026-12-14",
-   "note": "Run across two GPUs."
+   "note": ""
   },
   {
    "id": "google/gemma-2-9b-it",
