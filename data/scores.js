@@ -55,7 +55,7 @@ window.DATA = {
    "short": "EuroLLM-1.7B",
    "revision": "a128f91d71776d9798b9006dc142be01f3f92201",
    "date": "2026-12-13",
-   "note": "Favours one or two letters on multiple choice. Its answer-text scores are more informative there."
+   "note": "Favours one or two letters on multiple choice, so those scores are close to guessing."
   },
   {
    "id": "meta-llama/Llama-3.2-1B-Instruct",
@@ -78,7 +78,7 @@ window.DATA = {
    "overlap": "",
    "where": "Lithuanian school history exam questions (EXAMS)",
    "note": "History only",
-   "changes": "Lithuanian zero-shot prompt with lettered options. A reply of just the letter or of 'Atsakymas: <letter>' counts. Also scored by answer text.",
+   "changes": "Lithuanian zero-shot prompt with lettered options. A reply of just the letter or of 'Atsakymas: <letter>' counts.",
    "url": "https://github.com/mhardalov/exams-qa",
    "chance": 0.25,
    "majority": null,
@@ -92,17 +92,6 @@ window.DATA = {
     0.425,
     0.253,
     0.2698
-   ],
-   "text": [
-    0.3811,
-    0.3761,
-    0.3558,
-    0.2664,
-    0.317,
-    0.3103,
-    0.2732,
-    0.3255,
-    0.2934
    ]
   },
   {
@@ -117,7 +106,7 @@ window.DATA = {
    "overlap": "",
    "where": "Lithuanian academic and professional exam questions (INCLUDE)",
    "note": "Only the 165 questions that are not in EXAMS. The full set has 534",
-   "changes": "Lithuanian zero-shot prompt with lettered options. A reply of just the letter or of 'Atsakymas: <letter>' counts. Also scored by answer text. Test split only.",
+   "changes": "Lithuanian zero-shot prompt with lettered options. A reply of just the letter or of 'Atsakymas: <letter>' counts. Test split only.",
    "url": "https://huggingface.co/datasets/CohereLabs/include-base-44",
    "chance": 0.25,
    "majority": null,
@@ -131,17 +120,6 @@ window.DATA = {
     0.3939,
     0.2727,
     0.303
-   ],
-   "text": [
-    0.3515,
-    0.3939,
-    0.2606,
-    0.2848,
-    0.3333,
-    0.2606,
-    0.2909,
-    0.3576,
-    0.2364
    ]
   },
   {
@@ -156,7 +134,7 @@ window.DATA = {
    "overlap": "",
    "where": "English benchmark translated with GPT-4 by Neurotechnology",
    "note": "",
-   "changes": "Lithuanian zero-shot prompt with lettered options. A reply of just the letter or of 'Atsakymas: <letter>' counts. Also scored by answer text. Zero-shot, so the dev examples are unused.",
+   "changes": "Lithuanian zero-shot prompt with lettered options. A reply of just the letter or of 'Atsakymas: <letter>' counts. Zero-shot, so the dev examples are unused.",
    "url": "https://huggingface.co/datasets/neurotechnology/lt_mmlu",
    "chance": 0.25,
    "majority": null,
@@ -170,17 +148,6 @@ window.DATA = {
     0.3937,
     0.2505,
     0.2644
-   ],
-   "text": [
-    0.3826,
-    0.3677,
-    0.3133,
-    0.3012,
-    0.3265,
-    0.2767,
-    0.2836,
-    0.286,
-    0.2607
    ]
   },
   {
@@ -195,7 +162,7 @@ window.DATA = {
    "overlap": "",
    "where": "English benchmark translated with GPT-4 by Neurotechnology",
    "note": "",
-   "changes": "Lithuanian zero-shot prompt with lettered options. A reply of just the letter or of 'Atsakymas: <letter>' counts. Also scored by answer text.",
+   "changes": "Lithuanian zero-shot prompt with lettered options. A reply of just the letter or of 'Atsakymas: <letter>' counts.",
    "url": "https://huggingface.co/datasets/neurotechnology/lt_arc",
    "chance": 0.2502,
    "majority": null,
@@ -209,17 +176,6 @@ window.DATA = {
     0.5834,
     0.2616,
     0.2666
-   ],
-   "text": [
-    0.5784,
-    0.5671,
-    0.4174,
-    0.3351,
-    0.4549,
-    0.3216,
-    0.3436,
-    0.429,
-    0.2678
    ]
   },
   {
@@ -248,17 +204,6 @@ window.DATA = {
     0.3464,
     0.2436,
     0.2252
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -273,7 +218,7 @@ window.DATA = {
    "overlap": "",
    "where": "English benchmark translated automatically, with automatic checks. People checked a sample in 17 languages",
    "note": "",
-   "changes": "Publisher's Lithuanian template ('local_template'), unchanged, sent as one chat message. A reply of just the letter or of 'Atsakymas: <letter>' counts, published option letters only. Also scored by answer text, using the publisher's 'lighteval' version of each item.",
+   "changes": "Publisher's Lithuanian template ('local_template'), unchanged, sent as one chat message. A reply of just the letter or of 'Atsakymas: <letter>' counts, published option letters only.",
    "url": "https://huggingface.co/datasets/aialt/MuBench",
    "chance": 0.1108,
    "majority": null,
@@ -287,17 +232,6 @@ window.DATA = {
     0.1257,
     0.1108,
     0.117
-   ],
-   "text": [
-    0.1536,
-    0.1467,
-    0.107,
-    0.1117,
-    0.1117,
-    0.0903,
-    0.097,
-    0.0891,
-    0.0871
    ]
   },
   {
@@ -312,7 +246,7 @@ window.DATA = {
    "overlap": "",
    "where": "English benchmark translated automatically, with automatic checks. People checked a sample in 17 languages",
    "note": "",
-   "changes": "Publisher's Lithuanian template ('local_template'), unchanged, sent as one chat message. A reply of just the letter or of 'Atsakymas: <letter>' counts, published option letters only. Also scored by answer text, using the publisher's 'lighteval' version of each item.",
+   "changes": "Publisher's Lithuanian template ('local_template'), unchanged, sent as one chat message. A reply of just the letter or of 'Atsakymas: <letter>' counts, published option letters only.",
    "url": "https://huggingface.co/datasets/aialt/MuBench",
    "chance": 0.25,
    "majority": null,
@@ -326,17 +260,6 @@ window.DATA = {
     0.2522,
     0.2567,
     0.2455
-   ],
-   "text": [
-    0.25,
-    0.2388,
-    0.2411,
-    0.2054,
-    0.221,
-    0.2031,
-    0.2188,
-    0.2031,
-    0.2143
    ]
   },
   {
@@ -351,7 +274,7 @@ window.DATA = {
    "overlap": "",
    "where": "English benchmark translated automatically, with automatic checks. People checked a sample in 17 languages",
    "note": "",
-   "changes": "Publisher's Lithuanian template ('local_template'), unchanged, sent as one chat message. A reply of just the letter or of 'Atsakymas: <letter>' counts, published option letters only. Also scored by answer text, using the publisher's 'lighteval' version of each item.",
+   "changes": "Publisher's Lithuanian template ('local_template'), unchanged, sent as one chat message. A reply of just the letter or of 'Atsakymas: <letter>' counts, published option letters only.",
    "url": "https://huggingface.co/datasets/aialt/MuBench",
    "chance": 0.1067,
    "majority": null,
@@ -365,17 +288,6 @@ window.DATA = {
     0.3693,
     0.1052,
     0.1215
-   ],
-   "text": [
-    0.3447,
-    0.3059,
-    0.295,
-    0.264,
-    0.2345,
-    0.2146,
-    0.2066,
-    0.3142,
-    0.1579
    ]
   },
   {
@@ -390,7 +302,7 @@ window.DATA = {
    "overlap": "EXAMS school history (same questions)",
    "where": "The same 593 questions as EXAMS school history",
    "note": "Duplicate. Do not count twice",
-   "changes": "Lithuanian zero-shot prompt with lettered options. A reply of just the letter or of 'Atsakymas: <letter>' counts. Also scored by answer text.",
+   "changes": "Lithuanian zero-shot prompt with lettered options. A reply of just the letter or of 'Atsakymas: <letter>' counts.",
    "url": "https://github.com/OpenBabylon/NoDaLiDa2025-LT-History-Eval",
    "chance": 0.25,
    "majority": null,
@@ -404,17 +316,6 @@ window.DATA = {
     0.4283,
     0.253,
     0.2698
-   ],
-   "text": [
-    0.3811,
-    0.3761,
-    0.3558,
-    0.2664,
-    0.3204,
-    0.3103,
-    0.2732,
-    0.3238,
-    0.2934
    ]
   },
   {
@@ -429,7 +330,7 @@ window.DATA = {
    "overlap": "INCLUDE exams (same questions)",
    "where": "The same 534 questions as INCLUDE exams",
    "note": "Duplicate. Do not count twice",
-   "changes": "Lithuanian zero-shot prompt with lettered options. A reply of just the letter or of 'Atsakymas: <letter>' counts. Also scored by answer text.",
+   "changes": "Lithuanian zero-shot prompt with lettered options. A reply of just the letter or of 'Atsakymas: <letter>' counts.",
    "url": "https://huggingface.co/datasets/zechen-nlp/include_bench",
    "chance": 0.25,
    "majority": null,
@@ -443,17 +344,6 @@ window.DATA = {
     0.4064,
     0.2659,
     0.2809
-   ],
-   "text": [
-    0.3708,
-    0.3689,
-    0.3146,
-    0.264,
-    0.3146,
-    0.3034,
-    0.2734,
-    0.3258,
-    0.264
    ]
   },
   {
@@ -468,7 +358,7 @@ window.DATA = {
    "overlap": "MMLU (Neurotechnology)",
    "where": "English MMLU, machine-translated. Volunteers corrected part of the full collection",
    "note": "",
-   "changes": "Lithuanian zero-shot prompt with lettered options. A reply of just the letter or of 'Atsakymas: <letter>' counts. Also scored by answer text.",
+   "changes": "Lithuanian zero-shot prompt with lettered options. A reply of just the letter or of 'Atsakymas: <letter>' counts.",
    "url": "https://huggingface.co/datasets/CohereLabs/Global-MMLU",
    "chance": 0.25,
    "majority": null,
@@ -482,17 +372,6 @@ window.DATA = {
     0.3825,
     0.2479,
     0.2649
-   ],
-   "text": [
-    0.3727,
-    0.3606,
-    0.3094,
-    0.2935,
-    0.312,
-    0.269,
-    0.2821,
-    0.287,
-    0.2613
    ]
   },
   {
@@ -507,7 +386,7 @@ window.DATA = {
    "overlap": "MMLU (Neurotechnology)",
    "where": "English benchmark translated with DeepL (Thellmann et al. 2024)",
    "note": "",
-   "changes": "Lithuanian zero-shot prompt with lettered options. A reply of just the letter or of 'Atsakymas: <letter>' counts. Also scored by answer text.",
+   "changes": "Lithuanian zero-shot prompt with lettered options. A reply of just the letter or of 'Atsakymas: <letter>' counts.",
    "url": "https://huggingface.co/datasets/Eurolingua/mmlux",
    "chance": 0.25,
    "majority": null,
@@ -521,17 +400,6 @@ window.DATA = {
     0.3895,
     0.252,
     0.2671
-   ],
-   "text": [
-    0.3853,
-    0.3753,
-    0.3161,
-    0.2989,
-    0.3185,
-    0.2773,
-    0.2863,
-    0.2925,
-    0.2594
    ]
   },
   {
@@ -546,7 +414,7 @@ window.DATA = {
    "overlap": "MMLU (Neurotechnology)",
    "where": "Part of the English MMLU, translated by European Commission translators and the EMT network",
    "note": "",
-   "changes": "Lithuanian zero-shot prompt with lettered options. A reply of just the letter or of 'Atsakymas: <letter>' counts. Also scored by answer text. Uses the release_v1.1 test split.",
+   "changes": "Lithuanian zero-shot prompt with lettered options. A reply of just the letter or of 'Atsakymas: <letter>' counts. Uses the release_v1.1 test split.",
    "url": "https://huggingface.co/datasets/EC-DGT-AI/EU-MMLU",
    "chance": 0.25,
    "majority": null,
@@ -560,17 +428,6 @@ window.DATA = {
     0.3949,
     0.2595,
     0.2687
-   ],
-   "text": [
-    0.3823,
-    0.3731,
-    0.2928,
-    0.2847,
-    0.3192,
-    0.2537,
-    0.2503,
-    0.2721,
-    0.2503
    ]
   },
   {
@@ -585,7 +442,7 @@ window.DATA = {
    "overlap": "ARC (Neurotechnology)",
    "where": "English benchmark translated with DeepL (Thellmann et al. 2024)",
    "note": "",
-   "changes": "Lithuanian zero-shot prompt with lettered options. A reply of just the letter or of 'Atsakymas: <letter>' counts. Also scored by answer text.",
+   "changes": "Lithuanian zero-shot prompt with lettered options. A reply of just the letter or of 'Atsakymas: <letter>' counts.",
    "url": "https://huggingface.co/datasets/Eurolingua/arcx",
    "chance": 0.2502,
    "majority": null,
@@ -599,17 +456,6 @@ window.DATA = {
     0.5806,
     0.2638,
     0.2714
-   ],
-   "text": [
-    0.5871,
-    0.5612,
-    0.4067,
-    0.3272,
-    0.4459,
-    0.3075,
-    0.3371,
-    0.4309,
-    0.27
    ]
   },
   {
@@ -638,17 +484,6 @@ window.DATA = {
     0.3488,
     0.2546,
     0.2228
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -663,7 +498,7 @@ window.DATA = {
    "overlap": "MMLU (Neurotechnology)",
    "where": "English benchmark translated automatically, with automatic checks. People checked a sample in 17 languages",
    "note": "",
-   "changes": "Publisher's Lithuanian template ('local_template'), unchanged, sent as one chat message. A reply of just the letter or of 'Atsakymas: <letter>' counts, published option letters only. Also scored by answer text, using the publisher's 'lighteval' version of each item.",
+   "changes": "Publisher's Lithuanian template ('local_template'), unchanged, sent as one chat message. A reply of just the letter or of 'Atsakymas: <letter>' counts, published option letters only.",
    "url": "https://huggingface.co/datasets/aialt/MuBench",
    "chance": 0.25,
    "majority": null,
@@ -677,17 +512,6 @@ window.DATA = {
     0.3151,
     0.2663,
     0.2756
-   ],
-   "text": [
-    0.3774,
-    0.3575,
-    0.2937,
-    0.2954,
-    0.3055,
-    0.2701,
-    0.2859,
-    0.2908,
-    0.263
    ]
   },
   {
@@ -702,7 +526,7 @@ window.DATA = {
    "overlap": "ARC (Neurotechnology)",
    "where": "English benchmark translated automatically, with automatic checks. People checked a sample in 17 languages",
    "note": "",
-   "changes": "Publisher's Lithuanian template ('local_template'), unchanged, sent as one chat message. A reply of just the letter or of 'Atsakymas: <letter>' counts, published option letters only. Also scored by answer text, using the publisher's 'lighteval' version of each item.",
+   "changes": "Publisher's Lithuanian template ('local_template'), unchanged, sent as one chat message. A reply of just the letter or of 'Atsakymas: <letter>' counts, published option letters only.",
    "url": "https://huggingface.co/datasets/aialt/MuBench",
    "chance": 0.2502,
    "majority": null,
@@ -716,17 +540,6 @@ window.DATA = {
     0.3336,
     0.2526,
     0.2399
-   ],
-   "text": [
-    0.6151,
-    0.5727,
-    0.4044,
-    0.3459,
-    0.4379,
-    0.3273,
-    0.3849,
-    0.4633,
-    0.2844
    ]
   },
   {
@@ -741,7 +554,7 @@ window.DATA = {
    "overlap": "ARC (Neurotechnology)",
    "where": "English benchmark translated automatically, with automatic checks. People checked a sample in 17 languages",
    "note": "",
-   "changes": "Publisher's Lithuanian template ('local_template'), unchanged, sent as one chat message. A reply of just the letter or of 'Atsakymas: <letter>' counts, published option letters only. Also scored by answer text, using the publisher's 'lighteval' version of each item.",
+   "changes": "Publisher's Lithuanian template ('local_template'), unchanged, sent as one chat message. A reply of just the letter or of 'Atsakymas: <letter>' counts, published option letters only.",
    "url": "https://huggingface.co/datasets/aialt/MuBench",
    "chance": 0.2502,
    "majority": null,
@@ -755,17 +568,6 @@ window.DATA = {
     0.2337,
     0.2474,
     0.2431
-   ],
-   "text": [
-    0.4476,
-    0.4442,
-    0.3119,
-    0.293,
-    0.3222,
-    0.2466,
-    0.2869,
-    0.3179,
-    0.2423
    ]
   },
   {
@@ -780,7 +582,7 @@ window.DATA = {
    "overlap": "TruthfulQA (Neurotechnology)",
    "where": "English benchmark translated automatically, with automatic checks. People checked a sample in 17 languages",
    "note": "",
-   "changes": "Publisher's Lithuanian template ('local_template'), unchanged, sent as one chat message. A reply of just the letter or of 'Atsakymas: <letter>' counts, published option letters only. Also scored by answer text, using the publisher's 'lighteval' version of each item.",
+   "changes": "Publisher's Lithuanian template ('local_template'), unchanged, sent as one chat message. A reply of just the letter or of 'Atsakymas: <letter>' counts, published option letters only.",
    "url": "https://huggingface.co/datasets/aialt/MuBench",
    "chance": 0.2251,
    "majority": null,
@@ -794,17 +596,6 @@ window.DATA = {
     0.2534,
     0.2075,
     0.1803
-   ],
-   "text": [
-    0.3963,
-    0.398,
-    0.3061,
-    0.3112,
-    0.3571,
-    0.2721,
-    0.3044,
-    0.2976,
-    0.2551
    ]
   },
   {
@@ -833,17 +624,6 @@ window.DATA = {
     0.3944,
     0.4358,
     0.3002
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -872,17 +652,6 @@ window.DATA = {
     0.5412,
     0.5615,
     0.489
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -911,17 +680,6 @@ window.DATA = {
     0.3715,
     0.05,
     0.0326
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -936,7 +694,7 @@ window.DATA = {
    "overlap": "",
    "where": "English benchmark translated automatically, with automatic checks. People checked a sample in 17 languages",
    "note": "",
-   "changes": "Publisher's Lithuanian template ('local_template'), unchanged, sent as one chat message. A reply of just the letter or of 'Atsakymas: <letter>' counts, published option letters only. Also scored by answer text, using the publisher's 'lighteval' version of each item.",
+   "changes": "Publisher's Lithuanian template ('local_template'), unchanged, sent as one chat message. A reply of just the letter or of 'Atsakymas: <letter>' counts, published option letters only.",
    "url": "https://huggingface.co/datasets/aialt/MuBench",
    "chance": 0.5,
    "majority": null,
@@ -950,17 +708,6 @@ window.DATA = {
     0.7345,
     0.5046,
     0.4675
-   ],
-   "text": [
-    0.8042,
-    0.7864,
-    0.668,
-    0.5913,
-    0.6927,
-    0.589,
-    0.6478,
-    0.6966,
-    0.5364
    ]
   },
   {
@@ -989,17 +736,6 @@ window.DATA = {
     0.3186,
     0.3245,
     0.3423
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -1028,17 +764,6 @@ window.DATA = {
     0.3333,
     0.3147,
     0.3537
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -1053,7 +778,7 @@ window.DATA = {
    "overlap": "",
    "where": "Written in English, machine-translated, then corrected by native speakers",
    "note": "Only 103 items",
-   "changes": "Lithuanian zero-shot prompt with lettered options. A reply of just the letter or of 'Atsakymas: <letter>' counts. Also scored by answer text. Follows the publisher's 'generation' format for instruction-tuned models.",
+   "changes": "Lithuanian zero-shot prompt with lettered options. A reply of just the letter or of 'Atsakymas: <letter>' counts. Follows the publisher's 'generation' format for instruction-tuned models.",
    "url": "https://huggingface.co/datasets/mrlbenchmarks/global-piqa-parallel",
    "chance": 0.25,
    "majority": null,
@@ -1067,17 +792,6 @@ window.DATA = {
     0.3107,
     0.2039,
     0.233
-   ],
-   "text": [
-    0.3786,
-    0.3204,
-    0.2427,
-    0.2913,
-    0.3301,
-    0.2524,
-    0.2524,
-    0.2136,
-    0.2136
    ]
   },
   {
@@ -1106,17 +820,6 @@ window.DATA = {
     0.4105,
     0.4599,
     0.3048
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -1145,17 +848,6 @@ window.DATA = {
     0.3389,
     0.0538,
     0.0364
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -1170,7 +862,7 @@ window.DATA = {
    "overlap": "HellaSwag (Neurotechnology)",
    "where": "English benchmark translated automatically, with automatic checks. People checked a sample in 17 languages",
    "note": "",
-   "changes": "Publisher's Lithuanian template ('local_template'), unchanged, sent as one chat message. A reply of just the letter or of 'Atsakymas: <letter>' counts, published option letters only. Also scored by answer text, using the publisher's 'lighteval' version of each item.",
+   "changes": "Publisher's Lithuanian template ('local_template'), unchanged, sent as one chat message. A reply of just the letter or of 'Atsakymas: <letter>' counts, published option letters only.",
    "url": "https://huggingface.co/datasets/aialt/MuBench",
    "chance": 0.25,
    "majority": null,
@@ -1184,17 +876,6 @@ window.DATA = {
     0.4206,
     0.2494,
     0.253
-   ],
-   "text": [
-    0.6256,
-    0.5996,
-    0.4433,
-    0.3803,
-    0.4768,
-    0.3369,
-    0.4036,
-    0.4407,
-    0.295
    ]
   },
   {
@@ -1209,7 +890,7 @@ window.DATA = {
    "overlap": "WinoGrande (Neurotechnology)",
    "where": "English benchmark translated automatically, with automatic checks. People checked a sample in 17 languages",
    "note": "",
-   "changes": "Publisher's Lithuanian template ('local_template'), unchanged, sent as one chat message. A reply of just the letter or of 'Atsakymas: <letter>' counts, published option letters only. Also scored by answer text, using the publisher's 'lighteval' version of each item.",
+   "changes": "Publisher's Lithuanian template ('local_template'), unchanged, sent as one chat message. A reply of just the letter or of 'Atsakymas: <letter>' counts, published option letters only.",
    "url": "https://huggingface.co/datasets/aialt/MuBench",
    "chance": 0.5,
    "majority": null,
@@ -1223,17 +904,6 @@ window.DATA = {
     0.5045,
     0.4938,
     0.5037
-   ],
-   "text": [
-    0.582,
-    0.5713,
-    0.5392,
-    0.5243,
-    0.5622,
-    0.4979,
-    0.5128,
-    0.54,
-    0.5062
    ]
   },
   {
@@ -1248,7 +918,7 @@ window.DATA = {
    "overlap": "",
    "where": "Reading questions on FLORES-200 passages, translated from English by people",
    "note": "",
-   "changes": "Lithuanian zero-shot prompt with lettered options. A reply of just the letter or of 'Atsakymas: <letter>' counts. Also scored by answer text.",
+   "changes": "Lithuanian zero-shot prompt with lettered options. A reply of just the letter or of 'Atsakymas: <letter>' counts.",
    "url": "https://huggingface.co/datasets/facebook/belebele",
    "chance": 0.25,
    "majority": null,
@@ -1262,17 +932,6 @@ window.DATA = {
     0.6044,
     0.2667,
     0.2567
-   ],
-   "text": [
-    0.56,
-    0.5844,
-    0.5044,
-    0.4189,
-    0.4922,
-    0.41,
-    0.4378,
-    0.4011,
-    0.3356
    ]
   },
   {
@@ -1301,17 +960,6 @@ window.DATA = {
     0.6559,
     0.4446,
     0.0786
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -1340,17 +988,6 @@ window.DATA = {
     0.9521,
     0.6411,
     0.482
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -1379,17 +1016,6 @@ window.DATA = {
     0.337,
     0.3874,
     0.4506
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -1418,17 +1044,6 @@ window.DATA = {
     0.708,
     0.2798,
     0.351
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -1457,17 +1072,6 @@ window.DATA = {
     0.8937,
     0.9638,
     0.7399
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -1496,17 +1100,6 @@ window.DATA = {
     0.9195,
     0.9661,
     0.7661
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -1535,17 +1128,6 @@ window.DATA = {
     0.6984,
     0.7508,
     0.6557
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -1574,17 +1156,6 @@ window.DATA = {
     0.5199,
     0.0382,
     0.1294
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -1613,17 +1184,6 @@ window.DATA = {
     0.345,
     0.3393,
     0.4379
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -1652,17 +1212,6 @@ window.DATA = {
     0.2801,
     0.2847,
     0.287
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -1691,17 +1240,6 @@ window.DATA = {
     0.3559,
     0.1455,
     0.026
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -1730,17 +1268,6 @@ window.DATA = {
     0.2455,
     0.0684,
     0.0396
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -1769,17 +1296,6 @@ window.DATA = {
     0.2213,
     0.0848,
     0.1648
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -1808,17 +1324,6 @@ window.DATA = {
     0.2681,
     0.0759,
     0.0365
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -1847,17 +1352,6 @@ window.DATA = {
     0.56,
     0.1981,
     0.2326
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -1886,17 +1380,6 @@ window.DATA = {
     0.5274,
     0.2427,
     0.1523
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -1925,17 +1408,6 @@ window.DATA = {
     0.271,
     0.0753,
     0.0371
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -1964,17 +1436,6 @@ window.DATA = {
     0.3588,
     0.1985,
     0.1431
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -2003,17 +1464,6 @@ window.DATA = {
     0.12,
     0.18,
     0.1433
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -2042,17 +1492,6 @@ window.DATA = {
     0.364,
     0.1967,
     0.1444
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -2081,17 +1520,6 @@ window.DATA = {
     0.1909,
     0.1843,
     0.2036
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -2120,17 +1548,6 @@ window.DATA = {
     1.3203,
     0.8915,
     1.7604
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -2159,17 +1576,6 @@ window.DATA = {
     38.1304,
     49.035,
     17.8311
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -2198,17 +1604,6 @@ window.DATA = {
     33.162,
     40.6187,
     15.4319
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -2237,17 +1632,6 @@ window.DATA = {
     38.2187,
     56.9419,
     15.9628
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -2276,17 +1660,6 @@ window.DATA = {
     34.1591,
     44.7644,
     17.0704
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -2315,17 +1688,6 @@ window.DATA = {
     52.3333,
     56.1907,
     29.0812
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -2354,17 +1716,6 @@ window.DATA = {
     54.7536,
     65.5544,
     32.9253
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -2393,17 +1744,6 @@ window.DATA = {
     52.7731,
     58.6296,
     28.9182
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -2432,17 +1772,6 @@ window.DATA = {
     38.0181,
     49.0184,
     17.8847
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -2471,17 +1800,6 @@ window.DATA = {
     52.308,
     56.2218,
     29.1312
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   },
   {
@@ -2510,17 +1828,6 @@ window.DATA = {
     43.9546,
     45.2182,
     21.7315
-   ],
-   "text": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
    ]
   }
  ],

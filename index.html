@@ -59,7 +59,6 @@ dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 
     <label>Search<input type="search" id="q" placeholder="MMLU, grammar, legal"></label>
     <label>Topic<select id="topic"></select></label>
     <label>Origin<select id="origin"></select></label>
-    <label>Multiple-choice score<select id="kind"><option value="scores">Letter chosen</option><option value="text">Answer text</option></select></label>
     <label class="check"><input type="checkbox" id="dup"> Show repeats</label>
     <button class="plain" id="reset">Reset</button>
   </div>
@@ -95,8 +94,7 @@ function modelTable() {
     ...topics.map((t, k) => ({ title: t, field: 't' + k, ...num }))] });
   document.querySelectorAll('[data-set]').forEach(b => b.ariaPressed = String(b.dataset.set === set));
 }
-const vals = r => $('kind').value === 'text' && r.text.some(v => v != null) ? r.text : r.scores;
-function benchRows() { return D.rows.map(r => { const v = vals(r), got = v.filter(x => x != null); return { r, id: r.id, name: r.name, topic: r.topic, origin: r.origin, items: r.items, metric: v === r.text ? 'Accuracy, answer text' : r.metric + (r.low ? ' (lower is better)' : ''), best: fmt(r, (r.low ? Math.min : Math.max)(...got)), ...Object.fromEntries(v.map((x, i) => ['m' + i, x])) }; }); }
+function benchRows() { return D.rows.map(r => { const v = r.scores; return { r, id: r.id, name: r.name, topic: r.topic, origin: r.origin, items: r.items, metric: r.metric + (r.low ? ' (lower is better)' : ''), best: fmt(r, (r.low ? Math.min : Math.max)(...v)), ...Object.fromEntries(v.map((x, i) => ['m' + i, x])) }; }); }
 const shown = x => { const q = $('q').value.toLowerCase().trim(), o = $('origin').value, r = x.r; return ($('dup').checked || !r.overlap) && (!$('topic').value || r.topic === $('topic').value) && (!o || (o === '*' ? NATIVE.includes(r.origin) : r.origin === o)) && (!q || [r.name, r.id, r.topic, r.origin, r.metric, r.where].join(' ').toLowerCase().includes(q)); };
 function benchTable() {
   t2 = new Tabulator('#t2', { data: benchRows(), index: 'id', layout: 'fitDataFill', maxHeight: '75vh', selectableRows: false, groupBy: 'topic', groupHeader: (v, n) => `${v} <span>(${n})</span>`, placeholder: 'No benchmarks match. Change the filters or press Reset.', initialFilter: shown, columns: [
@@ -122,8 +120,7 @@ $('topic').append(new Option('All topics', ''), ...D.topics.map(t => new Option(
 document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => show(b.dataset.view));
 document.querySelectorAll('[data-set]').forEach(b => b.onclick = () => { set = b.dataset.set; $('detail').replaceChildren(); modelTable(); });
 $('q').oninput = refilter; for (const id of ['topic', 'origin', 'dup']) $(id).onchange = refilter;
-$('kind').onchange = () => t2.replaceData(benchRows());
-$('reset').onclick = () => { for (const id of ['q', 'topic', 'origin']) $(id).value = ''; $('kind').value = 'scores'; $('dup').checked = false; t2.clearSort(); t2.replaceData(benchRows()).then(refilter); };
+$('reset').onclick = () => { for (const id of ['q', 'topic', 'origin']) $(id).value = ''; $('dup').checked = false; t2.clearSort(); refilter(); };
 modelTable(); show('models', true);
 </script>
 </body>
