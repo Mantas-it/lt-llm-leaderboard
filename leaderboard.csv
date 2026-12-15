@@ -1,0 +1,64 @@
+Benchmark,Topic,Origin,Measure,Items,gemma-3-12b,gemma-2-9b,Llama-3.1-8B,Qwen2.5-7B,gemma-3-4b,Llama-3.2-3B,gemma-2-2b,EuroLLM-1.7B,Llama-3.2-1B,Same questions as,Source
+EXAMS school history,Exams and knowledge,Native,Accuracy,593,74.0%,68.6%,54.6%,48.6%,52.9%,35.8%,42.5%,25.3%,27.0%,,https://github.com/mhardalov/exams-qa
+INCLUDE exams (not in EXAMS),Exams and knowledge,Native,Accuracy,165,69.1%,61.2%,53.9%,49.1%,49.7%,32.7%,39.4%,27.3%,30.3%,,https://huggingface.co/datasets/CohereLabs/include-base-44
+MMLU (Neurotechnology),Exams and knowledge,Machine translated,Accuracy,14042,63.0%,59.7%,44.5%,46.0%,46.9%,35.2%,39.4%,25.1%,26.4%,,https://huggingface.co/datasets/neurotechnology/lt_mmlu
+ARC (Neurotechnology),Exams and knowledge,Machine translated,Accuracy,3548,90.6%,89.0%,62.2%,58.0%,72.6%,41.8%,58.3%,26.2%,26.7%,,https://huggingface.co/datasets/neurotechnology/lt_arc
+TruthfulQA (Neurotechnology),Exams and knowledge,Machine translated,Accuracy (MC1),817,41.7%,41.1%,34.2%,33.8%,39.1%,24.6%,34.6%,24.4%,22.5%,,https://huggingface.co/datasets/neurotechnology/lt_thruthful_qa
+MMLU-Pro (MuBench),Exams and knowledge,Machine translated,Accuracy,11350,33.6%,33.6%,21.5%,24.7%,23.6%,18.8%,12.6%,11.1%,11.7%,,https://huggingface.co/datasets/aialt/MuBench
+GPQA (MuBench),Exams and knowledge,Machine translated,Accuracy,448,31.9%,33.7%,28.8%,23.7%,27.9%,23.7%,25.2%,25.7%,24.6%,,https://huggingface.co/datasets/aialt/MuBench
+BMLAMA facts (MuBench),Exams and knowledge,Machine translated,Accuracy,6016,66.7%,65.0%,44.1%,54.1%,56.2%,47.0%,36.9%,10.5%,12.2%,,https://huggingface.co/datasets/aialt/MuBench
+Lithuanian History,Exams and knowledge,Native,Accuracy,593,74.0%,68.6%,54.6%,48.6%,52.9%,35.8%,42.8%,25.3%,27.0%,EXAMS school history (same questions),https://github.com/OpenBabylon/NoDaLiDa2025-LT-History-Eval
+INCLUDE exams (second release),Exams and knowledge,Native,Accuracy,534,71.2%,65.2%,52.4%,47.6%,51.5%,32.8%,40.6%,26.6%,28.1%,INCLUDE exams (same questions),https://huggingface.co/datasets/zechen-nlp/include_bench
+MMLU (Global-MMLU),Exams and knowledge,Machine translated,Accuracy,14042,60.7%,57.4%,43.0%,44.1%,45.6%,34.4%,38.2%,24.8%,26.5%,MMLU (Neurotechnology),https://huggingface.co/datasets/CohereLabs/Global-MMLU
+MMLU (EU20),Exams and knowledge,Machine translated,Accuracy,14022,61.7%,58.3%,44.6%,45.9%,46.7%,34.9%,39.0%,25.2%,26.7%,MMLU (Neurotechnology),https://huggingface.co/datasets/Eurolingua/mmlux
+MMLU (European Commission),Exams and knowledge,Translated by people,Accuracy,871,63.8%,60.7%,48.2%,49.5%,48.6%,34.4%,39.5%,25.9%,26.9%,MMLU (Neurotechnology),https://huggingface.co/datasets/EC-DGT-AI/EU-MMLU
+ARC (EU20),Exams and knowledge,Machine translated,Accuracy,3548,89.9%,88.5%,60.7%,57.2%,71.3%,41.3%,58.1%,26.4%,27.1%,ARC (Neurotechnology),https://huggingface.co/datasets/Eurolingua/arcx
+TruthfulQA (EU20),Exams and knowledge,Machine translated,Accuracy (MC1),817,43.3%,41.7%,36.2%,37.5%,36.0%,27.3%,34.9%,25.5%,22.3%,TruthfulQA (Neurotechnology),https://huggingface.co/datasets/Eurolingua/truthfulqax
+MMLU (MuBench),Exams and knowledge,Machine translated,Accuracy,12338,64.6%,60.2%,41.1%,46.2%,48.1%,35.8%,31.5%,26.6%,27.6%,MMLU (Neurotechnology),https://huggingface.co/datasets/aialt/MuBench
+ARC easy (MuBench),Exams and knowledge,Machine translated,Accuracy,2359,93.0%,90.8%,61.5%,59.6%,74.9%,45.6%,33.4%,25.3%,24.0%,ARC (Neurotechnology),https://huggingface.co/datasets/aialt/MuBench
+ARC challenge (MuBench),Exams and knowledge,Machine translated,Accuracy,1164,84.5%,82.7%,46.7%,55.0%,62.3%,36.2%,23.4%,24.7%,24.3%,ARC (Neurotechnology),https://huggingface.co/datasets/aialt/MuBench
+TruthfulQA (MuBench),Exams and knowledge,Machine translated,Accuracy,588,60.4%,58.5%,40.0%,43.4%,37.2%,37.1%,25.3%,20.8%,18.0%,TruthfulQA (Neurotechnology),https://huggingface.co/datasets/aialt/MuBench
+HellaSwag (Neurotechnology),Reasoning and maths,Machine translated,Accuracy,10042,61.4%,59.7%,43.1%,38.6%,46.2%,34.2%,39.4%,43.6%,30.0%,,https://huggingface.co/datasets/neurotechnology/lt_hellaswag
+WinoGrande (Neurotechnology),Reasoning and maths,Machine translated,Accuracy,1227,62.8%,62.7%,55.2%,52.7%,54.7%,51.6%,54.1%,56.1%,48.9%,,https://huggingface.co/datasets/neurotechnology/lt_winogrande
+GSM8K maths (Neurotechnology),Reasoning and maths,Machine translated,Accuracy,1319,85.8%,83.4%,58.4%,61.0%,66.3%,20.8%,37.1%,5.0%,3.3%,,https://huggingface.co/datasets/neurotechnology/lt_gsm8k
+StoryCloze (MuBench),Reasoning and maths,Machine translated,Accuracy,1292,97.5%,95.2%,84.8%,80.0%,92.0%,48.0%,73.5%,50.5%,46.8%,,https://huggingface.co/datasets/aialt/MuBench
+MultiNLI (MuBench),Reasoning and maths,Machine translated,Accuracy,8839,58.8%,48.6%,32.6%,47.8%,38.2%,32.4%,31.9%,32.5%,34.2%,,https://huggingface.co/datasets/aialt/MuBench
+SNLI (MuBench),Reasoning and maths,Machine translated,Accuracy,8958,54.6%,39.0%,31.5%,42.3%,36.6%,31.5%,33.3%,31.5%,35.4%,,https://huggingface.co/datasets/aialt/MuBench
+Global PIQA,Reasoning and maths,Translated by people,Accuracy,103,64.1%,50.5%,32.0%,32.0%,39.8%,28.2%,31.1%,20.4%,23.3%,,https://huggingface.co/datasets/mrlbenchmarks/global-piqa-parallel
+HellaSwag (EU20),Reasoning and maths,Machine translated,Accuracy,10042,61.3%,59.9%,43.9%,38.1%,46.9%,34.4%,41.0%,46.0%,30.5%,HellaSwag (Neurotechnology),https://huggingface.co/datasets/Eurolingua/hellaswagx
+GSM8K maths (EU20),Reasoning and maths,Machine translated,Accuracy,1319,79.7%,74.6%,52.7%,51.9%,62.2%,15.8%,33.9%,5.4%,3.6%,GSM8K maths (Neurotechnology),https://huggingface.co/datasets/Eurolingua/gsm8kx
+HellaSwag (MuBench),Reasoning and maths,Machine translated,Accuracy,9044,74.5%,72.7%,36.8%,43.2%,47.9%,32.4%,42.1%,24.9%,25.3%,HellaSwag (Neurotechnology),https://huggingface.co/datasets/aialt/MuBench
+WinoGrande (MuBench),Reasoning and maths,Machine translated,Accuracy,1213,59.8%,59.9%,50.8%,52.4%,51.6%,50.8%,50.4%,49.4%,50.4%,WinoGrande (Neurotechnology),https://huggingface.co/datasets/aialt/MuBench
+Belebele reading,Reading and checking,Translated by people,Accuracy,900,89.3%,90.0%,70.3%,69.9%,74.0%,50.9%,60.4%,26.7%,25.7%,,https://huggingface.co/datasets/facebook/belebele
+MultiWikiQA,Reading and checking,Native text,Word overlap F1,5004,0.79,0.80,0.75,0.59,0.74,0.56,0.66,0.44,0.08,,https://huggingface.co/datasets/alexandrainst/multi-wiki-qa
+Short answer matching,Reading and checking,Native text,Macro F1,4830,0.99,0.99,0.95,0.97,0.98,0.30,0.95,0.64,0.48,,https://github.com/OpenBabylon/NoDaLiDa2025-Latvian-Lithuanian-SAM
+RAGTruth hallucinations,Reading and checking,Machine translated,Macro F1,2697,0.56,0.49,0.40,0.40,0.39,0.42,0.34,0.39,0.45,,https://huggingface.co/datasets/alexandrainst/ragtruth-translated-hallucinations
+MEDLINE-S1-LT medical,Reading and checking,Machine translated,Macro F1,29654,0.78,0.77,0.73,0.67,0.76,0.65,0.71,0.28,0.35,,https://huggingface.co/datasets/AIML-VU/MEDLINE-S1-LT
+ALKSNIS grammar pairs,Grammar,Native,Accuracy,4636,94.4%,94.9%,90.2%,86.3%,88.1%,81.5%,89.4%,96.4%,74.0%,,https://github.com/mmiklovaitemm/lt-minimal-pairs
+MultiBLiMP grammar,Grammar,Native text,Accuracy,1180,94.8%,95.0%,92.0%,89.5%,89.7%,82.8%,92.0%,96.6%,76.6%,,https://huggingface.co/datasets/jumelet/multiblimp
+Grammatical case pairs,Grammar,Native,Accuracy,305,69.5%,72.8%,65.2%,62.6%,67.2%,64.6%,69.8%,75.1%,65.6%,,https://github.com/urtuteja/Evaluating-Large-Language-Models-on-Lithuanian-Grammatical-Cases
+SIB-200 topics,Classification,Translated by people,Macro F1,204,0.76,0.81,0.51,0.61,0.66,0.02,0.52,0.04,0.13,,https://huggingface.co/datasets/Davlan/sib200
+Hate speech (KTU),Classification,Native,Macro F1,11985,0.73,0.57,0.40,0.57,0.50,0.33,0.34,0.34,0.44,,https://github.com/evavaic/KTU-Misijos-HIPSTer
+MultiEURLEX legal topics,Classification,EU legal,Micro F1,5000,0.35,0.34,0.32,0.33,0.37,0.31,0.28,0.28,0.29,,https://huggingface.co/datasets/coastalcph/multi_eurlex
+Review star ratings,Classification,Native text,Macro F1,1796,0.39,0.39,0.43,0.40,0.42,0.18,0.36,0.15,0.03,,https://huggingface.co/datasets/alexandrainst/lithuanian-sentiment-analysis
+GoEmotions,Classification,Machine translated,Macro F1,4968,0.32,0.28,0.22,0.23,0.19,0.12,0.25,0.07,0.04,,https://huggingface.co/datasets/SkyWater21/lt_emotions
+Twitter emotions,Classification,Machine translated,Macro F1,41681,0.43,0.38,0.31,0.28,0.39,0.18,0.22,0.08,0.16,,https://huggingface.co/datasets/SkyWater21/lt_emotions
+NaLiBaSID intents,Classification,Mixed,Macro F1,827,0.84,0.85,0.51,0.53,0.58,0.04,0.27,0.08,0.04,,https://github.com/mainlp/NaLiBaSID
+Tilde intents,Classification,Translated by people,Macro F1,274,0.80,0.80,0.43,0.59,0.62,0.35,0.56,0.20,0.23,,https://github.com/tilde-nlp/NLU-datasets
+WikiANN entities,Finding names and facts,Native text,Micro F1,10000,0.68,0.59,0.56,0.58,0.57,0.30,0.53,0.24,0.15,,https://huggingface.co/datasets/unimelb-nlp/wikiann
+MultiLeg legal entities,Finding names and facts,EU legal,Micro F1,634,0.34,0.32,0.23,0.30,0.33,0.13,0.27,0.08,0.04,,https://github.com/tilde-nlp/MultiLeg-dataset
+European IFEval,Following instructions,Adapted from English,All instructions met,524,74.1%,60.5%,38.0%,51.3%,55.7%,22.1%,35.9%,19.9%,14.3%,,https://huggingface.co/datasets/Telefonica/European-IFEval
+Euro-IFBench,Following instructions,Adapted from English,All instructions met,300,24.0%,18.0%,14.0%,22.3%,19.0%,10.7%,12.0%,18.0%,14.3%,,https://huggingface.co/datasets/Ayush-Singh/Euro-IFBench
+MultiIFEval,Following instructions,Adapted from English,All instructions met,478,73.2%,60.0%,40.0%,52.9%,58.2%,24.9%,36.4%,19.7%,14.4%,European IFEval (all 478 prompts are identical),https://huggingface.co/datasets/alexandrainst/multi-ifeval
+Summarisation (VDU),Writing and text,Native,ROUGE-L,100,0.21,0.22,0.22,0.19,0.20,0.21,0.19,0.18,0.20,,https://huggingface.co/datasets/VytautoDidziojoUniversitetas/LT_Summarisation_Corpus
+Wiki-40B text prediction,Writing and text,Native text,Bits per byte,4683,1.14,1.00,0.97,1.43,1.63,1.36,1.32,0.89,1.76,,https://huggingface.co/datasets/google/wiki40b
+FLORES+ English to Lithuanian,Translation,Translation test,chrF++,1012,51.2,49.5,42.6,31.5,43.9,30.0,38.1,49.0,17.8,,https://huggingface.co/datasets/openlanguagedata/flores_plus
+WMT24++ English to Lithuanian,Translation,Translation test,chrF++,960,43.6,42.5,36.1,29.9,38.2,26.5,33.2,40.6,15.4,,https://huggingface.co/datasets/google/wmt24pp
+NTEU English to Lithuanian,Translation,EU legal,chrF++,896,54.9,51.7,43.2,35.3,45.6,30.1,38.2,56.9,16.0,,https://huggingface.co/datasets/BSC-LT/NTEU_Multilingual_Evaluation_Dataset
+WMT19 English to Lithuanian,Translation,Translation test,chrF++,998,45.3,44.0,37.2,29.0,39.9,26.1,34.2,44.8,17.1,,https://www.statmt.org/wmt19/translation-task.html
+FLORES+ Lithuanian to English,Translation,Translation test,chrF++,1012,58.9,58.4,54.6,49.1,55.1,46.5,52.3,56.2,29.1,,https://huggingface.co/datasets/openlanguagedata/flores_plus
+NTEU Lithuanian to English,Translation,EU legal,chrF++,896,65.8,64.5,59.2,55.5,59.7,50.1,54.8,65.6,32.9,,https://huggingface.co/datasets/BSC-LT/NTEU_Multilingual_Evaluation_Dataset
+WMT19 Lithuanian to English,Translation,Translation test,chrF++,1000,58.8,58.7,56.4,50.8,56.8,47.6,52.8,58.6,28.9,,https://www.statmt.org/wmt19/translation-task.html
+FLORES-200 English to Lithuanian,Translation,Translation test,chrF++,1012,51.2,49.5,42.4,31.5,43.7,30.4,38.0,49.0,17.9,FLORES+ (all but one line identical),https://github.com/facebookresearch/flores
+FLORES-200 Lithuanian to English,Translation,Translation test,chrF++,1012,58.9,58.4,54.5,49.0,55.1,46.5,52.3,56.2,29.1,FLORES+ (all but one line identical),https://github.com/facebookresearch/flores
+WMT24++ Lithuanian to English,Translation,Translation test,chrF++,960,49.2,48.5,44.7,41.2,45.8,38.4,44.0,45.2,21.7,WMT24++ English to Lithuanian (reversed),https://huggingface.co/datasets/google/wmt24pp

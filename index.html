@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lithuanian LLM benchmark scores</title>
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#fff, #15181a); --ink: light-dark(#1b2124, #e6eaeb); --soft: light-dark(#5b666b, #9aa6ab); --line: light-dark(#dde3e5, #30373a); --panel: light-dark(#f4f6f7, #1d2224); --accent: light-dark(#00695c, #5cc9b8); --tint: light-dark(#d5ece8, #1c443f); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }
+main { max-width: 1440px; margin: 0 auto; padding: 28px 20px 60px; }
+h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; }
+p { margin: 0 0 14px; max-width: 75ch; }
+a { color: var(--accent); }
+.soft { color: var(--soft); }
+.controls { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end; margin: 20px 0 12px; }
+.controls label { display: grid; gap: 4px; font-size: 13px; color: var(--soft); }
+.controls .check { display: flex; align-items: center; gap: 6px; min-height: 38px; color: var(--ink); font-size: 14px; }
+input[type=search], select, button.plain { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; min-height: 38px; }
+details.models { margin-bottom: 14px; } details.models summary { cursor: pointer; }
+details.models div { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 10px 0; }
+.wrap { overflow: auto; max-height: 78vh; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: separate; border-spacing: 0; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+th { position: sticky; top: 0; background: var(--panel); z-index: 2; font-size: 13px; padding: 0; }
+th button { font: inherit; font-weight: 600; color: inherit; background: none; border: 0; padding: 10px 12px; cursor: pointer; width: 100%; text-align: inherit; white-space: nowrap; }
+th:first-child, td:first-child { position: sticky; left: 0; text-align: left; background: var(--bg); z-index: 1; }
+th:first-child { z-index: 3; background: var(--panel); }
+.left { text-align: left; }
+td:first-child button { font: inherit; font-weight: 600; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; white-space: normal; min-width: 200px; }
+td:first-child button:hover { color: var(--accent); }
+td.best { font-weight: 700; background: var(--tint); }
+tr.more td { text-align: left; white-space: normal; background: var(--panel); position: static; padding: 14px 16px; }
+tr.more .box { position: sticky; left: 16px; max-width: min(760px, calc(100vw - 80px)); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; } dt { color: var(--soft); } dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 640px) { main { padding: 20px 16px 40px; } .controls label:not(.check), .controls input[type=search], .controls select { width: 100%; } td:first-child button { min-width: 130px; } dl { grid-template-columns: 1fr; } dd { margin-bottom: 8px; } }
+</style>
+</head>
+<body>
+<main>
+<h1 id="title"></h1>
+<p id="intro"></p>
+<div class="controls">
+  <label>Search<input type="search" id="q" placeholder="MMLU, grammar, legal"></label>
+  <label>Topic<select id="topic"></select></label>
+  <label>Origin<select id="origin"></select></label>
+  <label>Multiple-choice score<select id="kind"><option value="scores">Letter chosen</option><option value="text">Answer text</option></select></label>
+  <label class="check"><input type="checkbox" id="dup"> Show repeats</label>
+  <button class="plain" id="reset">Reset</button>
+</div>
+<details class="models"><summary>Choose models</summary><div id="models"></div></details>
+<p class="soft" id="count" aria-live="polite"></p>
+<div class="wrap" tabindex="0" role="region" aria-label="Scores"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
+<p class="soft" style="margin-top:14px">The best score among the models shown is highlighted. Scores are only comparable within a row. Each benchmark name opens its details and source. <a href="data/scores.csv">Download the scores (CSV)</a></p>
+</main>
+<script src="data/scores.js"></script>
+<script>
+const D = window.DATA, $ = id => document.getElementById(id), NATIVE = ['Native', 'Native text'];
+const S = { q: '', topic: '', origin: '', kind: 'scores', dup: false, sort: null, dir: -1, off: new Set(), open: new Set() };
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+$('title').textContent = document.title = D.name;
+$('intro').textContent = `${D.models.length} open models on ${D.rows.length} Lithuanian text benchmarks, run with the same settings. Filter by origin to separate tests written in Lithuanian from translated ones.`;
+const fill = (id, all, list) => $(id).append(new Option(all, ''), ...list.map(x => new Option(...[].concat(x))));
+fill('topic', 'All topics', D.topics); fill('origin', 'All origins', [['All native Lithuanian', '*'], ...D.origins]);
+D.models.forEach((m, i) => $('models').append(el('label', {}, el('input', { type: 'checkbox', checked: true, onchange: e => { e.target.checked ? S.off.delete(i) : S.off.add(i); if (S.sort === i && S.off.has(i)) S.sort = null; draw(); } }), ' ' + m.short)));
+const fmt = (r, v) => v == null ? '–' : r.pct ? (100 * v).toFixed(1) + '%' : v.toFixed(r.metric === 'chrF++' ? 1 : 2);
+const vals = r => S.kind === 'text' && r.text.some(v => v != null) ? r.text : r.scores;
+const isText = r => vals(r) === r.text;
+const key = (r, k) => typeof k === 'number' ? vals(r)[k] : r[k];
+function sortBy(k) { const first = typeof k === 'number' || k === 'items' ? -1 : 1; if (S.sort !== k) { S.sort = k; S.dir = first; } else if (S.dir === first) S.dir = -first; else S.sort = null; draw(); }
+function draw() {
+  const cols = D.models.map((m, i) => i).filter(i => !S.off.has(i)), q = S.q.toLowerCase().trim();
+  let R = D.rows.filter(r => (S.dup || !r.overlap) && (!S.topic || r.topic === S.topic) && (!S.origin || (S.origin === '*' ? NATIVE.includes(r.origin) : r.origin === S.origin)) && (!q || [r.name, r.id, r.topic, r.origin, r.metric, r.where].join(' ').toLowerCase().includes(q)));
+  if (S.sort !== null) R = [...R].sort((a, b) => { const x = key(a, S.sort), y = key(b, S.sort); return S.dir * (typeof x === 'string' ? x.localeCompare(y) : x - y); });
+  const th = (label, k, cls = '', title = '') => { const on = S.sort === k, h = el('th', { scope: 'col', className: cls, title }, el('button', { onclick: () => { sortBy(k); [...$('head').querySelectorAll('button')].find(b => b.dataset.k === String(k))?.focus(); } }, label + (on ? (S.dir < 0 ? ' ↓' : ' ↑') : ''))); h.firstChild.dataset.k = k; h.ariaSort = on ? (S.dir < 0 ? 'descending' : 'ascending') : 'none'; return h; };
+  $('head').replaceChildren(el('tr', {}, th('Benchmark', 'name'), th('Origin', 'origin', 'left'), th('Measure', 'metric', 'left'), th('Items', 'items'), ...cols.map(i => th(D.models[i].short, i, '', D.models[i].id))));
+  $('body').replaceChildren(...R.flatMap(r => {
+    const v = vals(r), shown = cols.map(i => v[i]).filter(x => x != null), best = shown.length ? fmt(r, (r.low ? Math.min : Math.max)(...shown)) : null, open = S.open.has(r.id);
+    const b = el('button', { onclick: () => { open ? S.open.delete(r.id) : S.open.add(r.id); draw(); $('b-' + r.id)?.focus(); }, id: 'b-' + r.id }, r.name); b.ariaExpanded = open;
+    const row = el('tr', {}, el('td', {}, b), el('td', { className: 'left' }, r.origin), el('td', { className: 'left' }, isText(r) ? 'Accuracy, answer text' : r.metric + (r.low ? ' (lower is better)' : '')), el('td', {}, r.items.toLocaleString('en')), ...cols.map(i => el('td', { className: cols.length > 1 && fmt(r, v[i]) === best ? 'best' : '' }, fmt(r, v[i]))));
+    if (!open) return [row];
+    const info = [['Topic', r.topic], ['Where it comes from', r.where], ['Keep in mind', r.note], ['Guessing scores', r.chance ? (100 * r.chance).toFixed(0) + '%' : ''], ['Shares questions with', r.overlap], ['How it was run', r.changes]].filter(x => x[1]);
+    const dl = el('dl', {}, ...info.flatMap(([a, c]) => [el('dt', {}, a), el('dd', {}, c)]), el('dt', {}, 'Get the benchmark'), el('dd', {}, el('a', { href: r.url, target: '_blank', rel: 'noopener' }, r.url)));
+    return [row, el('tr', { className: 'more' }, el('td', { colSpan: 4 + cols.length }, el('div', { className: 'box' }, dl)))];
+  }));
+  if (!R.length) $('body').append(el('tr', { className: 'more' }, el('td', { colSpan: 4 + cols.length }, 'No benchmarks match. Change the filters or press Reset.')));
+  $('count').textContent = `${R.length} of ${D.rows.length} benchmarks` + (S.dup ? '' : '. Benchmarks that repeat the same questions are hidden.');
+}
+$('q').oninput = e => { S.q = e.target.value; draw(); };
+for (const id of ['topic', 'origin', 'kind']) $(id).onchange = e => { S[id] = e.target.value; draw(); };
+$('dup').onchange = e => { S.dup = e.target.checked; draw(); };
+$('reset').onclick = () => { Object.assign(S, { q: '', topic: '', origin: '', kind: 'scores', dup: false, sort: null }); S.off.clear(); S.open.clear(); for (const id of ['q', 'topic', 'origin']) $(id).value = ''; $('kind').value = 'scores'; $('dup').checked = false; document.querySelectorAll('#models input').forEach(c => c.checked = true); draw(); };
+draw();
+</script>
+</body>
+</html>
