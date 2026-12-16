@@ -4,6 +4,7 @@ window.DATA = {
   {
    "id": "google/gemma-3-12b-it",
    "short": "gemma-3-12b",
+   "mode": "",
    "revision": "96b6f1eccf38110c56df3a15bffe176da04bfd80",
    "date": "2026-12-14",
    "note": ""
@@ -11,6 +12,7 @@ window.DATA = {
   {
    "id": "google/gemma-2-9b-it",
    "short": "gemma-2-9b",
+   "mode": "",
    "revision": "11c9b309abf73637e4b6f9a3fa1e92e615547819",
    "date": "2026-12-13",
    "note": ""
@@ -18,6 +20,7 @@ window.DATA = {
   {
    "id": "meta-llama/Llama-3.1-8B-Instruct",
    "short": "Llama-3.1-8B",
+   "mode": "",
    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
    "date": "2026-12-14",
    "note": ""
@@ -25,6 +28,7 @@ window.DATA = {
   {
    "id": "Qwen/Qwen2.5-7B-Instruct",
    "short": "Qwen2.5-7B",
+   "mode": "",
    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
    "date": "2026-12-14",
    "note": ""
@@ -32,6 +36,7 @@ window.DATA = {
   {
    "id": "google/gemma-3-4b-it",
    "short": "gemma-3-4b",
+   "mode": "",
    "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
    "date": "2026-12-13",
    "note": ""
@@ -39,6 +44,7 @@ window.DATA = {
   {
    "id": "google/gemma-4-E4B-it",
    "short": "gemma-4-E4B",
+   "mode": "Thinking off",
    "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
    "date": "2026-12-15",
    "note": ""
@@ -46,6 +52,7 @@ window.DATA = {
   {
    "id": "meta-llama/Llama-3.2-3B-Instruct",
    "short": "Llama-3.2-3B",
+   "mode": "",
    "revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
    "date": "2026-12-14",
    "note": ""
@@ -53,6 +60,7 @@ window.DATA = {
   {
    "id": "google/gemma-2-2b-it",
    "short": "gemma-2-2b",
+   "mode": "",
    "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
    "date": "2026-12-14",
    "note": "Some multiple-choice scores are too low, because the model often opens with a phrase the scorer does not recognise."
@@ -60,6 +68,7 @@ window.DATA = {
   {
    "id": "utter-project/EuroLLM-1.7B-Instruct",
    "short": "EuroLLM-1.7B",
+   "mode": "",
    "revision": "a128f91d71776d9798b9006dc142be01f3f92201",
    "date": "2026-12-13",
    "note": "Favours one or two letters on multiple choice, so those scores are close to guessing."
@@ -67,6 +76,7 @@ window.DATA = {
   {
    "id": "meta-llama/Llama-3.2-1B-Instruct",
    "short": "Llama-3.2-1B",
+   "mode": "",
    "revision": "9213176726f574b556790deb65791e0c5aa438b6",
    "date": "2026-12-14",
    "note": "Near guessing on multiple choice. Its scored letters were not compared with its free answers."

@@ -33,6 +33,7 @@ nav { margin: 18px 0; }
 .tabulator .tabulator-placeholder .tabulator-placeholder-contents { color: var(--soft); font-size: 15px; font-weight: 400; }
 .tabulator-row.tabulator-group { background: var(--panel); border-color: var(--line); color: var(--ink); } .tabulator-row.tabulator-group span { color: var(--soft); }
 .name { font: inherit; font-weight: 600; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; white-space: normal; } .name:hover { color: var(--accent); text-decoration: underline; }
+.mode { display: block; font-size: 12px; font-weight: 400; color: var(--soft); } .meter .mode { line-height: 1.2; }
 .best { font-weight: 700; }
 #detail { margin-top: 20px; border: 1px solid var(--line); border-radius: 8px; padding: 18px; } #detail:empty { display: none; }
 #detail .head { display: flex; justify-content: space-between; gap: 16px; align-items: start; }
@@ -75,7 +76,8 @@ const D = window.DATA, $ = id => document.getElementById(id), NATIVE = ['Native'
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const fmt = (r, v) => v == null ? '–' : r.pct ? (100 * v).toFixed(1) + '%' : v.toFixed(r.metric === 'chrF++' ? 1 : 2);
 const mean = a => a.reduce((x, y) => x + y, 0) / a.length, N = D.models.length;
-const nameButton = (text, fn) => el('button', { className: 'name', onclick: e => { e.stopPropagation(); fn(); } }, text);
+const nameButton = (text, fn, mode) => el('button', { className: 'name', onclick: e => { e.stopPropagation(); fn(); } }, text, ...(mode ? [el('span', { className: 'mode' }, mode)] : []));
+const full = m => m.short + (m.mode ? ` (${m.mode.toLowerCase()})` : '');
 // Place of every model on a benchmark: 1 is best, ties share the average place
 D.rows.forEach(r => { r.place = r.scores.map(v => { const b = r.scores.filter(x => r.low ? x < v : x > v).length, same = r.scores.filter(x => x === v).length; return b + (same + 1) / 2; }); });
 const ranked = set => D.rows.filter(r => !r.overlap && !NO_RANK.includes(r.id) && (set === 'all' || NATIVE.includes(r.origin)));
@@ -85,11 +87,11 @@ let set = 'native', view = 'models', t1, t2;
 const heat = (cell, best, worst) => { const v = cell.getValue(); if (v != null) cell.getElement().style.background = `color-mix(in srgb, var(--heat) ${Math.round(55 * Math.max(0, (worst - v) / (worst - best)))}%, var(--bg))`; return v == null ? '–' : v.toFixed(1); };
 function modelTable() {
   const R = ranked(set), topics = D.topics.filter(t => R.some(r => r.topic === t)), num = { hozAlign: 'right', headerHozAlign: 'right', sorter: 'number', headerSortStartingDir: 'asc', minWidth: 136, formatter: c => heat(c, 1, N) };
-  const rows = D.models.map((m, i) => ({ i, model: m.short, overall: mean(R.map(r => r.place[i])), wins: R.filter(r => fmt(r, r.scores[i]) === fmt(r, (r.low ? Math.min : Math.max)(...r.scores))).length, ...Object.fromEntries(topics.map((t, k) => ['t' + k, mean(R.filter(r => r.topic === t).map(r => r.place[i]))])) }));
+  const rows = D.models.map((m, i) => ({ i, model: m.short, mode: m.mode, overall: mean(R.map(r => r.place[i])), wins: R.filter(r => fmt(r, r.scores[i]) === fmt(r, (r.low ? Math.min : Math.max)(...r.scores))).length, ...Object.fromEntries(topics.map((t, k) => ['t' + k, mean(R.filter(r => r.topic === t).map(r => r.place[i]))])) }));
   $('explain').textContent = `Average place among the ${N} models across ${R.length} ${set === 'native' ? 'benchmarks written in Lithuanian, not translated' : 'benchmarks, native and translated'}. 1 is best. Stronger colour is better. Text prediction (Wiki-40B) and benchmarks that repeat the same questions are not counted. Select a model for its strengths and weaknesses.`;
   t1?.destroy();
   t1 = new Tabulator('#t1', { data: rows, index: 'i', layout: 'fitColumns', selectableRows: false, initialSort: [{ column: 'overall', dir: 'asc' }], columns: [
-    { title: 'Model', field: 'model', frozen: true, minWidth: 130, widthGrow: 1.6, formatter: c => nameButton(c.getValue(), () => showModel(c.getData().i)) },
+    { title: 'Model', field: 'model', frozen: true, minWidth: 130, widthGrow: 1.6, formatter: c => nameButton(c.getValue(), () => showModel(c.getData().i), c.getData().mode) },
     { title: 'Average place', field: 'overall', ...num }, { title: 'Best on', field: 'wins', hozAlign: 'right', headerHozAlign: 'right', sorter: 'number', headerSortStartingDir: 'desc', minWidth: 80 },
     ...topics.map((t, k) => ({ title: t, field: 't' + k, ...num }))] });
   document.querySelectorAll('[data-set]').forEach(b => b.ariaPressed = String(b.dataset.set === set));
@@ -99,17 +101,17 @@ const shown = x => { const q = $('q').value.toLowerCase().trim(), o = $('origin'
 function benchTable() {
   t2 = new Tabulator('#t2', { data: benchRows(), index: 'id', layout: 'fitDataFill', maxHeight: '75vh', selectableRows: false, groupBy: 'topic', groupHeader: (v, n) => `${v} <span>(${n})</span>`, placeholder: 'No benchmarks match. Change the filters or press Reset.', initialFilter: shown, columns: [
     { title: 'Benchmark', field: 'name', frozen: true, width: innerWidth < 640 ? 150 : 240, formatter: c => nameButton(c.getValue(), () => showBench(c.getData().r)) },
-    ...D.models.map((m, i) => ({ title: m.short, field: 'm' + i, hozAlign: 'right', headerHozAlign: 'right', sorter: 'number', headerSortStartingDir: 'desc', formatter: c => { const d = c.getData(), s = fmt(d.r, c.getValue()); if (s === d.best) { c.getElement().classList.add('best'); c.getElement().style.background = 'color-mix(in srgb, var(--heat) 35%, var(--bg))'; } return s; } })),
+    ...D.models.map((m, i) => ({ title: m.short + (m.mode ? `<span class="mode">${m.mode}</span>` : ''), field: 'm' + i, hozAlign: 'right', headerHozAlign: 'right', sorter: 'number', headerSortStartingDir: 'desc', formatter: c => { const d = c.getData(), s = fmt(d.r, c.getValue()); if (s === d.best) { c.getElement().classList.add('best'); c.getElement().style.background = 'color-mix(in srgb, var(--heat) 35%, var(--bg))'; } return s; } })),
     { title: 'Origin', field: 'origin' }, { title: 'Measure', field: 'metric' }, { title: 'Items', field: 'items', hozAlign: 'right', headerHozAlign: 'right', sorter: 'number', formatter: c => c.getValue().toLocaleString('en') }] });
   t2.on('dataFiltered', (f, rows) => { $('count').textContent = `${rows.length} of ${D.rows.length} benchmarks. The best score in each row is highlighted. Compare scores within a row only. Select a benchmark for details and its source.`; });
 }
 const refilter = () => t2?.setFilter(shown);
 function panel(title, ...kids) { const d = $('detail'); d.replaceChildren(el('div', { className: 'head' }, el('h2', { tabIndex: -1 }, title), el('button', { className: 'plain', onclick: () => d.replaceChildren() }, 'Close')), ...kids); d.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); d.querySelector('h2').focus({ preventScroll: true }); }
-const bars = r => { const max = r.pct || r.metric.includes('F1') || r.metric === 'ROUGE-L' ? 1 : r.low ? Math.max(...r.scores) : 100; return el('div', {}, ...r.scores.map((v, i) => [v, i]).sort((a, b) => r.low ? a[0] - b[0] : b[0] - a[0]).map(([v, i]) => { const bar = el('i'); bar.style.width = 100 * v / max + '%'; return el('div', { className: 'meter' }, el('span', {}, D.models[i].short), el('span', {}, bar), el('b', {}, fmt(r, v))); })); };
+const bars = r => { const max = r.pct || r.metric.includes('F1') || r.metric === 'ROUGE-L' ? 1 : r.low ? Math.max(...r.scores) : 100; return el('div', {}, ...r.scores.map((v, i) => [v, i]).sort((a, b) => r.low ? a[0] - b[0] : b[0] - a[0]).map(([v, i]) => { const bar = el('i'); bar.style.width = 100 * v / max + '%'; return el('div', { className: 'meter' }, el('span', {}, D.models[i].short, ...(D.models[i].mode ? [el('span', { className: 'mode' }, D.models[i].mode)] : [])), el('span', {}, bar), el('b', {}, fmt(r, v))); })); };
 function showModel(i) {
   const m = D.models[i], R = [...ranked(set)].sort((a, b) => a.place[i] - b.place[i]), n = Math.min(6, Math.floor(R.length / 2));
   const list = (h, L) => el('div', {}, el('h3', {}, h), ...L.map(r => el('div', { className: 'line' }, nameButton(r.name, () => showBench(r)), el('span', {}, `${fmt(r, r.scores[i])} · place ${+r.place[i].toFixed(1)}`))));
-  panel(m.short, el('p', { className: 'soft' }, m.note ? m.note + ' ' : '', el('a', { href: 'https://huggingface.co/' + m.id, target: '_blank', rel: 'noopener' }, m.id)), el('div', { className: 'cols' }, list('Strongest against the other models', R.slice(0, n)), list('Weakest against the other models', R.slice(-n).reverse())));
+  panel(full(m), el('p', { className: 'soft' }, m.note ? m.note + ' ' : '', el('a', { href: 'https://huggingface.co/' + m.id, target: '_blank', rel: 'noopener' }, m.id)), el('div', { className: 'cols' }, list('Strongest against the other models', R.slice(0, n)), list('Weakest against the other models', R.slice(-n).reverse())));
 }
 function showBench(r) {
   const info = [['Topic', r.topic], ['Origin', r.origin], ['Where it comes from', r.where], ['Keep in mind', r.note], ['Guessing scores', r.chance ? (100 * r.chance).toFixed(0) + '%' : ''], ['Shares questions with', r.overlap], ['How it was run', r.changes]].filter(x => x[1]);
