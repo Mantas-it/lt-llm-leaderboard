@@ -10,6 +10,14 @@ window.DATA = {
    "note": ""
   },
   {
+   "id": "utter-project/EuroLLM-9B-Instruct-2512",
+   "short": "EuroLLM-9B-Instruct-2512",
+   "mode": "",
+   "revision": "d2f31d12a7f8f1ec41157218f704e300d07984ef",
+   "date": "2026-12-19",
+   "note": ""
+  },
+  {
    "id": "google/gemma-2-9b-it",
    "short": "gemma-2-9b",
    "mode": "",
@@ -125,6 +133,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.7403,
+    0.7487,
     0.6863,
     0.5464,
     0.5987,
@@ -157,6 +166,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.6909,
+    0.5636,
     0.6121,
     0.5394,
     0.6242,
@@ -189,6 +199,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.6297,
+    0.537,
     0.5973,
     0.4447,
     0.5486,
@@ -221,6 +232,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.9064,
+    0.8388,
     0.8901,
     0.6223,
     0.8238,
@@ -253,6 +265,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.4174,
+    0.3072,
     0.4113,
     0.3415,
     0.3305,
@@ -285,6 +298,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.3359,
+    0.2586,
     0.3359,
     0.2146,
     0.2732,
@@ -317,6 +331,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.3192,
+    0.2857,
     0.3371,
     0.2879,
     0.308,
@@ -349,6 +364,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.6666,
+    0.5426,
     0.6498,
     0.4407,
     0.5703,
@@ -381,6 +397,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.7403,
+    0.7487,
     0.6863,
     0.5464,
     0.6003,
@@ -413,6 +430,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.7116,
+    0.6854,
     0.6517,
     0.5243,
     0.6124,
@@ -445,6 +463,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.6068,
+    0.5334,
     0.5738,
     0.4302,
     0.5333,
@@ -477,6 +496,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.6172,
+    0.5436,
     0.5831,
     0.4456,
     0.5457,
@@ -509,6 +529,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.6383,
+    0.5752,
     0.6073,
     0.4822,
     0.566,
@@ -541,6 +562,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.8991,
+    0.8365,
     0.8853,
     0.6068,
     0.8143,
@@ -573,6 +595,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.4333,
+    0.2938,
     0.4174,
     0.3623,
     0.3329,
@@ -605,6 +628,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.6465,
+    0.5144,
     0.602,
     0.4115,
     0.549,
@@ -637,6 +661,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.9296,
+    0.8046,
     0.908,
     0.6147,
     0.8487,
@@ -669,6 +694,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.8445,
+    0.7259,
     0.8265,
     0.4665,
     0.7431,
@@ -701,6 +727,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.6037,
+    0.369,
     0.585,
     0.3997,
     0.5255,
@@ -733,6 +760,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.6138,
+    0.6024,
     0.5971,
     0.4315,
     0.4428,
@@ -765,6 +793,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.6284,
+    0.652,
     0.6267,
     0.5518,
     0.5583,
@@ -797,6 +826,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.8779,
+    0.6497,
     0.8324,
     0.6133,
     0.8491,
@@ -829,6 +859,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.9745,
+    0.935,
     0.952,
     0.8475,
     0.9009,
@@ -861,6 +892,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.5876,
+    0.4522,
     0.4864,
     0.3259,
     0.5778,
@@ -893,6 +925,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.5462,
+    0.3682,
     0.3904,
     0.3146,
     0.5922,
@@ -925,6 +958,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.6408,
+    0.5437,
     0.5049,
     0.3204,
     0.534,
@@ -957,6 +991,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.6129,
+    0.6303,
     0.5993,
     0.4393,
     0.4453,
@@ -989,6 +1024,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.8165,
+    0.6012,
     0.7513,
     0.558,
     0.7672,
@@ -1021,6 +1057,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.7448,
+    0.5855,
     0.7272,
     0.3683,
     0.6257,
@@ -1053,6 +1090,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.5977,
+    0.5309,
     0.5993,
     0.5078,
     0.5474,
@@ -1085,6 +1123,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.8933,
+    0.7978,
     0.9,
     0.7033,
     0.8267,
@@ -1117,6 +1156,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.7931,
+    0.6817,
     0.7968,
     0.7511,
     0.703,
@@ -1149,6 +1189,7 @@ window.DATA = {
    "majority": 0.5714,
    "scores": [
     0.9924,
+    0.7569,
     0.9863,
     0.9463,
     0.9615,
@@ -1181,6 +1222,7 @@ window.DATA = {
    "majority": 0.6515,
    "scores": [
     0.5586,
+    0.3837,
     0.4919,
     0.4037,
     0.3837,
@@ -1213,6 +1255,7 @@ window.DATA = {
    "majority": 0.6369,
    "scores": [
     0.7824,
+    0.7604,
     0.7729,
     0.7339,
     0.7438,
@@ -1245,6 +1288,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.9437,
+    0.9851,
     0.9489,
     0.9023,
     0.9174,
@@ -1277,6 +1321,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.9475,
+    0.9847,
     0.95,
     0.9203,
     0.9424,
@@ -1309,6 +1354,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.6951,
+    0.7738,
     0.7279,
     0.6525,
     0.7082,
@@ -1341,6 +1387,7 @@ window.DATA = {
    "majority": 0.25,
    "scores": [
     0.7616,
+    0.5755,
     0.811,
     0.5131,
     0.5465,
@@ -1373,6 +1420,7 @@ window.DATA = {
    "majority": 0.5259,
    "scores": [
     0.7253,
+    0.4581,
     0.5731,
     0.4034,
     0.6132,
@@ -1405,6 +1453,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.3487,
+    0.2963,
     0.3391,
     0.323,
     0.29,
@@ -1437,6 +1486,7 @@ window.DATA = {
    "majority": 0.3402,
    "scores": [
     0.3895,
+    0.3019,
     0.3909,
     0.4325,
     0.4088,
@@ -1469,6 +1519,7 @@ window.DATA = {
    "majority": 0.375,
    "scores": [
     0.3204,
+    0.3178,
     0.2839,
     0.219,
     0.3123,
@@ -1501,6 +1552,7 @@ window.DATA = {
    "majority": 0.339,
    "scores": [
     0.4341,
+    0.3686,
     0.3808,
     0.3065,
     0.3381,
@@ -1533,6 +1585,7 @@ window.DATA = {
    "majority": 0.2152,
    "scores": [
     0.8408,
+    0.7348,
     0.8488,
     0.5058,
     0.7545,
@@ -1565,6 +1618,7 @@ window.DATA = {
    "majority": 0.3139,
    "scores": [
     0.797,
+    0.6541,
     0.7995,
     0.4263,
     0.6354,
@@ -1597,6 +1651,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.6789,
+    0.566,
     0.5908,
     0.5568,
     0.629,
@@ -1629,6 +1684,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.3443,
+    0.4033,
     0.318,
     0.23,
     0.3515,
@@ -1661,6 +1717,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.7405,
+    0.4294,
     0.605,
     0.3798,
     0.6336,
@@ -1693,6 +1750,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.24,
+    0.1467,
     0.18,
     0.14,
     0.2167,
@@ -1725,6 +1783,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.7322,
+    0.4393,
     0.6004,
     0.3996,
     0.6736,
@@ -1757,6 +1816,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.2121,
+    0.2251,
     0.2152,
     0.2176,
     0.2042,
@@ -1789,6 +1849,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     1.1394,
+    0.7107,
     0.9962,
     0.9656,
     1.2439,
@@ -1821,6 +1882,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     51.2068,
+    54.9658,
     49.488,
     42.5614,
     41.7295,
@@ -1853,6 +1915,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     43.6232,
+    46.3539,
     42.5325,
     36.0516,
     37.5201,
@@ -1885,6 +1948,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     54.8532,
+    63.2484,
     51.701,
     43.1948,
     45.6693,
@@ -1917,6 +1981,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     45.3069,
+    49.8024,
     43.9991,
     37.2343,
     37.1263,
@@ -1949,6 +2014,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     58.9185,
+    60.007,
     58.3913,
     54.5629,
     54.9752,
@@ -1981,6 +2047,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     65.8121,
+    71.6788,
     64.5297,
     59.208,
     61.1811,
@@ -2013,6 +2080,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     58.7916,
+    61.4702,
     58.7255,
     56.368,
     56.731,
@@ -2045,6 +2113,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     51.2424,
+    54.9258,
     49.4813,
     42.3876,
     41.6837,
@@ -2077,6 +2146,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     58.8803,
+    60.0012,
     58.3537,
     54.5404,
     54.9916,
@@ -2109,6 +2179,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     49.201,
+    49.5169,
     48.4632,
     44.6848,
     46.28,
