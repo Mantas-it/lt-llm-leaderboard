@@ -1,6 +1,6 @@
 # Lithuanian LLM leaderboard
 
-Scores of 10 open language models on 63 Lithuanian text benchmarks, all run with the same settings.
+Scores of 11 open language models on 63 Lithuanian text benchmarks, all run with the same settings.
 
 **[Open the interactive leaderboard](https://mantas-it.github.io/lt-llm-leaderboard/)**
 
@@ -9,6 +9,7 @@ This repository holds scores only. The benchmarks belong to their authors. Use t
 ## How the models were tested
 
 - vLLM 0.35.0, bfloat16, up to 4,096 tokens of context. Longer texts were cut.
+- Models that can think were tested with thinking off and with thinking on, and each has its own row. Thinking could take up to 8,192 more tokens.
 
 ## Where to get the benchmarks
 

@@ -81,14 +81,14 @@ const full = m => m.short + (m.mode ? ` (${m.mode.toLowerCase()})` : '');
 // Place of every model on a benchmark: 1 is best, ties share the average place
 D.rows.forEach(r => { r.place = r.scores.map(v => { const b = r.scores.filter(x => r.low ? x < v : x > v).length, same = r.scores.filter(x => x === v).length; return b + (same + 1) / 2; }); });
 const ranked = set => D.rows.filter(r => !r.overlap && !NO_RANK.includes(r.id) && (set === 'all' || NATIVE.includes(r.origin)));
-$('intro').textContent = `${N} open models on ${D.rows.length} Lithuanian text benchmarks, run with the same settings.`;
+$('intro').textContent = `${new Set(D.models.map(m => m.id)).size} open models on ${D.rows.length} Lithuanian text benchmarks, run with the same settings.`;
 
 let set = 'native', view = 'models', t1, t2;
 const heat = (cell, best, worst) => { const v = cell.getValue(); if (v != null) cell.getElement().style.background = `color-mix(in srgb, var(--heat) ${Math.round(55 * Math.max(0, (worst - v) / (worst - best)))}%, var(--bg))`; return v == null ? '–' : v.toFixed(1); };
 function modelTable() {
   const R = ranked(set), topics = D.topics.filter(t => R.some(r => r.topic === t)), num = { hozAlign: 'right', headerHozAlign: 'right', sorter: 'number', headerSortStartingDir: 'asc', minWidth: 136, formatter: c => heat(c, 1, N) };
   const rows = D.models.map((m, i) => ({ i, model: m.short, mode: m.mode, overall: mean(R.map(r => r.place[i])), wins: R.filter(r => fmt(r, r.scores[i]) === fmt(r, (r.low ? Math.min : Math.max)(...r.scores))).length, ...Object.fromEntries(topics.map((t, k) => ['t' + k, mean(R.filter(r => r.topic === t).map(r => r.place[i]))])) }));
-  $('explain').textContent = `Average place among the ${N} models across ${R.length} ${set === 'native' ? 'benchmarks written in Lithuanian, not translated' : 'benchmarks, native and translated'}. 1 is best. Stronger colour is better. Text prediction (Wiki-40B) and benchmarks that repeat the same questions are not counted. Select a model for its strengths and weaknesses.`;
+  $('explain').textContent = `Average place among the ${N} rows across ${R.length} ${set === 'native' ? 'benchmarks written in Lithuanian, not translated' : 'benchmarks, native and translated'}. 1 is best. Stronger colour is better. Text prediction (Wiki-40B) and benchmarks that repeat the same questions are not counted. Select a model for its strengths and weaknesses.`;
   t1?.destroy();
   t1 = new Tabulator('#t1', { data: rows, index: 'i', layout: 'fitColumns', selectableRows: false, initialSort: [{ column: 'overall', dir: 'asc' }], columns: [
     { title: 'Model', field: 'model', frozen: true, minWidth: 130, widthGrow: 1.6, formatter: c => nameButton(c.getValue(), () => showModel(c.getData().i), c.getData().mode) },
