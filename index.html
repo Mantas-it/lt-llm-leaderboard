@@ -101,7 +101,7 @@ function benchTable() {
     { title: 'Benchmark', field: 'name', frozen: true, width: innerWidth < 640 ? 150 : 240, formatter: c => nameButton(c.getValue(), () => showBench(c.getData().r)) },
     ...D.models.map((m, i) => ({ title: m.short + (m.mode ? `<span class="mode">${m.mode}</span>` : ''), field: 'm' + i, hozAlign: 'right', headerHozAlign: 'right', sorter: 'number', headerSortStartingDir: 'desc', formatter: c => { const d = c.getData(), s = fmt(d.r, c.getValue()); if (s === d.best) { c.getElement().classList.add('best'); c.getElement().style.background = 'color-mix(in srgb, var(--heat) 35%, var(--bg))'; } return s; } })),
     { title: 'Origin', field: 'origin' }, { title: 'Measure', field: 'metric' }, { title: 'Items', field: 'items', hozAlign: 'right', headerHozAlign: 'right', sorter: 'number', formatter: c => c.getValue().toLocaleString('en') }] });
-  t2.on('dataFiltered', (f, rows) => { $('count').textContent = `${rows.length} of ${D.rows.length} benchmarks. The best score in each row is highlighted. Compare scores within a row only. Select a benchmark for details and its source.`; });
+  t2.on('dataFiltered', (f, rows) => { $('count').textContent = `${rows.length} of ${D.rows.length} benchmarks shown.`; });
 }
 const refilter = () => t2?.setFilter(shown);
 function panel(title, ...kids) { const d = $('detail'); d.replaceChildren(el('div', { className: 'head' }, el('h2', { tabIndex: -1 }, title), el('button', { className: 'plain', onclick: () => d.replaceChildren() }, 'Close')), ...kids); d.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); d.querySelector('h2').focus({ preventScroll: true }); }
