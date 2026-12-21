@@ -52,7 +52,6 @@ dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 
 <nav class="seg" aria-label="View"><button data-view="models">Models</button><button data-view="benchmarks">All benchmarks</button></nav>
 <section id="models">
   <div class="bar"><div class="seg" role="group" aria-label="Benchmarks used"><button data-set="native">Native Lithuanian</button><button data-set="all">All benchmarks</button></div></div>
-  <p class="soft" id="explain"></p>
   <div id="t1"></div>
 </section>
 <section id="benchmarks" hidden>
@@ -88,7 +87,6 @@ const heat = (cell, best, worst) => { const v = cell.getValue(); if (v != null) 
 function modelTable() {
   const R = ranked(set), topics = D.topics.filter(t => R.some(r => r.topic === t)), num = { hozAlign: 'right', headerHozAlign: 'right', sorter: 'number', headerSortStartingDir: 'asc', minWidth: 136, formatter: c => heat(c, 1, N) };
   const rows = D.models.map((m, i) => ({ i, model: m.short, mode: m.mode, overall: mean(R.map(r => r.place[i])), wins: R.filter(r => fmt(r, r.scores[i]) === fmt(r, (r.low ? Math.min : Math.max)(...r.scores))).length, ...Object.fromEntries(topics.map((t, k) => ['t' + k, mean(R.filter(r => r.topic === t).map(r => r.place[i]))])) }));
-  $('explain').textContent = `Average place among the ${N} rows across ${R.length} ${set === 'native' ? 'benchmarks written in Lithuanian, not translated' : 'benchmarks, native and translated'}. 1 is best. Stronger colour is better. Text prediction (Wiki-40B) and benchmarks that repeat the same questions are not counted. Select a model for its strengths and weaknesses.`;
   t1?.destroy();
   t1 = new Tabulator('#t1', { data: rows, index: 'i', layout: 'fitColumns', selectableRows: false, initialSort: [{ column: 'overall', dir: 'asc' }], columns: [
     { title: 'Model', field: 'model', frozen: true, minWidth: 130, widthGrow: 1.6, formatter: c => nameButton(c.getValue(), () => showModel(c.getData().i), c.getData().mode) },
