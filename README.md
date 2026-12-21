@@ -1,6 +1,6 @@
 # Lithuanian LLM leaderboard
 
-Scores of 12 open language models on 63 Lithuanian text benchmarks, all run with the same settings.
+Scores of 14 open language models on 63 Lithuanian text benchmarks, all run with the same settings.
 
 **[Open the interactive leaderboard](https://mantas-it.github.io/lt-llm-leaderboard/)**
 
