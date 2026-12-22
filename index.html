@@ -61,7 +61,7 @@ header { display: flex; flex-wrap: wrap; justify-content: space-between; align-i
 <body>
 <main>
 <header><div><h1 data-t>Lithuanian LLM leaderboard</h1><p id="intro"></p></div>
-<div class="actions"><button class="plain" id="more"></button><button class="plain" id="lang"></button></div></header>
+<div class="actions"><button class="plain" id="lang"></button><button class="plain" id="more"></button></div></header>
 <ol id="overview"></ol>
 <div id="details" hidden>
 <nav class="seg" aria-label="View"><button data-t data-view="models">Models</button><button data-t data-view="benchmarks">All benchmarks</button></nav>
@@ -176,7 +176,7 @@ const intro = mode => {
 };
 function setMode(mode) {
   $('overview').hidden = mode !== 'overview'; $('details').hidden = mode === 'overview'; $('intro').textContent = intro(mode);
-  $('more').textContent = T(mode === 'overview' ? 'Learn more' : 'Back');
+  $('more').textContent = T(mode === 'overview' ? 'I want to know more' : 'Back');
   if (mode === 'details') { if (!t1) { modelTable(); show(view, true); } else show(view); }
 }
 function setLang() {

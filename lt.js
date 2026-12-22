@@ -3,7 +3,7 @@ window.LT = {
  "Lithuanian LLM leaderboard": "LLM lietuvių kalbos reitingas",
  "Scores of open language models on Lithuanian benchmarks": "Atvirų kalbos modelių lietuvių kalbos testų rezultatai",
  "How well AI models handle Lithuanian, out of 100": "Kaip gerai DI modeliai moka lietuviškai, iš 100",
- "Learn more": "Daugiau",
+ "I want to know more": "Noriu žinoti daugiau",
  "Back": "Atgal",
  "Close": "Uždaryti",
  "Models": "Modeliai",
