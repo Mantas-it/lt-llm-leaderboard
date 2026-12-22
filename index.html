@@ -61,7 +61,7 @@ dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 
     <label>Search<input type="search" id="q" placeholder="MMLU, grammar, legal"></label>
     <label>Topic<select id="topic"></select></label>
     <label>Origin<select id="origin"></select></label>
-    <label class="check"><input type="checkbox" id="dup"> <span id="duplabel">Show other versions</span></label>
+    <label class="check"><input type="checkbox" id="dup"> <span id="duplabel">Show duplicates</span></label>
     <button class="plain" id="reset">Reset</button>
   </div>
   <p class="soft" id="count" aria-live="polite"></p>
@@ -82,7 +82,7 @@ const full = m => m.short + (m.mode ? ` (${m.mode.toLowerCase()})` : '');
 // Place of every model on a benchmark: 1 is best, ties share the average place
 D.rows.forEach(r => { r.place = r.scores.map(v => { const b = r.scores.filter(x => r.low ? x < v : x > v).length, same = r.scores.filter(x => x === v).length; return b + (same + 1) / 2; }); });
 const ranked = set => D.rows.filter(r => !r.overlap && !NO_RANK.includes(r.id) && (set === 'all' || NATIVE.includes(r.origin) && !NOT_NATIVE_RANK.includes(r.id)));
-$('duplabel').textContent = `Show other versions (${D.rows.filter(r => r.overlap).length})`;
+$('duplabel').textContent = `Show duplicates (${D.rows.filter(r => r.overlap).length})`;
 $('intro').textContent = `${new Set(D.models.map(m => m.id)).size} open models - ${D.rows.length} Lithuanian text benchmarks`;
 
 let set = 'native', view = 'models', t1, t2;
