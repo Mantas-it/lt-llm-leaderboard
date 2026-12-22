@@ -140,7 +140,7 @@ document.querySelectorAll('[data-set]').forEach(b => b.onclick = () => { set = b
 $('q').oninput = refilter; for (const id of ['topic', 'origin', 'dup']) $(id).onchange = refilter;
 $('reset').onclick = () => { for (const id of ['q', 'topic', 'origin']) $(id).value = ''; $('dup').checked = false; t2.clearSort(); refilter(); };
 
-// Overview: one row per model (its better mode), the native score as a whole number, and the topics where it is in the top three.
+// Overview: one row per model (its better mode), the native score as a whole number, and for the top three places the topics it is best at.
 const MAKER = { google: 'Google', Qwen: 'Alibaba', 'meta-llama': 'Meta', 'utter-project': 'EuroLLM project' };
 const PLAIN = { 'Exams and knowledge': 'general knowledge', 'Reasoning and maths': 'reasoning and maths', 'Reading and checking': 'understanding texts', 'Grammar': 'grammar', 'Classification': 'sorting texts by topic or mood', 'Finding names and facts': 'finding names and facts', 'Following instructions': 'following instructions', 'Translation': 'translation' };  // Writing is left out: it is one test of 100 texts and the models are too close
 const plainName = m => m.short.replace(/-Instruct/, '').replace(/-/g, ' ').replace(/^gemma/, 'Gemma').replace(/(\d)b\b/g, '$1B');
@@ -155,7 +155,7 @@ function overviewList() {
     const good = topics.map(t => [placeIn(t, x.i), PLAIN[t]]).filter(g => g[0] <= 3).sort((a, b) => a[0] - b[0]).slice(0, 3).map(g => g[1]);
     const fill = el('i'); fill.style.width = n + '%';
     return el('li', {}, el('span', { className: 'rank' }, String(rank)), el('span', { className: 'who' }, plainName(x.m), el('span', {}, (MAKER[org] || org) + (x.m.mode === 'Thinking on' ? ', thinks before it answers' : ''))),
-      el('span', { className: 'points' }, String(n)), el('div', { className: 'track' }, fill), ...(good.length ? [el('div', { className: 'good' }, 'Good at ' + good.join(', '))] : []));
+      el('span', { className: 'points' }, String(n)), el('div', { className: 'track' }, fill), ...(rank <= 3 && good.length ? [el('div', { className: 'good' }, 'Good at ' + good.join(', '))] : []));
   }));
 }
 const INTRO = { overview: 'How well AI models handle Lithuanian. The score is out of 100, and higher is better.', details: `${new Set(D.models.map(m => m.id)).size} open models - ${D.rows.length} Lithuanian text benchmarks` };
