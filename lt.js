@@ -1,8 +1,8 @@
 // Lithuanian texts of the page. The key is the English text, one sentence at a time, without the final full stop.
 window.LT = {
- "Lithuanian LLM leaderboard": "LLM lietuvių kalbos reitingas",
+ "Lithuanian LLM leaderboard": "LLM reitingai lietuvių kalbai",
  "Scores of open language models on Lithuanian benchmarks": "Atvirų kalbos modelių lietuvių kalbos testų rezultatai",
- "How well AI models handle Lithuanian, out of 100": "Kaip gerai DI modeliai moka lietuviškai, iš 100",
+ "How well AI models handle Lithuanian, out of 100": "Kaip gerai DI modeliai moka lietuviškai?",
  "I want to know more": "Noriu žinoti daugiau",
  "Back": "Atgal",
  "Close": "Uždaryti",
