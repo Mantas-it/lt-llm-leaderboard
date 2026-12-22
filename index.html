@@ -19,7 +19,7 @@ p { margin: 0 0 14px; max-width: 78ch; } a { color: var(--accent); } .soft { col
 input[type=search], select, button.plain { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; min-height: 38px; }
 button.plain { cursor: pointer; }
 .countrow { display: flex; align-items: center; gap: 6px; margin: 10px 0 0; } .countrow p { margin: 0; }
-button.icon { display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--soft); cursor: pointer; } button.icon:hover { color: var(--accent); background: var(--panel); } button.icon[hidden] { display: none; }
+button.icon { display: inline-grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--soft); cursor: pointer; } button.icon:hover { color: var(--accent); background: var(--panel); } button.icon[hidden] { display: none; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
 .seg button { font: inherit; border: 0; background: none; color: var(--ink); padding: 7px 14px; min-height: 38px; cursor: pointer; }
 .seg button + button { border-left: 1px solid var(--line); } .seg button[aria-pressed=true] { background: var(--accent); color: var(--bg); font-weight: 600; }
@@ -64,9 +64,10 @@ dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 
     <label>Topic<select id="topic"></select></label>
     <label>Origin<select id="origin"></select></label>
     <label class="check"><input type="checkbox" id="dup"> <span id="duplabel">Show duplicates</span></label>
+    <button class="icon" id="reset" aria-label="Reset filters" title="Reset filters" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
   </div>
   <div id="t2"></div>
-  <div class="countrow"><p class="soft" id="count" aria-live="polite"></p><button class="icon" id="reset" aria-label="Reset filters" title="Reset filters" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button></div>
+  <div class="countrow"><p class="soft" id="count" aria-live="polite"></p></div>
 </section>
 <div id="detail" aria-live="polite"></div>
 <p class="soft" style="margin-top:20px"><a href="https://github.com/Mantas-it/lt-llm-leaderboard">Repository and benchmark links</a> · <a href="data/scores.csv">Download all scores (CSV)</a></p>
