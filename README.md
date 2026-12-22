@@ -11,6 +11,12 @@ This repository holds scores only. The benchmarks belong to their authors. Use t
 - vLLM 0.35.0, bfloat16, up to 4,096 tokens of context. Longer texts were cut.
 - Models that can think were tested with thinking off and with thinking on, and each has its own row. Thinking could take up to 8,192 more tokens.
 
+## How the score works
+
+- Every benchmark gives a result from 0 to 100. We average them within each topic, and then average the topics, so each topic counts equally.
+- The number after ± is the margin of error. It comes from drawing the questions again at random 1,000 times. When two models are closer than their margins, treat them as equal.
+- Duplicates and Wiki-40B text prediction are not counted. The native ranking uses only benchmarks written in Lithuanian.
+
 ## Where to get the benchmarks
 
 ### Exams and knowledge

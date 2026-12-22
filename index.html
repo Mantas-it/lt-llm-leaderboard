@@ -48,6 +48,7 @@ dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 
 @media (max-width: 640px) { main { padding: 20px 16px 40px; } #t2 .tabulator-tableholder { scroll-snap-type: x mandatory; scroll-padding-left: 150px; } #t2 .tabulator-row .tabulator-cell:not(.tabulator-frozen) { scroll-snap-align: start; } #benchmarks .bar label:not(.check), #benchmarks select, #benchmarks input[type=search], #benchmarks .searchrow { width: 100%; } #benchmarks .searchrow label { width: auto; } #q { min-width: 0; } dl { grid-template-columns: 1fr; } dd { margin-bottom: 8px; } }
 .tabulator .tabulator-frozen.tabulator-frozen-left { box-shadow: 4px 0 6px -4px rgb(0 0 0 / .35); }
 .tabulator-row.repeat .tabulator-cell { color: var(--soft); }
+.pm { font-size: 12px; color: var(--soft); }
 </style>
 </head>
 <body>
@@ -75,26 +76,29 @@ dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 
 <script src="data/scores.js"></script>
 <script src="vendor/tabulator.min.js"></script>
 <script>
-const D = window.DATA, $ = id => document.getElementById(id), NATIVE = ['Native', 'Native text'], NO_RANK = ['wiki40b'], NOT_NATIVE_RANK = ['wmt19_lten'];
+const D = window.DATA, $ = id => document.getElementById(id), NATIVE = ['Native', 'Native text'];
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const fmt = (r, v) => v == null ? '–' : r.pct ? (100 * v).toFixed(1) + '%' : v.toFixed(r.metric === 'chrF++' ? 1 : 2);
-const mean = a => a.reduce((x, y) => x + y, 0) / a.length, N = D.models.length;
+const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
 const nameButton = (text, fn, mode) => el('button', { className: 'name', onclick: e => { e.stopPropagation(); fn(); } }, text, ...(mode ? [el('span', { className: 'mode' }, mode)] : []));
 const full = m => m.short + (m.mode ? ` (${m.mode.toLowerCase()})` : '');
 // Place of every model on a benchmark: 1 is best, ties share the average place
 D.rows.forEach(r => { r.place = r.scores.map(v => { const b = r.scores.filter(x => r.low ? x < v : x > v).length, same = r.scores.filter(x => x === v).length; return b + (same + 1) / 2; }); });
-const ranked = set => D.rows.filter(r => !r.overlap && !NO_RANK.includes(r.id) && (set === 'all' || NATIVE.includes(r.origin) && !NOT_NATIVE_RANK.includes(r.id)));
+const ranked = set => D.rows.filter(r => r.rank === 'native' || set === 'all' && r.rank);
+// Score of model i from 0 to 100: average per topic, then the average of the topics, so every topic counts equally
+const points = (r, i) => r.metric === 'chrF++' ? r.scores[i] : 100 * r.scores[i];
+const topicScores = (R, i) => D.topics.filter(t => R.some(r => r.topic === t)).map(t => mean(R.filter(r => r.topic === t).map(r => points(r, i))));
 $('intro').textContent = `${new Set(D.models.map(m => m.id)).size} open models - ${D.rows.length} Lithuanian text benchmarks`;
 
 let set = 'native', view = 'models', t1, t2;
 const heat = (cell, best, worst) => { const v = cell.getValue(); if (v != null) cell.getElement().style.background = `color-mix(in srgb, var(--heat) ${Math.round(55 * Math.max(0, (worst - v) / (worst - best)))}%, var(--bg))`; return v == null ? '–' : v.toFixed(1); };
 function modelTable() {
-  const R = ranked(set), topics = D.topics.filter(t => R.some(r => r.topic === t)), num = { hozAlign: 'right', headerHozAlign: 'right', sorter: 'number', headerSortStartingDir: 'asc', minWidth: 136, formatter: c => heat(c, 1, N) };
-  const rows = D.models.map((m, i) => ({ i, model: m.short, mode: m.mode, overall: mean(R.map(r => r.place[i])), wins: R.filter(r => fmt(r, r.scores[i]) === fmt(r, (r.low ? Math.min : Math.max)(...r.scores))).length, ...Object.fromEntries(topics.map((t, k) => ['t' + k, mean(R.filter(r => r.topic === t).map(r => r.place[i]))])) }));
+  const R = ranked(set), topics = D.topics.filter(t => R.some(r => r.topic === t)), num = { hozAlign: 'right', headerHozAlign: 'right', sorter: 'number', headerSortStartingDir: 'desc', minWidth: 136, formatter: c => { const v = rows.map(r => r[c.getField()]); return heat(c, Math.max(...v), Math.min(...v)); } };
+  const rows = D.models.map((m, i) => ({ i, model: m.short, mode: m.mode, overall: mean(topicScores(R, i)), margin: m.margin[set], wins: R.filter(r => fmt(r, r.scores[i]) === fmt(r, (r.low ? Math.min : Math.max)(...r.scores))).length, ...Object.fromEntries(topicScores(R, i).map((v, k) => ['t' + k, v])) }));
   t1?.destroy();
-  t1 = new Tabulator('#t1', { data: rows, index: 'i', layout: 'fitColumns', selectableRows: false, initialSort: [{ column: 'overall', dir: 'asc' }], columns: [
+  t1 = new Tabulator('#t1', { data: rows, index: 'i', layout: 'fitColumns', selectableRows: false, initialSort: [{ column: 'overall', dir: 'desc' }], columns: [
     { title: 'Model', field: 'model', frozen: true, minWidth: 130, widthGrow: 1.6, formatter: c => nameButton(c.getValue(), () => showModel(c.getData().i), c.getData().mode) },
-    { title: 'Average place', field: 'overall', ...num }, { title: 'Best on', field: 'wins', hozAlign: 'right', headerHozAlign: 'right', sorter: 'number', headerSortStartingDir: 'desc', minWidth: 80 },
+    { title: 'Score', field: 'overall', ...num, formatter: c => `<b>${num.formatter(c)}</b> <span class="pm">±${c.getData().margin.toFixed(1)}</span>` }, { title: 'Best on', field: 'wins', hozAlign: 'right', headerHozAlign: 'right', sorter: 'number', headerSortStartingDir: 'desc', minWidth: 80 },
     ...topics.map((t, k) => ({ title: t, field: 't' + k, ...num }))] });
   document.querySelectorAll('[data-set]').forEach(b => b.ariaPressed = String(b.dataset.set === set));
 }
@@ -114,7 +118,7 @@ const bars = r => { const max = r.pct || r.metric.includes('F1') || r.metric ===
 function showModel(i) {
   const m = D.models[i], R = [...ranked(set)].sort((a, b) => a.place[i] - b.place[i]), n = Math.min(6, Math.floor(R.length / 2));
   const list = (h, L) => el('div', {}, el('h3', {}, h), ...L.map(r => el('div', { className: 'line' }, nameButton(r.name, () => showBench(r)), el('span', {}, `${fmt(r, r.scores[i])} · place ${+r.place[i].toFixed(1)}`))));
-  panel(full(m), el('p', { className: 'soft' }, m.note ? m.note + ' ' : '', el('a', { href: 'https://huggingface.co/' + m.id, target: '_blank', rel: 'noopener' }, m.id)), el('div', { className: 'cols' }, list('Strongest against the other models', R.slice(0, n)), list('Weakest against the other models', R.slice(-n).reverse())));
+  panel(full(m), el('p', {}, `Score ${mean(topicScores(R, i)).toFixed(1)} ± ${m.margin[set].toFixed(1)} out of 100. Every topic counts equally. When two models are closer than their margins, treat them as equal.`), el('p', { className: 'soft' }, m.note ? m.note + ' ' : '', el('a', { href: 'https://huggingface.co/' + m.id, target: '_blank', rel: 'noopener' }, m.id)), el('div', { className: 'cols' }, list('Strongest against the other models', R.slice(0, n)), list('Weakest against the other models', R.slice(-n).reverse())));
 }
 function showBench(r) {
   const info = [['Topic', r.topic], ['Origin', r.origin], ['Duplicate of', r.overlap], ['Where it comes from', r.where], ['Keep in mind', r.note], ['Guessing scores', r.chance ? (100 * r.chance).toFixed(0) + '%' : ''], ['How it was run', r.changes]].filter(x => x[1]);

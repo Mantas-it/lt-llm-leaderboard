@@ -7,7 +7,11 @@ window.DATA = {
    "mode": "Thinking off",
    "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
    "date": "2026-12-20",
-   "note": ""
+   "note": "",
+   "margin": {
+    "native": 0.83,
+    "all": 0.53
+   }
   },
   {
    "id": "google/gemma-3-12b-it",
@@ -15,7 +19,11 @@ window.DATA = {
    "mode": "",
    "revision": "96b6f1eccf38110c56df3a15bffe176da04bfd80",
    "date": "2026-12-14",
-   "note": ""
+   "note": "",
+   "margin": {
+    "native": 0.8,
+    "all": 0.51
+   }
   },
   {
    "id": "utter-project/EuroLLM-9B-Instruct-2512",
@@ -23,7 +31,11 @@ window.DATA = {
    "mode": "",
    "revision": "d2f31d12a7f8f1ec41157218f704e300d07984ef",
    "date": "2026-12-19",
-   "note": ""
+   "note": "",
+   "margin": {
+    "native": 0.83,
+    "all": 0.53
+   }
   },
   {
    "id": "google/gemma-2-9b-it",
@@ -31,7 +43,11 @@ window.DATA = {
    "mode": "",
    "revision": "11c9b309abf73637e4b6f9a3fa1e92e615547819",
    "date": "2026-12-13",
-   "note": ""
+   "note": "",
+   "margin": {
+    "native": 0.79,
+    "all": 0.52
+   }
   },
   {
    "id": "meta-llama/Llama-3.1-8B-Instruct",
@@ -39,7 +55,11 @@ window.DATA = {
    "mode": "",
    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
    "date": "2026-12-14",
-   "note": ""
+   "note": "",
+   "margin": {
+    "native": 0.85,
+    "all": 0.53
+   }
   },
   {
    "id": "Qwen/Qwen3-8B",
@@ -47,7 +67,11 @@ window.DATA = {
    "mode": "Thinking off",
    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
    "date": "2026-12-17",
-   "note": ""
+   "note": "",
+   "margin": {
+    "native": 0.83,
+    "all": 0.55
+   }
   },
   {
    "id": "Qwen/Qwen3-8B",
@@ -55,7 +79,11 @@ window.DATA = {
    "mode": "Thinking on",
    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
    "date": "2026-12-17",
-   "note": "The model could think before each answer, for up to 8,192 tokens, and was then scored in the same way as the others. Seven benchmarks have no question to think about, so their scores come from the run with thinking off: HellaSwag (both translated versions), WinoGrande (Neurotechnology), the three grammar benchmarks and Wiki-40B."
+   "note": "The model could think before each answer, for up to 8,192 tokens, and was then scored in the same way as the others. Seven benchmarks have no question to think about, so their scores come from the run with thinking off: HellaSwag (both translated versions), WinoGrande (Neurotechnology), the three grammar benchmarks and Wiki-40B.",
+   "margin": {
+    "native": 0.73,
+    "all": 0.52
+   }
   },
   {
    "id": "Qwen/Qwen2.5-7B-Instruct",
@@ -63,7 +91,11 @@ window.DATA = {
    "mode": "",
    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
    "date": "2026-12-14",
-   "note": ""
+   "note": "",
+   "margin": {
+    "native": 0.86,
+    "all": 0.53
+   }
   },
   {
    "id": "Qwen/Qwen3-4B",
@@ -71,7 +103,11 @@ window.DATA = {
    "mode": "Thinking off",
    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
    "date": "2026-12-20",
-   "note": ""
+   "note": "",
+   "margin": {
+    "native": 0.9,
+    "all": 0.53
+   }
   },
   {
    "id": "Qwen/Qwen3-4B",
@@ -79,7 +115,11 @@ window.DATA = {
    "mode": "Thinking on",
    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
    "date": "2026-12-21",
-   "note": "The model could think before each answer, for up to 8,192 tokens, and was then scored in the same way as the others. Seven benchmarks have no question to think about, so their scores come from the run with thinking off: HellaSwag (both translated versions), WinoGrande (Neurotechnology), the three grammar benchmarks and Wiki-40B."
+   "note": "The model could think before each answer, for up to 8,192 tokens, and was then scored in the same way as the others. Seven benchmarks have no question to think about, so their scores come from the run with thinking off: HellaSwag (both translated versions), WinoGrande (Neurotechnology), the three grammar benchmarks and Wiki-40B.",
+   "margin": {
+    "native": 0.78,
+    "all": 0.52
+   }
   },
   {
    "id": "google/gemma-3-4b-it",
@@ -87,7 +127,11 @@ window.DATA = {
    "mode": "",
    "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
    "date": "2026-12-13",
-   "note": ""
+   "note": "",
+   "margin": {
+    "native": 0.82,
+    "all": 0.53
+   }
   },
   {
    "id": "google/gemma-4-E4B-it",
@@ -95,7 +139,11 @@ window.DATA = {
    "mode": "Thinking off",
    "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
    "date": "2026-12-15",
-   "note": ""
+   "note": "",
+   "margin": {
+    "native": 0.87,
+    "all": 0.56
+   }
   },
   {
    "id": "google/gemma-4-E4B-it",
@@ -103,7 +151,11 @@ window.DATA = {
    "mode": "Thinking on",
    "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
    "date": "2026-12-16",
-   "note": "The model could think before each answer, for up to 8,192 tokens, and was then scored in the same way as the others. Seven benchmarks have no question to think about, so their scores come from the run with thinking off: HellaSwag (both translated versions), WinoGrande (Neurotechnology), the three grammar benchmarks and Wiki-40B."
+   "note": "The model could think before each answer, for up to 8,192 tokens, and was then scored in the same way as the others. Seven benchmarks have no question to think about, so their scores come from the run with thinking off: HellaSwag (both translated versions), WinoGrande (Neurotechnology), the three grammar benchmarks and Wiki-40B.",
+   "margin": {
+    "native": 0.75,
+    "all": 0.54
+   }
   },
   {
    "id": "meta-llama/Llama-3.2-3B-Instruct",
@@ -111,7 +163,11 @@ window.DATA = {
    "mode": "",
    "revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
    "date": "2026-12-14",
-   "note": ""
+   "note": "",
+   "margin": {
+    "native": 0.84,
+    "all": 0.48
+   }
   },
   {
    "id": "google/gemma-2-2b-it",
@@ -119,7 +175,11 @@ window.DATA = {
    "mode": "",
    "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
    "date": "2026-12-14",
-   "note": "Some multiple-choice scores are too low, because the model often opens with a phrase the scorer does not recognise."
+   "note": "Some multiple-choice scores are too low, because the model often opens with a phrase the scorer does not recognise.",
+   "margin": {
+    "native": 0.85,
+    "all": 0.52
+   }
   },
   {
    "id": "utter-project/EuroLLM-1.7B-Instruct",
@@ -127,7 +187,11 @@ window.DATA = {
    "mode": "",
    "revision": "a128f91d71776d9798b9006dc142be01f3f92201",
    "date": "2026-12-13",
-   "note": "Favours one or two letters on multiple choice, so those scores are close to guessing."
+   "note": "Favours one or two letters on multiple choice, so those scores are close to guessing.",
+   "margin": {
+    "native": 0.8,
+    "all": 0.49
+   }
   },
   {
    "id": "meta-llama/Llama-3.2-1B-Instruct",
@@ -135,7 +199,11 @@ window.DATA = {
    "mode": "",
    "revision": "9213176726f574b556790deb65791e0c5aa438b6",
    "date": "2026-12-14",
-   "note": "Near guessing on multiple choice. Its scored letters were not compared with its free answers."
+   "note": "Near guessing on multiple choice. Its scored letters were not compared with its free answers.",
+   "margin": {
+    "native": 0.82,
+    "all": 0.49
+   }
   }
  ],
  "rows": [
@@ -173,7 +241,8 @@ window.DATA = {
     0.425,
     0.253,
     0.2698
-   ]
+   ],
+   "rank": "native"
   },
   {
    "id": "include_bench",
@@ -209,7 +278,8 @@ window.DATA = {
     0.3939,
     0.2788,
     0.303
-   ]
+   ],
+   "rank": "native"
   },
   {
    "id": "nt_mmlu",
@@ -245,7 +315,8 @@ window.DATA = {
     0.3937,
     0.2505,
     0.2644
-   ]
+   ],
+   "rank": "all"
   },
   {
    "id": "nt_arc",
@@ -281,7 +352,8 @@ window.DATA = {
     0.5834,
     0.2616,
     0.2666
-   ]
+   ],
+   "rank": "all"
   },
   {
    "id": "nt_truthfulqa",
@@ -317,7 +389,8 @@ window.DATA = {
     0.3464,
     0.2436,
     0.2252
-   ]
+   ],
+   "rank": "all"
   },
   {
    "id": "mubench_mmlupro",
@@ -353,7 +426,8 @@ window.DATA = {
     0.1257,
     0.1108,
     0.117
-   ]
+   ],
+   "rank": "all"
   },
   {
    "id": "mubench_gpqa",
@@ -389,7 +463,8 @@ window.DATA = {
     0.2522,
     0.2567,
     0.2455
-   ]
+   ],
+   "rank": "all"
   },
   {
    "id": "mubench_bmlama",
@@ -425,7 +500,8 @@ window.DATA = {
     0.3693,
     0.1052,
     0.1215
-   ]
+   ],
+   "rank": "all"
   },
   {
    "id": "lithuanian_history",
@@ -461,7 +537,8 @@ window.DATA = {
     0.4283,
     0.253,
     0.2698
-   ]
+   ],
+   "rank": ""
   },
   {
    "id": "include_base_44",
@@ -497,7 +574,8 @@ window.DATA = {
     0.4064,
     0.264,
     0.2828
-   ]
+   ],
+   "rank": ""
   },
   {
    "id": "global_mmlu",
@@ -533,7 +611,8 @@ window.DATA = {
     0.3825,
     0.2479,
     0.2649
-   ]
+   ],
+   "rank": ""
   },
   {
    "id": "eu20_mmlu",
@@ -569,7 +648,8 @@ window.DATA = {
     0.3895,
     0.252,
     0.2671
-   ]
+   ],
+   "rank": ""
   },
   {
    "id": "eu_dgt_mmlu",
@@ -605,7 +685,8 @@ window.DATA = {
     0.3949,
     0.2595,
     0.2687
-   ]
+   ],
+   "rank": ""
   },
   {
    "id": "eu20_arc",
@@ -641,7 +722,8 @@ window.DATA = {
     0.5806,
     0.2638,
     0.2714
-   ]
+   ],
+   "rank": ""
   },
   {
    "id": "eu20_truthfulqa",
@@ -677,7 +759,8 @@ window.DATA = {
     0.3488,
     0.2546,
     0.2228
-   ]
+   ],
+   "rank": ""
   },
   {
    "id": "mubench_mmlu",
@@ -713,7 +796,8 @@ window.DATA = {
     0.3151,
     0.2663,
     0.2756
-   ]
+   ],
+   "rank": ""
   },
   {
    "id": "mubench_arceasy",
@@ -749,7 +833,8 @@ window.DATA = {
     0.3336,
     0.2526,
     0.2399
-   ]
+   ],
+   "rank": ""
   },
   {
    "id": "mubench_arcchallenge",
@@ -785,7 +870,8 @@ window.DATA = {
     0.2337,
     0.2474,
     0.2431
-   ]
+   ],
+   "rank": ""
   },
   {
    "id": "mubench_truthfulqa",
@@ -821,7 +907,8 @@ window.DATA = {
     0.2534,
     0.2075,
     0.1803
-   ]
+   ],
+   "rank": ""
   },
   {
    "id": "nt_hellaswag",
@@ -857,7 +944,8 @@ window.DATA = {
     0.3944,
     0.4358,
     0.3002
-   ]
+   ],
+   "rank": "all"
   },
   {
    "id": "nt_winogrande",
@@ -893,7 +981,8 @@ window.DATA = {
     0.5412,
     0.5615,
     0.489
-   ]
+   ],
+   "rank": "all"
   },
   {
    "id": "nt_gsm8k",
@@ -929,7 +1018,8 @@ window.DATA = {
     0.3654,
     0.0523,
     0.0334
-   ]
+   ],
+   "rank": "all"
   },
   {
    "id": "mubench_storycloze",
@@ -965,7 +1055,8 @@ window.DATA = {
     0.7345,
     0.5046,
     0.4675
-   ]
+   ],
+   "rank": "all"
   },
   {
    "id": "mubench_mnli",
@@ -1001,7 +1092,8 @@ window.DATA = {
     0.3186,
     0.3245,
     0.3423
-   ]
+   ],
+   "rank": "all"
   },
   {
    "id": "mubench_snli",
@@ -1037,7 +1129,8 @@ window.DATA = {
     0.3333,
     0.3147,
     0.3537
-   ]
+   ],
+   "rank": "all"
   },
   {
    "id": "global_piqa",
@@ -1073,7 +1166,8 @@ window.DATA = {
     0.3107,
     0.2039,
     0.233
-   ]
+   ],
+   "rank": "all"
   },
   {
    "id": "eu20_hellaswag",
@@ -1109,7 +1203,8 @@ window.DATA = {
     0.4105,
     0.4599,
     0.3048
-   ]
+   ],
+   "rank": ""
   },
   {
    "id": "eu20_gsm8k",
@@ -1145,7 +1240,8 @@ window.DATA = {
     0.3434,
     0.0614,
     0.0334
-   ]
+   ],
+   "rank": ""
   },
   {
    "id": "mubench_hellaswag",
@@ -1181,7 +1277,8 @@ window.DATA = {
     0.4206,
     0.2494,
     0.253
-   ]
+   ],
+   "rank": ""
   },
   {
    "id": "mubench_winogrande",
@@ -1217,7 +1314,8 @@ window.DATA = {
     0.5045,
     0.4938,
     0.5037
-   ]
+   ],
+   "rank": ""
   },
   {
    "id": "belebele",
@@ -1253,7 +1351,8 @@ window.DATA = {
     0.6044,
     0.2667,
     0.2567
-   ]
+   ],
+   "rank": "all"
   },
   {
    "id": "multi_wiki_qa",
@@ -1289,7 +1388,8 @@ window.DATA = {
     0.6559,
     0.4446,
     0.0786
-   ]
+   ],
+   "rank": "native"
   },
   {
    "id": "short_answer_matching",
@@ -1325,7 +1425,8 @@ window.DATA = {
     0.9521,
     0.6411,
     0.482
-   ]
+   ],
+   "rank": "native"
   },
   {
    "id": "ragtruth",
@@ -1361,7 +1462,8 @@ window.DATA = {
     0.337,
     0.3874,
     0.4506
-   ]
+   ],
+   "rank": "all"
   },
   {
    "id": "laya_medical",
@@ -1397,7 +1499,8 @@ window.DATA = {
     0.708,
     0.2798,
     0.351
-   ]
+   ],
+   "rank": "all"
   },
   {
    "id": "alksnis_pairs",
@@ -1433,7 +1536,8 @@ window.DATA = {
     0.8937,
     0.9638,
     0.7399
-   ]
+   ],
+   "rank": "native"
   },
   {
    "id": "multiblimp",
@@ -1469,7 +1573,8 @@ window.DATA = {
     0.9195,
     0.9661,
     0.7661
-   ]
+   ],
+   "rank": "native"
   },
   {
    "id": "case_pairs",
@@ -1505,7 +1610,8 @@ window.DATA = {
     0.6984,
     0.7508,
     0.6557
-   ]
+   ],
+   "rank": "native"
   },
   {
    "id": "sib200",
@@ -1541,7 +1647,8 @@ window.DATA = {
     0.5199,
     0.0382,
     0.1294
-   ]
+   ],
+   "rank": "all"
   },
   {
    "id": "lt_hate_binary",
@@ -1577,7 +1684,8 @@ window.DATA = {
     0.345,
     0.3393,
     0.4379
-   ]
+   ],
+   "rank": "native"
   },
   {
    "id": "multieurlex",
@@ -1613,7 +1721,8 @@ window.DATA = {
     0.2801,
     0.2847,
     0.287
-   ]
+   ],
+   "rank": "all"
   },
   {
    "id": "atsiliepimai",
@@ -1649,7 +1758,8 @@ window.DATA = {
     0.3559,
     0.1455,
     0.026
-   ]
+   ],
+   "rank": "native"
   },
   {
    "id": "go_emotions",
@@ -1685,7 +1795,8 @@ window.DATA = {
     0.2455,
     0.0684,
     0.0396
-   ]
+   ],
+   "rank": "all"
   },
   {
    "id": "twitter_emotions",
@@ -1721,7 +1832,8 @@ window.DATA = {
     0.2213,
     0.0848,
     0.1648
-   ]
+   ],
+   "rank": "all"
   },
   {
    "id": "nalibasid_intent",
@@ -1757,7 +1869,8 @@ window.DATA = {
     0.2681,
     0.0759,
     0.0365
-   ]
+   ],
+   "rank": "all"
   },
   {
    "id": "tilde_intent",
@@ -1793,7 +1906,8 @@ window.DATA = {
     0.56,
     0.1981,
     0.2326
-   ]
+   ],
+   "rank": "all"
   },
   {
    "id": "wikiann_ner",
@@ -1829,7 +1943,8 @@ window.DATA = {
     0.5274,
     0.2427,
     0.1523
-   ]
+   ],
+   "rank": "native"
   },
   {
    "id": "multileg_ner",
@@ -1865,7 +1980,8 @@ window.DATA = {
     0.271,
     0.0753,
     0.0371
-   ]
+   ],
+   "rank": "all"
   },
   {
    "id": "european_ifeval",
@@ -1901,7 +2017,8 @@ window.DATA = {
     0.3588,
     0.1985,
     0.1431
-   ]
+   ],
+   "rank": "all"
   },
   {
    "id": "euro_ifbench",
@@ -1937,7 +2054,8 @@ window.DATA = {
     0.12,
     0.18,
     0.1433
-   ]
+   ],
+   "rank": "all"
   },
   {
    "id": "multi_ifeval",
@@ -1973,7 +2091,8 @@ window.DATA = {
     0.364,
     0.1967,
     0.1444
-   ]
+   ],
+   "rank": ""
   },
   {
    "id": "lt_summarisation",
@@ -2009,7 +2128,8 @@ window.DATA = {
     0.1909,
     0.1843,
     0.2036
-   ]
+   ],
+   "rank": "native"
   },
   {
    "id": "wiki40b",
@@ -2045,7 +2165,8 @@ window.DATA = {
     1.3203,
     0.8915,
     1.7604
-   ]
+   ],
+   "rank": ""
   },
   {
    "id": "flores_plus_enlt",
@@ -2081,7 +2202,8 @@ window.DATA = {
     38.1304,
     49.035,
     17.8311
-   ]
+   ],
+   "rank": "all"
   },
   {
    "id": "wmt24pp_enlt",
@@ -2117,7 +2239,8 @@ window.DATA = {
     33.162,
     40.6187,
     15.4319
-   ]
+   ],
+   "rank": "all"
   },
   {
    "id": "nteu_enlt",
@@ -2153,7 +2276,8 @@ window.DATA = {
     38.2187,
     56.9419,
     15.9628
-   ]
+   ],
+   "rank": "all"
   },
   {
    "id": "wmt19_enlt",
@@ -2189,7 +2313,8 @@ window.DATA = {
     34.1591,
     44.7644,
     17.0704
-   ]
+   ],
+   "rank": "all"
   },
   {
    "id": "flores_plus_lten",
@@ -2225,7 +2350,8 @@ window.DATA = {
     52.3333,
     56.1907,
     29.0812
-   ]
+   ],
+   "rank": "all"
   },
   {
    "id": "nteu_lten",
@@ -2261,7 +2387,8 @@ window.DATA = {
     54.7536,
     65.5544,
     32.9253
-   ]
+   ],
+   "rank": "all"
   },
   {
    "id": "wmt19_lten",
@@ -2297,7 +2424,8 @@ window.DATA = {
     52.7731,
     58.6296,
     28.9182
-   ]
+   ],
+   "rank": "all"
   },
   {
    "id": "flores200_enlt",
@@ -2333,7 +2461,8 @@ window.DATA = {
     38.0181,
     49.0184,
     17.8847
-   ]
+   ],
+   "rank": ""
   },
   {
    "id": "flores200_lten",
@@ -2369,7 +2498,8 @@ window.DATA = {
     52.308,
     56.2218,
     29.1312
-   ]
+   ],
+   "rank": ""
   },
   {
    "id": "wmt24pp_lten",
@@ -2405,7 +2535,8 @@ window.DATA = {
     43.9546,
     45.2182,
     21.7315
-   ]
+   ],
+   "rank": ""
   }
  ],
  "topics": [
