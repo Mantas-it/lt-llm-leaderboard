@@ -44,6 +44,7 @@ dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 
 [hidden] { display: none !important; }
 @media (max-width: 640px) { main { padding: 20px 16px 40px; } #t2 .tabulator-tableholder { scroll-snap-type: x mandatory; scroll-padding-left: 150px; } #t2 .tabulator-row .tabulator-cell:not(.tabulator-frozen) { scroll-snap-align: start; } #benchmarks .bar label:not(.check), #benchmarks select, #benchmarks input[type=search] { width: 100%; } dl { grid-template-columns: 1fr; } dd { margin-bottom: 8px; } }
 .tabulator .tabulator-frozen.tabulator-frozen-left { box-shadow: 4px 0 6px -4px rgb(0 0 0 / .35); }
+.tabulator-row.repeat .tabulator-cell { color: var(--soft); }
 </style>
 </head>
 <body>
@@ -60,7 +61,7 @@ dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 
     <label>Search<input type="search" id="q" placeholder="MMLU, grammar, legal"></label>
     <label>Topic<select id="topic"></select></label>
     <label>Origin<select id="origin"></select></label>
-    <label class="check"><input type="checkbox" id="dup"> Show repeats</label>
+    <label class="check"><input type="checkbox" id="dup"> <span id="duplabel">Show other versions</span></label>
     <button class="plain" id="reset">Reset</button>
   </div>
   <p class="soft" id="count" aria-live="polite"></p>
@@ -81,6 +82,7 @@ const full = m => m.short + (m.mode ? ` (${m.mode.toLowerCase()})` : '');
 // Place of every model on a benchmark: 1 is best, ties share the average place
 D.rows.forEach(r => { r.place = r.scores.map(v => { const b = r.scores.filter(x => r.low ? x < v : x > v).length, same = r.scores.filter(x => x === v).length; return b + (same + 1) / 2; }); });
 const ranked = set => D.rows.filter(r => !r.overlap && !NO_RANK.includes(r.id) && (set === 'all' || NATIVE.includes(r.origin) && !NOT_NATIVE_RANK.includes(r.id)));
+$('duplabel').textContent = `Show other versions (${D.rows.filter(r => r.overlap).length})`;
 $('intro').textContent = `${new Set(D.models.map(m => m.id)).size} open models - ${D.rows.length} Lithuanian text benchmarks`;
 
 let set = 'native', view = 'models', t1, t2;
@@ -98,8 +100,8 @@ function modelTable() {
 function benchRows() { return D.rows.map(r => { const v = r.scores; return { r, id: r.id, name: r.name, topic: r.topic, origin: r.origin, items: r.items, metric: r.metric + (r.low ? ' (lower is better)' : ''), best: fmt(r, (r.low ? Math.min : Math.max)(...v)), ...Object.fromEntries(v.map((x, i) => ['m' + i, x])) }; }); }
 const shown = x => { const q = $('q').value.toLowerCase().trim(), o = $('origin').value, r = x.r; return ($('dup').checked || !r.overlap) && (!$('topic').value || r.topic === $('topic').value) && (!o || (o === '*' ? NATIVE.includes(r.origin) : r.origin === o)) && (!q || [r.name, r.id, r.topic, r.origin, r.metric, r.where].join(' ').toLowerCase().includes(q)); };
 function benchTable() {
-  t2 = new Tabulator('#t2', { data: benchRows(), index: 'id', layout: 'fitDataFill', maxHeight: '75vh', selectableRows: false, groupBy: 'topic', groupHeader: (v, n) => `${v} <span>(${n})</span>`, placeholder: 'No benchmarks match. Change the filters or press Reset.', initialFilter: shown, columns: [
-    { title: 'Benchmark', field: 'name', frozen: true, width: innerWidth < 640 ? 150 : 240, formatter: c => nameButton(c.getValue(), () => showBench(c.getData().r)) },
+  t2 = new Tabulator('#t2', { data: benchRows(), index: 'id', layout: 'fitDataFill', maxHeight: '75vh', selectableRows: false, groupBy: 'topic', groupHeader: (v, n) => `${v} <span>(${n})</span>`, placeholder: 'No benchmarks match. Change the filters or press Reset.', initialFilter: shown, rowFormatter: row => row.getElement().classList.toggle('repeat', !!row.getData().r.overlap), columns: [
+    { title: 'Benchmark', field: 'name', frozen: true, width: innerWidth < 640 ? 150 : 240, formatter: c => nameButton(c.getValue(), () => showBench(c.getData().r), c.getData().r.overlap ? 'Another version of ' + c.getData().r.overlap.replace(/ \((same questions|reversed|all [^)]*identical)\)$/, '') : '') },
     ...D.models.map((m, i) => ({ title: m.short + (m.mode ? `<span class="mode">${m.mode}</span>` : ''), field: 'm' + i, hozAlign: 'right', headerHozAlign: 'right', sorter: 'number', headerSortStartingDir: 'desc', formatter: c => { const d = c.getData(), s = fmt(d.r, c.getValue()); if (s === d.best) { c.getElement().classList.add('best'); c.getElement().style.background = 'color-mix(in srgb, var(--heat) 35%, var(--bg))'; } return s; } })),
     { title: 'Origin', field: 'origin' }, { title: 'Measure', field: 'metric' }, { title: 'Items', field: 'items', hozAlign: 'right', headerHozAlign: 'right', sorter: 'number', formatter: c => c.getValue().toLocaleString('en') }] });
   t2.on('dataFiltered', (f, rows) => { $('count').textContent = `${rows.length} of ${D.rows.length} benchmarks shown.`; });
