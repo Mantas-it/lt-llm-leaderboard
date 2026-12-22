@@ -17,7 +17,7 @@ p { margin: 0 0 14px; max-width: 78ch; } a { color: var(--accent); } .soft { col
 .bar label { display: grid; }
 .bar .check { display: flex; align-items: center; gap: 6px; min-height: 38px; color: var(--ink); font-size: 14px; }
 input[type=search], select, button.plain { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; min-height: 38px; }
-button.plain { cursor: pointer; } #more { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+button.plain { cursor: pointer; } #more { border-color: var(--accent); color: var(--accent); font-weight: 600; } .actions { display: flex; gap: 8px; }
 .countrow { display: flex; align-items: center; gap: 6px; margin: 10px 0 0; } .countrow p { margin: 0; }
 .searchrow { display: flex; align-items: end; gap: 6px; } .searchrow label { flex: 1; min-width: 0; } #q { min-width: 240px; }
 button.icon { display: inline-grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); cursor: pointer; flex: none; } button.icon:hover:not(:disabled) { color: var(--accent); background: var(--panel); } button.icon:disabled { color: var(--soft); opacity: .45; cursor: default; }
@@ -45,7 +45,7 @@ nav { margin: 18px 0; }
 .meter { display: grid; grid-template-columns: 120px minmax(0, 1fr) 60px; gap: 10px; align-items: center; padding: 3px 0; } .meter i { display: block; height: 14px; border-radius: 3px; background: var(--heat); } .meter b { text-align: right; font-weight: 500; }
 dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 16px; margin: 0; } dt { color: var(--soft); } dd { margin: 0; overflow-wrap: anywhere; }
 [hidden] { display: none !important; }
-@media (max-width: 640px) { main { padding: 20px 16px 40px; } #t2 .tabulator-tableholder { scroll-snap-type: x mandatory; scroll-padding-left: 150px; } #t2 .tabulator-row .tabulator-cell:not(.tabulator-frozen) { scroll-snap-align: start; } #benchmarks .bar label:not(.check), #benchmarks select, #benchmarks input[type=search], #benchmarks .searchrow { width: 100%; } #benchmarks .searchrow label { width: auto; } #q { min-width: 0; } dl { grid-template-columns: 1fr; } dd { margin-bottom: 8px; } }
+@media (max-width: 640px) { main { padding: 20px 16px 40px; } h1 { font-size: 22px; } #t2 .tabulator-tableholder { scroll-snap-type: x mandatory; scroll-padding-left: 150px; } #t2 .tabulator-row .tabulator-cell:not(.tabulator-frozen) { scroll-snap-align: start; } #benchmarks .bar label:not(.check), #benchmarks select, #benchmarks input[type=search], #benchmarks .searchrow { width: 100%; } #benchmarks .searchrow label { width: auto; } #q { min-width: 0; } dl { grid-template-columns: 1fr; } dd { margin-bottom: 8px; } }
 .tabulator .tabulator-frozen.tabulator-frozen-left { box-shadow: 4px 0 6px -4px rgb(0 0 0 / .35); }
 .tabulator-row.repeat .tabulator-cell { color: var(--soft); }
 .pm { font-size: 12px; color: var(--soft); }
@@ -60,13 +60,13 @@ header { display: flex; flex-wrap: wrap; justify-content: space-between; align-i
 </head>
 <body>
 <main>
-<header><div><h1>Lithuanian LLM leaderboard</h1><p id="intro"></p></div>
-<button class="plain" id="more"></button></header>
+<header><div><h1 data-t>Lithuanian LLM leaderboard</h1><p id="intro"></p></div>
+<div class="actions"><button class="plain" id="more"></button><button class="plain" id="lang"></button></div></header>
 <ol id="overview"></ol>
 <div id="details" hidden>
-<nav class="seg" aria-label="View"><button data-view="models">Models</button><button data-view="benchmarks">All benchmarks</button></nav>
+<nav class="seg" aria-label="View"><button data-t data-view="models">Models</button><button data-t data-view="benchmarks">All benchmarks</button></nav>
 <section id="models">
-  <div class="bar"><div class="seg" role="group" aria-label="Benchmarks used"><button data-set="native">Native Lithuanian</button><button data-set="all">All benchmarks</button></div></div>
+  <div class="bar"><div class="seg" role="group" aria-label="Benchmarks used"><button data-t data-set="native">Native Lithuanian</button><button data-t data-set="all">All benchmarks</button></div></div>
   <div id="t1"></div>
 </section>
 <section id="benchmarks" hidden>
@@ -74,24 +74,31 @@ header { display: flex; flex-wrap: wrap; justify-content: space-between; align-i
     <div class="searchrow"><label><input type="search" id="q" aria-label="Search benchmarks" placeholder="Search, e.g. MMLU"></label><button class="icon" id="reset" aria-label="Reset filters" title="Reset filters"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button></div>
     <label><select id="topic" aria-label="Topic"></select></label>
     <label><select id="origin" aria-label="Origin"></select></label>
-    <label class="check"><input type="checkbox" id="dup"> <span id="duplabel">Show duplicates</span></label>
+    <label class="check"><input type="checkbox" id="dup"> <span data-t>Show duplicates</span></label>
   </div>
   <div id="t2"></div>
   <div class="countrow"><p class="soft" id="count" aria-live="polite"></p></div>
 </section>
 <div id="detail" aria-live="polite"></div>
 </div>
-<p class="soft" style="margin-top:20px"><a href="https://github.com/Mantas-it/lt-llm-leaderboard">Repository and benchmark links</a> · <a href="data/scores.csv">Download all scores (CSV)</a></p>
+<p class="soft" style="margin-top:20px"><a data-t href="https://github.com/Mantas-it/lt-llm-leaderboard">Repository and benchmark links</a> · <a data-t href="data/scores.csv">Download all scores (CSV)</a></p>
 </main>
 <script src="data/scores.js"></script>
+<script src="lt.js"></script>
 <script src="vendor/tabulator.min.js"></script>
 <script>
 const D = window.DATA, $ = id => document.getElementById(id), NATIVE = ['Native', 'Native text'];
+// Language: ?lang= in the link, then the last choice, then the browser language
+const store = { get: () => { try { return localStorage.lang; } catch { return null; } }, set: v => { try { localStorage.lang = v; } catch {} } };
+let lang = [new URLSearchParams(location.search).get('lang'), store.get(), navigator.language?.slice(0, 2)].find(x => x === 'lt' || x === 'en') || 'en';
+const T = s => !s || lang === 'en' ? s : LT[s] ?? s.split(/(?<=\.) (?=[A-Z])/).map(p => { const k = p.replace(/\.$/, ''); return (LT[k] ?? k) + (p.endsWith('.') ? '.' : ''); }).join(' ');
+const num1 = (v, d = 1) => lang === 'lt' ? v.toFixed(d).replace('.', ',') : v.toFixed(d);
+const plural = (n, one, few, many) => n % 10 === 0 || n % 100 > 10 && n % 100 < 20 ? many : n % 10 === 1 ? one : few;  // Lithuanian noun forms
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-const fmt = (r, v) => v == null ? '–' : r.pct ? (100 * v).toFixed(1) + '%' : v.toFixed(r.metric === 'chrF++' ? 1 : 2);
+const fmt = (r, v) => v == null ? '–' : r.pct ? num1(100 * v) + (lang === 'lt' ? '\u00a0%' : '%') : num1(v, r.metric === 'chrF++' ? 1 : 2);
 const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
-const nameButton = (text, fn, mode) => el('button', { className: 'name', onclick: e => { e.stopPropagation(); fn(); } }, text, ...(mode ? [el('span', { className: 'mode' }, mode)] : []));
-const full = m => m.short + (m.mode ? ` (${m.mode.toLowerCase()})` : '');
+const nameButton = (text, fn, mode) => el('button', { className: 'name', onclick: e => { e.stopPropagation(); fn(); } }, text, ...(mode ? [el('span', { className: 'mode' }, T(mode))] : []));
+const full = m => m.short + (m.mode ? ` (${T(m.mode).toLowerCase()})` : '');
 // Place of every model on a benchmark: 1 is best, ties share the average place
 D.rows.forEach(r => { r.place = r.scores.map(v => { const b = r.scores.filter(x => r.low ? x < v : x > v).length, same = r.scores.filter(x => x === v).length; return b + (same + 1) / 2; }); });
 const ranked = set => D.rows.filter(r => r.rank === 'native' || set === 'all' && r.rank);
@@ -100,41 +107,45 @@ const points = (r, i) => r.metric === 'chrF++' ? r.scores[i] : 100 * r.scores[i]
 const topicScores = (R, i) => D.topics.filter(t => R.some(r => r.topic === t)).map(t => mean(R.filter(r => r.topic === t).map(r => points(r, i))));
 
 let set = 'native', view = 'models', t1, t2;
-const heat = (cell, best, worst) => { const v = cell.getValue(); if (v != null) cell.getElement().style.background = `color-mix(in srgb, var(--heat) ${Math.round(55 * Math.max(0, (worst - v) / (worst - best)))}%, var(--bg))`; return v == null ? '–' : v.toFixed(1); };
+const heat = (cell, best, worst) => { const v = cell.getValue(); if (v != null) cell.getElement().style.background = `color-mix(in srgb, var(--heat) ${Math.round(55 * Math.max(0, (worst - v) / (worst - best)))}%, var(--bg))`; return v == null ? '–' : num1(v); };
 function modelTable() {
   const R = ranked(set), topics = D.topics.filter(t => R.some(r => r.topic === t)), num = { hozAlign: 'right', headerHozAlign: 'right', sorter: 'number', headerSortStartingDir: 'desc', minWidth: 136, formatter: c => { const v = rows.map(r => r[c.getField()]); return heat(c, Math.max(...v), Math.min(...v)); } };
   const rows = D.models.map((m, i) => ({ i, model: m.short, mode: m.mode, overall: mean(topicScores(R, i)), margin: m.margin[set], wins: R.filter(r => fmt(r, r.scores[i]) === fmt(r, (r.low ? Math.min : Math.max)(...r.scores))).length, ...Object.fromEntries(topicScores(R, i).map((v, k) => ['t' + k, v])) }));
   t1?.destroy();
   t1 = new Tabulator('#t1', { data: rows, index: 'i', layout: 'fitColumns', selectableRows: false, initialSort: [{ column: 'overall', dir: 'desc' }], columns: [
-    { title: 'Model', field: 'model', frozen: true, minWidth: 130, widthGrow: 1.6, formatter: c => nameButton(c.getValue(), () => showModel(c.getData().i), c.getData().mode) },
-    { title: 'Score', field: 'overall', ...num, formatter: c => `<b>${num.formatter(c)}</b> <span class="pm">±${c.getData().margin.toFixed(1)}</span>` }, { title: 'Best on', field: 'wins', hozAlign: 'right', headerHozAlign: 'right', sorter: 'number', headerSortStartingDir: 'desc', minWidth: 80 },
-    ...topics.map((t, k) => ({ title: t, field: 't' + k, ...num }))] });
+    { title: T('Model'), field: 'model', frozen: true, minWidth: 130, widthGrow: 1.6, formatter: c => nameButton(c.getValue(), () => showModel(c.getData().i), c.getData().mode) },
+    { title: T('Score'), field: 'overall', ...num, formatter: c => `<b>${num.formatter(c)}</b> <span class="pm">±${num1(c.getData().margin)}</span>` }, { title: T('Best on'), field: 'wins', hozAlign: 'right', headerHozAlign: 'right', sorter: 'number', headerSortStartingDir: 'desc', minWidth: 100 },
+    ...topics.map((t, k) => ({ title: T(t), field: 't' + k, ...num }))] });
   document.querySelectorAll('[data-set]').forEach(b => b.ariaPressed = String(b.dataset.set === set));
 }
-function benchRows() { return D.rows.map(r => { const v = r.scores; return { r, id: r.id, name: r.name, topic: r.topic, origin: r.origin, items: r.items, metric: r.metric + (r.low ? ' (lower is better)' : ''), best: fmt(r, (r.low ? Math.min : Math.max)(...v)), ...Object.fromEntries(v.map((x, i) => ['m' + i, x])) }; }); }
-const shown = x => { const q = $('q').value.toLowerCase().trim(), o = $('origin').value, r = x.r; return ($('dup').checked || !r.overlap) && (!$('topic').value || r.topic === $('topic').value) && (!o || (o === '*' ? NATIVE.includes(r.origin) : r.origin === o)) && (!q || [r.name, r.id, r.topic, r.origin, r.metric, r.where].join(' ').toLowerCase().includes(q)); };
+const measure = r => T(r.metric) + (r.low ? ` (${T('lower is better')})` : '');
+function benchRows() { return D.rows.map(r => { const v = r.scores; return { r, id: r.id, name: T(r.name), topic: r.topic, origin: T(r.origin), items: r.items, metric: measure(r), best: fmt(r, (r.low ? Math.min : Math.max)(...v)), ...Object.fromEntries(v.map((x, i) => ['m' + i, x])) }; }); }
+const shown = x => { const q = $('q').value.toLowerCase().trim(), o = $('origin').value, r = x.r; return ($('dup').checked || !r.overlap) && (!$('topic').value || r.topic === $('topic').value) && (!o || (o === '*' ? NATIVE.includes(r.origin) : r.origin === o)) && (!q || [r.name, r.id, r.topic, r.origin, r.metric, r.where].flatMap(x => [x, T(x)]).join(' ').toLowerCase().includes(q)); };
 function benchTable() {
-  t2 = new Tabulator('#t2', { data: benchRows(), index: 'id', layout: 'fitDataFill', maxHeight: '75vh', selectableRows: false, groupBy: 'topic', groupHeader: v => v, placeholder: 'No benchmarks match. Change the filters or press Reset.', initialFilter: shown, rowFormatter: row => row.getElement().classList.toggle('repeat', !!row.getData().r.overlap), columns: [
-    { title: 'Benchmark', field: 'name', frozen: true, width: innerWidth < 640 ? 150 : 240, formatter: c => nameButton(c.getValue(), () => showBench(c.getData().r)) },
-    ...D.models.map((m, i) => ({ title: m.short + (m.mode ? `<span class="mode">${m.mode}</span>` : ''), field: 'm' + i, hozAlign: 'right', headerHozAlign: 'right', sorter: 'number', headerSortStartingDir: 'desc', formatter: c => { const d = c.getData(), s = fmt(d.r, c.getValue()); if (s === d.best) { c.getElement().classList.add('best'); c.getElement().style.background = 'color-mix(in srgb, var(--heat) 35%, var(--bg))'; } return s; } })),
-    { title: 'Origin', field: 'origin' }, { title: 'Measure', field: 'metric' }, { title: 'Items', field: 'items', hozAlign: 'right', headerHozAlign: 'right', sorter: 'number', formatter: c => c.getValue().toLocaleString('en') }] });
-  t2.on('dataFiltered', (f, rows) => { $('count').textContent = `${rows.length} of ${D.rows.length} benchmarks shown.`; syncReset(); }); t2.on('dataSorted', syncReset);
+  t2 = new Tabulator('#t2', { data: benchRows(), index: 'id', layout: 'fitDataFill', maxHeight: '75vh', selectableRows: false, groupBy: 'topic', groupHeader: v => T(v), placeholder: T('No benchmarks match'), initialFilter: shown, rowFormatter: row => row.getElement().classList.toggle('repeat', !!row.getData().r.overlap), columns: [
+    { title: T('Benchmark'), field: 'name', frozen: true, width: innerWidth < 640 ? 150 : 240, formatter: c => nameButton(c.getValue(), () => showBench(c.getData().r)) },
+    ...D.models.map((m, i) => ({ title: m.short + (m.mode ? `<span class="mode">${T(m.mode)}</span>` : ''), field: 'm' + i, hozAlign: 'right', headerHozAlign: 'right', sorter: 'number', headerSortStartingDir: 'desc', formatter: c => { const d = c.getData(), s = fmt(d.r, c.getValue()); if (s === d.best) { c.getElement().classList.add('best'); c.getElement().style.background = 'color-mix(in srgb, var(--heat) 35%, var(--bg))'; } return s; } })),
+    { title: T('Origin'), field: 'origin' }, { title: T('Measure'), field: 'metric' }, { title: T('Items'), field: 'items', hozAlign: 'right', headerHozAlign: 'right', sorter: 'number', formatter: c => c.getValue().toLocaleString(lang) }] });
+  t2.on('dataFiltered', (f, rows) => { $('count').textContent = lang === 'lt' ? `Rodoma testų: ${rows.length} iš ${D.rows.length}.` : `${rows.length} of ${D.rows.length} benchmarks shown.`; syncReset(); }); t2.on('dataSorted', syncReset);
 }
 const refilter = () => t2?.setFilter(shown);
 const syncReset = () => { $('reset').disabled = !($('q').value || $('topic').value || $('origin').value || $('dup').checked || t2?.getSorters().length); };
-function panel(title, ...kids) { const d = $('detail'); d.replaceChildren(el('div', { className: 'head' }, el('h2', { tabIndex: -1 }, title), el('button', { className: 'plain', onclick: () => d.replaceChildren() }, 'Close')), ...kids); d.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); d.querySelector('h2').focus({ preventScroll: true }); }
-const bars = r => { const max = r.pct || r.metric.includes('F1') || r.metric === 'ROUGE-L' ? 1 : r.low ? Math.max(...r.scores) : 100; return el('div', {}, ...r.scores.map((v, i) => [v, i]).sort((a, b) => r.low ? a[0] - b[0] : b[0] - a[0]).map(([v, i]) => { const bar = el('i'); bar.style.width = 100 * v / max + '%'; return el('div', { className: 'meter' }, el('span', {}, D.models[i].short, ...(D.models[i].mode ? [el('span', { className: 'mode' }, D.models[i].mode)] : [])), el('span', {}, bar), el('b', {}, fmt(r, v))); })); };
+function panel(title, ...kids) { const d = $('detail'); d.replaceChildren(el('div', { className: 'head' }, el('h2', { tabIndex: -1 }, title), el('button', { className: 'plain', onclick: () => d.replaceChildren() }, T('Close'))), ...kids); d.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); d.querySelector('h2').focus({ preventScroll: true }); }
+const bars = r => { const max = r.pct || r.metric.includes('F1') || r.metric === 'ROUGE-L' ? 1 : r.low ? Math.max(...r.scores) : 100; return el('div', {}, ...r.scores.map((v, i) => [v, i]).sort((a, b) => r.low ? a[0] - b[0] : b[0] - a[0]).map(([v, i]) => { const bar = el('i'); bar.style.width = 100 * v / max + '%'; return el('div', { className: 'meter' }, el('span', {}, D.models[i].short, ...(D.models[i].mode ? [el('span', { className: 'mode' }, T(D.models[i].mode))] : [])), el('span', {}, bar), el('b', {}, fmt(r, v))); })); };
 function showModel(i) {
   const m = D.models[i], R = [...ranked(set)].sort((a, b) => a.place[i] - b.place[i]), n = Math.min(6, Math.floor(R.length / 2));
-  const list = (h, L) => el('div', {}, el('h3', {}, h), ...L.map(r => el('div', { className: 'line' }, nameButton(r.name, () => showBench(r)), el('span', {}, `${fmt(r, r.scores[i])} · place ${+r.place[i].toFixed(1)}`))));
-  panel(full(m), el('p', { className: 'soft' }, m.note ? m.note + ' ' : '', el('a', { href: 'https://huggingface.co/' + m.id, target: '_blank', rel: 'noopener' }, m.id)), el('div', { className: 'cols' }, list('Strongest against the other models', R.slice(0, n)), list('Weakest against the other models', R.slice(-n).reverse())));
+  const list = (h, L) => el('div', {}, el('h3', {}, h), ...L.map(r => el('div', { className: 'line' }, nameButton(T(r.name), () => showBench(r)), el('span', {}, `${fmt(r, r.scores[i])} · ${lang === 'lt' ? `${String(+r.place[i].toFixed(1)).replace('.', ',')} vieta` : `place ${+r.place[i].toFixed(1)}`}`))));
+  panel(full(m), el('p', { className: 'soft' }, m.note ? T(m.note) + ' ' : '', el('a', { href: 'https://huggingface.co/' + m.id, target: '_blank', rel: 'noopener' }, m.id)), el('div', { className: 'cols' }, list(T('Strongest against the other models'), R.slice(0, n)), list(T('Weakest against the other models'), R.slice(-n).reverse())));
 }
 function showBench(r) {
-  const info = [['Topic', r.topic], ['Origin', r.origin], ['Duplicate of', r.overlap], ['Where it comes from', r.where], ['Keep in mind', r.note], ['Guessing scores', r.chance ? (100 * r.chance).toFixed(0) + '%' : ''], ['How it was run', r.changes]].filter(x => x[1]);
-  panel(r.name, el('div', { className: 'cols' }, el('div', {}, el('h3', {}, r.metric + (r.low ? ' (lower is better)' : '')), bars(r)), el('dl', {}, ...info.flatMap(([a, c]) => [el('dt', {}, a), el('dd', {}, c)]), el('dt', {}, 'Get the benchmark'), el('dd', {}, el('a', { href: r.url, target: '_blank', rel: 'noopener' }, r.url)))));
+  const info = [['Topic', r.topic], ['Origin', r.origin], ['Duplicate of', r.overlap], ['Where it comes from', r.where], ['Keep in mind', r.note], ['Guessing scores', r.chance ? (100 * r.chance).toFixed(0) + (lang === 'lt' ? '\u00a0%' : '%') : ''], ['How it was run', r.changes]].filter(x => x[1]);
+  panel(T(r.name), el('div', { className: 'cols' }, el('div', {}, el('h3', {}, measure(r)), bars(r)), el('dl', {}, ...info.flatMap(([a, c]) => [el('dt', {}, T(a)), el('dd', {}, T(c))]), el('dt', {}, T('Get the benchmark')), el('dd', {}, el('a', { href: r.url, target: '_blank', rel: 'noopener' }, r.url)))));
 }
 function show(v, first) { view = v; for (const s of ['models', 'benchmarks']) $(s).hidden = s !== v; document.querySelectorAll('[data-view]').forEach(b => b.ariaPressed = String(b.dataset.view === v)); $('detail').replaceChildren(); if (v === 'benchmarks' && !t2) benchTable(); else if (!first) (v === 'models' ? t1 : t2)?.redraw(true); }
-$('topic').append(new Option('All topics', ''), ...D.topics.map(t => new Option(t))); $('origin').append(new Option('All origins', ''), new Option('All native Lithuanian', '*'), ...D.origins.map(o => new Option(o)));
+function filters() {  // filled again when the language changes, keeping what was chosen
+  const fill = (id, list) => { const v = $(id).value; $(id).replaceChildren(...list.map(([t, x]) => new Option(T(t), x ?? t))); $(id).value = v; };
+  fill('topic', [['All topics', ''], ...D.topics.map(t => [t])]); fill('origin', [['All origins', ''], ['All native Lithuanian', '*'], ...D.origins.map(o => [o])]);
+}
 document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => show(b.dataset.view));
 document.querySelectorAll('[data-set]').forEach(b => b.onclick = () => { set = b.dataset.set; $('detail').replaceChildren(); modelTable(); });
 $('q').oninput = refilter; for (const id of ['topic', 'origin', 'dup']) $(id).onchange = refilter;
@@ -154,20 +165,35 @@ function overviewList() {
     const n = Math.round(x.score), rank = list.filter(y => Math.round(y.score) > n).length + 1, org = x.m.id.split('/')[0];
     const good = topics.map(t => [placeIn(t, x.i), PLAIN[t]]).filter(g => g[0] <= 3).sort((a, b) => a[0] - b[0]).slice(0, 3).map(g => g[1]);
     const fill = el('i'); fill.style.width = n + '%';
-    return el('li', {}, el('span', { className: 'rank' }, String(rank)), el('span', { className: 'who' }, plainName(x.m), el('span', {}, (MAKER[org] || org) + (x.m.mode === 'Thinking on' ? ' · with thinking' : ''))),
-      el('span', { className: 'points' }, String(n)), el('div', { className: 'track' }, fill), ...(rank <= 3 && good.length ? [el('div', { className: 'good' }, 'Good at ' + good.join(', ').toLowerCase())] : []));
+    return el('li', {}, el('span', { className: 'rank' }, String(rank)), el('span', { className: 'who' }, plainName(x.m), el('span', {}, T(MAKER[org] || org) + (x.m.mode === 'Thinking on' ? ' · ' + T('with thinking') : ''))),
+      el('span', { className: 'points' }, String(n)), el('div', { className: 'track' }, fill), ...(rank <= 3 && good.length ? [el('div', { className: 'good' }, T('Good at') + ' ' + good.map(T).join(', ').toLowerCase())] : []));
   }));
 }
-const INTRO = { overview: 'How well AI models handle Lithuanian, out of 100', details: `${new Set(D.models.map(m => m.id)).size} open models - ${D.rows.length} Lithuanian text benchmarks` };
+const intro = mode => {
+  const n = new Set(D.models.map(m => m.id)).size, b = D.rows.length;
+  if (mode === 'overview') return T('How well AI models handle Lithuanian, out of 100');
+  return lang === 'lt' ? `${n} ${plural(n, 'atviras modelis', 'atviri modeliai', 'atvirų modelių')} - ${b} ${plural(b, 'lietuviškas testas', 'lietuviški testai', 'lietuviškų testų')}` : `${n} open models - ${b} Lithuanian text benchmarks`;
+};
 function setMode(mode) {
-  $('overview').hidden = mode !== 'overview'; $('details').hidden = mode === 'overview'; $('intro').textContent = INTRO[mode];
-  $('more').textContent = mode === 'overview' ? 'Learn more' : 'Back';
-  if (mode === 'details') { if (t1) show(view); else { modelTable(); show('models', true); } }
+  $('overview').hidden = mode !== 'overview'; $('details').hidden = mode === 'overview'; $('intro').textContent = intro(mode);
+  $('more').textContent = T(mode === 'overview' ? 'Learn more' : 'Back');
+  if (mode === 'details') { if (!t1) { modelTable(); show(view, true); } else show(view); }
+}
+function setLang() {
+  document.documentElement.lang = lang; document.title = T('Lithuanian LLM leaderboard');
+  document.querySelector('meta[name=description]').content = T('Scores of open language models on Lithuanian benchmarks.');
+  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = T(e.dataset.t ||= e.textContent); });
+  $('q').placeholder = T('Search, e.g. MMLU'); $('q').ariaLabel = T('Search benchmarks'); $('reset').ariaLabel = $('reset').title = T('Reset filters'); $('topic').ariaLabel = T('Topic'); $('origin').ariaLabel = T('Origin');
+  const other = lang === 'lt' ? 'en' : 'lt'; Object.assign($('lang'), { textContent: other.toUpperCase(), lang: other, ariaLabel: other === 'lt' ? 'Lietuviškai' : 'In English' });
+  t1?.destroy(); t2?.destroy(); t1 = t2 = undefined; filters(); overviewList(); setMode(modeInLink());
 }
 const modeInLink = () => location.hash === '#full' ? 'details' : 'overview';  // so a link can open either view
 $('more').onclick = () => { const next = $('details').hidden ? 'details' : 'overview'; history.pushState(null, '', next === 'details' ? '#full' : location.pathname + location.search); setMode(next); scrollTo(0, 0); };
 addEventListener('popstate', () => setMode(modeInLink()));
-overviewList(); setMode(modeInLink());
+$('lang').onclick = () => {
+  lang = $('lang').lang; store.set(lang); const u = new URL(location); u.searchParams.set('lang', lang); history.replaceState(null, '', u); setLang();
+};
+setLang();
 </script>
 </body>
 </html>
