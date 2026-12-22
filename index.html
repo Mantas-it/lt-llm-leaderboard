@@ -17,7 +17,7 @@ p { margin: 0 0 14px; max-width: 78ch; } a { color: var(--accent); } .soft { col
 .bar label { display: grid; }
 .bar .check { display: flex; align-items: center; gap: 6px; min-height: 38px; color: var(--ink); font-size: 14px; }
 input[type=search], select, button.plain { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; min-height: 38px; }
-button.plain { cursor: pointer; }
+button.plain { cursor: pointer; } #more { border-color: var(--accent); color: var(--accent); font-weight: 600; }
 .countrow { display: flex; align-items: center; gap: 6px; margin: 10px 0 0; } .countrow p { margin: 0; }
 .searchrow { display: flex; align-items: end; gap: 6px; } .searchrow label { flex: 1; min-width: 0; } #q { min-width: 240px; }
 button.icon { display: inline-grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); cursor: pointer; flex: none; } button.icon:hover:not(:disabled) { color: var(--accent); background: var(--panel); } button.icon:disabled { color: var(--soft); opacity: .45; cursor: default; }
@@ -49,12 +49,21 @@ dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 
 .tabulator .tabulator-frozen.tabulator-frozen-left { box-shadow: 4px 0 6px -4px rgb(0 0 0 / .35); }
 .tabulator-row.repeat .tabulator-cell { color: var(--soft); }
 .pm { font-size: 12px; color: var(--soft); }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 4px 24px; margin-bottom: 18px; }
+#overview { list-style: none; margin: 0; padding: 0; max-width: 760px; } #overview[hidden] { display: none; }
+#overview li { display: grid; grid-template-columns: 28px 1fr auto; gap: 2px 12px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--line); }
+#overview .rank { color: var(--soft); font-variant-numeric: tabular-nums; } #overview .who { font-size: 17px; font-weight: 600; } #overview .who span { display: block; font-size: 13px; font-weight: 400; color: var(--soft); }
+#overview .points { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; } #overview .track, #overview .good { grid-column: 2 / -1; }
+#overview .track { height: 8px; border-radius: 4px; background: var(--panel); overflow: hidden; margin: 4px 0; } #overview .track i { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
+#overview .good { font-size: 14px; color: var(--soft); }
 </style>
 </head>
 <body>
 <main>
-<h1>Lithuanian LLM leaderboard</h1>
-<p id="intro"></p>
+<header><div><h1>Lithuanian LLM leaderboard</h1><p id="intro"></p></div>
+<button class="plain" id="more"></button></header>
+<ol id="overview"></ol>
+<div id="details" hidden>
 <nav class="seg" aria-label="View"><button data-view="models">Models</button><button data-view="benchmarks">All benchmarks</button></nav>
 <section id="models">
   <div class="bar"><div class="seg" role="group" aria-label="Benchmarks used"><button data-set="native">Native Lithuanian</button><button data-set="all">All benchmarks</button></div></div>
@@ -71,6 +80,7 @@ dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 
   <div class="countrow"><p class="soft" id="count" aria-live="polite"></p></div>
 </section>
 <div id="detail" aria-live="polite"></div>
+</div>
 <p class="soft" style="margin-top:20px"><a href="https://github.com/Mantas-it/lt-llm-leaderboard">Repository and benchmark links</a> · <a href="data/scores.csv">Download all scores (CSV)</a></p>
 </main>
 <script src="data/scores.js"></script>
@@ -88,7 +98,6 @@ const ranked = set => D.rows.filter(r => r.rank === 'native' || set === 'all' &&
 // Score of model i from 0 to 100: average per topic, then the average of the topics, so every topic counts equally
 const points = (r, i) => r.metric === 'chrF++' ? r.scores[i] : 100 * r.scores[i];
 const topicScores = (R, i) => D.topics.filter(t => R.some(r => r.topic === t)).map(t => mean(R.filter(r => r.topic === t).map(r => points(r, i))));
-$('intro').textContent = `${new Set(D.models.map(m => m.id)).size} open models - ${D.rows.length} Lithuanian text benchmarks`;
 
 let set = 'native', view = 'models', t1, t2;
 const heat = (cell, best, worst) => { const v = cell.getValue(); if (v != null) cell.getElement().style.background = `color-mix(in srgb, var(--heat) ${Math.round(55 * Math.max(0, (worst - v) / (worst - best)))}%, var(--bg))`; return v == null ? '–' : v.toFixed(1); };
@@ -130,7 +139,35 @@ document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => show(b.d
 document.querySelectorAll('[data-set]').forEach(b => b.onclick = () => { set = b.dataset.set; $('detail').replaceChildren(); modelTable(); });
 $('q').oninput = refilter; for (const id of ['topic', 'origin', 'dup']) $(id).onchange = refilter;
 $('reset').onclick = () => { for (const id of ['q', 'topic', 'origin']) $(id).value = ''; $('dup').checked = false; t2.clearSort(); refilter(); };
-modelTable(); show('models', true);
+
+// Overview: one row per model (its better mode), the native score as a whole number, and the topics where it is in the top three.
+const MAKER = { google: 'Google', Qwen: 'Alibaba', 'meta-llama': 'Meta', 'utter-project': 'EuroLLM project' };
+const PLAIN = { 'Exams and knowledge': 'general knowledge', 'Reasoning and maths': 'reasoning and maths', 'Reading and checking': 'understanding texts', 'Grammar': 'grammar', 'Classification': 'sorting texts by topic or mood', 'Finding names and facts': 'finding names and facts', 'Following instructions': 'following instructions', 'Translation': 'translation' };  // Writing is left out: it is one test of 100 texts and the models are too close
+const plainName = m => m.short.replace(/-Instruct/, '').replace(/-/g, ' ').replace(/^gemma/, 'Gemma').replace(/(\d)b\b/g, '$1B');
+function overviewList() {
+  const all = D.rows.filter(r => r.rank), native = all.filter(r => r.rank === 'native'), best = {};
+  D.models.forEach((m, i) => { const score = mean(topicScores(native, i)); if (!best[m.id] || score > best[m.id].score) best[m.id] = { m, i, score }; });
+  const list = Object.values(best).sort((a, b) => b.score - a.score), topics = D.topics.filter(t => PLAIN[t]);
+  const byTopic = Object.fromEntries(topics.map(t => [t, Object.fromEntries(list.map(x => [x.i, mean(all.filter(r => r.topic === t).map(r => points(r, x.i)))]))]));
+  const placeIn = (t, i) => Object.values(byTopic[t]).filter(v => v > byTopic[t][i]).length + 1;
+  $('overview').replaceChildren(...list.map(x => {
+    const n = Math.round(x.score), rank = list.filter(y => Math.round(y.score) > n).length + 1, org = x.m.id.split('/')[0];
+    const good = topics.map(t => [placeIn(t, x.i), PLAIN[t]]).filter(g => g[0] <= 3).sort((a, b) => a[0] - b[0]).slice(0, 3).map(g => g[1]);
+    const fill = el('i'); fill.style.width = n + '%';
+    return el('li', {}, el('span', { className: 'rank' }, String(rank)), el('span', { className: 'who' }, plainName(x.m), el('span', {}, (MAKER[org] || org) + (x.m.mode === 'Thinking on' ? ', thinks before it answers' : ''))),
+      el('span', { className: 'points' }, String(n)), el('div', { className: 'track' }, fill), ...(good.length ? [el('div', { className: 'good' }, 'Good at ' + good.join(', '))] : []));
+  }));
+}
+const INTRO = { overview: 'How well AI models handle Lithuanian. The score is out of 100, and higher is better.', details: `${new Set(D.models.map(m => m.id)).size} open models - ${D.rows.length} Lithuanian text benchmarks` };
+function setMode(mode) {
+  $('overview').hidden = mode !== 'overview'; $('details').hidden = mode === 'overview'; $('intro').textContent = INTRO[mode];
+  $('more').textContent = mode === 'overview' ? 'Learn more' : 'Back';
+  if (mode === 'details') { if (t1) show(view); else { modelTable(); show('models', true); } }
+}
+const modeInLink = () => location.hash === '#full' ? 'details' : 'overview';  // so a link can open either view
+$('more').onclick = () => { const next = $('details').hidden ? 'details' : 'overview'; history.pushState(null, '', next === 'details' ? '#full' : location.pathname + location.search); setMode(next); scrollTo(0, 0); };
+addEventListener('popstate', () => setMode(modeInLink()));
+overviewList(); setMode(modeInLink());
 </script>
 </body>
 </html>
