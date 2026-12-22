@@ -42,7 +42,8 @@ nav { margin: 18px 0; }
 .meter { display: grid; grid-template-columns: 120px minmax(0, 1fr) 60px; gap: 10px; align-items: center; padding: 3px 0; } .meter i { display: block; height: 14px; border-radius: 3px; background: var(--heat); } .meter b { text-align: right; font-weight: 500; }
 dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 16px; margin: 0; } dt { color: var(--soft); } dd { margin: 0; overflow-wrap: anywhere; }
 [hidden] { display: none !important; }
-@media (max-width: 640px) { main { padding: 20px 16px 40px; } #benchmarks .bar label:not(.check), #benchmarks select, #benchmarks input[type=search] { width: 100%; } dl { grid-template-columns: 1fr; } dd { margin-bottom: 8px; } }
+@media (max-width: 640px) { main { padding: 20px 16px 40px; } #t2 .tabulator-tableholder { scroll-snap-type: x mandatory; scroll-padding-left: 150px; } #t2 .tabulator-row .tabulator-cell:not(.tabulator-frozen) { scroll-snap-align: start; } #benchmarks .bar label:not(.check), #benchmarks select, #benchmarks input[type=search] { width: 100%; } dl { grid-template-columns: 1fr; } dd { margin-bottom: 8px; } }
+.tabulator .tabulator-frozen.tabulator-frozen-left { box-shadow: 4px 0 6px -4px rgb(0 0 0 / .35); }
 </style>
 </head>
 <body>
@@ -71,7 +72,7 @@ dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 
 <script src="data/scores.js"></script>
 <script src="vendor/tabulator.min.js"></script>
 <script>
-const D = window.DATA, $ = id => document.getElementById(id), NATIVE = ['Native', 'Native text'], NO_RANK = ['wiki40b'];
+const D = window.DATA, $ = id => document.getElementById(id), NATIVE = ['Native', 'Native text'], NO_RANK = ['wiki40b'], NOT_NATIVE_RANK = ['wmt19_lten'];
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const fmt = (r, v) => v == null ? '–' : r.pct ? (100 * v).toFixed(1) + '%' : v.toFixed(r.metric === 'chrF++' ? 1 : 2);
 const mean = a => a.reduce((x, y) => x + y, 0) / a.length, N = D.models.length;
@@ -79,7 +80,7 @@ const nameButton = (text, fn, mode) => el('button', { className: 'name', onclick
 const full = m => m.short + (m.mode ? ` (${m.mode.toLowerCase()})` : '');
 // Place of every model on a benchmark: 1 is best, ties share the average place
 D.rows.forEach(r => { r.place = r.scores.map(v => { const b = r.scores.filter(x => r.low ? x < v : x > v).length, same = r.scores.filter(x => x === v).length; return b + (same + 1) / 2; }); });
-const ranked = set => D.rows.filter(r => !r.overlap && !NO_RANK.includes(r.id) && (set === 'all' || NATIVE.includes(r.origin)));
+const ranked = set => D.rows.filter(r => !r.overlap && !NO_RANK.includes(r.id) && (set === 'all' || NATIVE.includes(r.origin) && !NOT_NATIVE_RANK.includes(r.id)));
 $('intro').textContent = `${new Set(D.models.map(m => m.id)).size} open models - ${D.rows.length} Lithuanian text benchmarks`;
 
 let set = 'native', view = 'models', t1, t2;

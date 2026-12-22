@@ -110,13 +110,13 @@ This repository holds scores only. The benchmarks belong to their authors. Use t
 
 | Benchmark | Origin | Items | Where it comes from |
 |---|---|---:|---|
-| [FLORES+ English to Lithuanian](https://huggingface.co/datasets/openlanguagedata/flores_plus) | Translation test | 1,012 | English Wikimedia sentences translated to Lithuanian by people |
-| [WMT24++ English to Lithuanian](https://huggingface.co/datasets/google/wmt24pp) | Translation test | 960 | English texts translated to Lithuanian and corrected by people |
+| [FLORES+ English to Lithuanian](https://huggingface.co/datasets/openlanguagedata/flores_plus) | Translated by people | 1,012 | English Wikimedia sentences translated to Lithuanian by people |
+| [WMT24++ English to Lithuanian](https://huggingface.co/datasets/google/wmt24pp) | Translated by people | 960 | English texts translated to Lithuanian and corrected by people |
 | [NTEU English to Lithuanian](https://huggingface.co/datasets/BSC-LT/NTEU_Multilingual_Evaluation_Dataset) | EU legal | 896 | EU legal sentences, English to Lithuanian. Also a translation test |
-| [WMT19 English to Lithuanian](https://www.statmt.org/wmt19/translation-task.html) | Translation test | 998 | English news translated to Lithuanian |
-| [FLORES+ Lithuanian to English](https://huggingface.co/datasets/openlanguagedata/flores_plus) | Translation test | 1,012 | FLORES+ English to Lithuanian reversed. The Lithuanian source is itself a translation |
+| [WMT19 English to Lithuanian](https://www.statmt.org/wmt19/translation-task.html) | Translated by people | 998 | English news translated to Lithuanian |
+| [FLORES+ Lithuanian to English](https://huggingface.co/datasets/openlanguagedata/flores_plus) | Translated by people | 1,012 | FLORES+ English to Lithuanian reversed. The Lithuanian source is itself a translation |
 | [NTEU Lithuanian to English](https://huggingface.co/datasets/BSC-LT/NTEU_Multilingual_Evaluation_Dataset) | EU legal | 896 | EU legal sentences, Lithuanian to English. Also a translation test |
-| [WMT19 Lithuanian to English](https://www.statmt.org/wmt19/translation-task.html) | Translation test | 1,000 | Lithuanian news translated to English. The only one that starts from original Lithuanian |
-| [FLORES-200 English to Lithuanian](https://github.com/facebookresearch/flores) | Translation test | 1,012 | Older version of FLORES+ English to Lithuanian. All but one line identical |
-| [FLORES-200 Lithuanian to English](https://github.com/facebookresearch/flores) | Translation test | 1,012 | Older version of FLORES+ Lithuanian to English. All but one line identical |
-| [WMT24++ Lithuanian to English](https://huggingface.co/datasets/google/wmt24pp) | Translation test | 960 | WMT24++ English to Lithuanian reversed. The Lithuanian source is itself a translation |
+| [WMT19 Lithuanian to English](https://www.statmt.org/wmt19/translation-task.html) | Native | 1,000 | Lithuanian news translated to English. The only one that starts from original Lithuanian |
+| [FLORES-200 English to Lithuanian](https://github.com/facebookresearch/flores) | Translated by people | 1,012 | Older version of FLORES+ English to Lithuanian. All but one line identical |
+| [FLORES-200 Lithuanian to English](https://github.com/facebookresearch/flores) | Translated by people | 1,012 | Older version of FLORES+ Lithuanian to English. All but one line identical |
+| [WMT24++ Lithuanian to English](https://huggingface.co/datasets/google/wmt24pp) | Translated by people | 960 | WMT24++ English to Lithuanian reversed. The Lithuanian source is itself a translation |
