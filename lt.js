@@ -29,6 +29,7 @@ window.LT = {
  "Items": "Užduotys",
  "Thinking on": "Su mąstymu",
  "Thinking off": "Be mąstymo",
+ "Thinking off, Unsloth Q4_K_M": "Be mąstymo, Unsloth Q4_K_M",
  "with thinking": "su mąstymu",
  "EuroLLM project": "EuroLLM projektas",
  "Good at": "Stiprybės:",

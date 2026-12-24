@@ -98,7 +98,7 @@ const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.crea
 const fmt = (r, v) => v == null ? '–' : r.pct ? num1(100 * v) + (lang === 'lt' ? '\u00a0%' : '%') : num1(v, r.metric === 'chrF++' ? 1 : 2);
 const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
 const nameButton = (text, fn, mode) => el('button', { className: 'name', onclick: e => { e.stopPropagation(); fn(); } }, text, ...(mode ? [el('span', { className: 'mode' }, T(mode))] : []));
-const full = m => m.short + (m.mode ? ` (${T(m.mode).toLowerCase()})` : '');
+const full = m => m.short + (m.mode ? ` (${T(m.mode).replace(/^./, c => c.toLowerCase())})` : '');
 // Place of every model on a benchmark: 1 is best, ties share the average place
 D.rows.forEach(r => { r.place = r.scores.map(v => { const b = r.scores.filter(x => r.low ? x < v : x > v).length, same = r.scores.filter(x => x === v).length; return b + (same + 1) / 2; }); });
 const ranked = set => D.rows.filter(r => r.rank === 'native' || set === 'all' && r.rank);
@@ -152,7 +152,7 @@ $('q').oninput = refilter; for (const id of ['topic', 'origin', 'dup']) $(id).on
 $('reset').onclick = () => { for (const id of ['q', 'topic', 'origin']) $(id).value = ''; $('dup').checked = false; t2.clearSort(); refilter(); };
 
 // Overview: one row per model (its better mode), the native score as a whole number, and for the top three places the topics it is best at.
-const MAKER = { google: 'Google', Qwen: 'Alibaba', 'meta-llama': 'Meta', 'utter-project': 'EuroLLM project' };
+const MAKER = { unsloth: 'Alibaba', google: 'Google', Qwen: 'Alibaba', 'meta-llama': 'Meta', 'utter-project': 'EuroLLM project' };
 const PLAIN = { 'Exams and knowledge': 'Knowledge', 'Reasoning and maths': 'Reasoning', 'Reading and checking': 'Reading', 'Grammar': 'Grammar', 'Classification': 'Sorting texts', 'Finding names and facts': 'Finding facts', 'Following instructions': 'Instructions', 'Translation': 'Translation' };  // Writing is left out: it is one test of 100 texts and the models are too close
 const plainName = m => m.short.replace(/-Instruct/, '').replace(/-/g, ' ').replace(/^gemma/, 'Gemma').replace(/(\d)b\b/g, '$1B');
 function overviewList() {
@@ -165,7 +165,7 @@ function overviewList() {
     const n = Math.round(x.score), rank = list.filter(y => Math.round(y.score) > n).length + 1, org = x.m.id.split('/')[0];
     const good = topics.map(t => [placeIn(t, x.i), PLAIN[t]]).filter(g => g[0] <= 3).sort((a, b) => a[0] - b[0]).slice(0, 3).map(g => g[1]);
     const fill = el('i'); fill.style.width = n + '%';
-    return el('li', {}, el('span', { className: 'rank' }, String(rank)), el('span', { className: 'who' }, plainName(x.m), el('span', {}, T(MAKER[org] || org) + (x.m.mode === 'Thinking on' ? ' · ' + T('with thinking') : ''))),
+    return el('li', {}, el('span', { className: 'rank' }, String(rank)), el('span', { className: 'who' }, plainName(x.m), el('span', {}, T(MAKER[org] || org) + (x.m.mode.startsWith('Thinking on') ? ' · ' + T('with thinking') : '') + (x.m.quant ? ' · ' + x.m.quant : ''))),
       el('span', { className: 'points' }, String(n)), el('div', { className: 'track' }, fill), ...(rank <= 3 && good.length ? [el('div', { className: 'good' }, T('Good at') + ' ' + good.map(T).join(', ').toLowerCase())] : []));
   }));
 }

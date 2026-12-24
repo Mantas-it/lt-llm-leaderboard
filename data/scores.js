@@ -2,9 +2,23 @@ window.DATA = {
  "name": "Lithuanian LLM leaderboard",
  "models": [
   {
+   "id": "unsloth/Qwen4-35B-A3B-GGUF",
+   "short": "Qwen4-35B-A3B",
+   "mode": "Thinking off, Unsloth Q4_K_M",
+   "quant": "Unsloth Q4_K_M",
+   "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+   "date": "2026-12-24",
+   "note": "",
+   "margin": {
+    "native": 0.76,
+    "all": 0.54
+   }
+  },
+  {
    "id": "Qwen/Qwen3-14B",
    "short": "Qwen3-14B",
    "mode": "Thinking off",
+   "quant": "",
    "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
    "date": "2026-12-20",
    "note": "",
@@ -17,6 +31,7 @@ window.DATA = {
    "id": "google/gemma-3-12b-it",
    "short": "gemma-3-12b",
    "mode": "",
+   "quant": "",
    "revision": "96b6f1eccf38110c56df3a15bffe176da04bfd80",
    "date": "2026-12-14",
    "note": "",
@@ -29,6 +44,7 @@ window.DATA = {
    "id": "google/gemma-4-12B-it",
    "short": "gemma-4-12B",
    "mode": "Thinking off",
+   "quant": "",
    "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
    "date": "2026-12-23",
    "note": "",
@@ -41,6 +57,7 @@ window.DATA = {
    "id": "utter-project/EuroLLM-9B-Instruct-2512",
    "short": "EuroLLM-9B-Instruct-2512",
    "mode": "",
+   "quant": "",
    "revision": "d2f31d12a7f8f1ec41157218f704e300d07984ef",
    "date": "2026-12-19",
    "note": "",
@@ -53,6 +70,7 @@ window.DATA = {
    "id": "Qwen/Qwen3.5-9B",
    "short": "Qwen3.5-9B",
    "mode": "Thinking off",
+   "quant": "",
    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
    "date": "2026-12-23",
    "note": "",
@@ -65,6 +83,7 @@ window.DATA = {
    "id": "google/gemma-2-9b-it",
    "short": "gemma-2-9b",
    "mode": "",
+   "quant": "",
    "revision": "11c9b309abf73637e4b6f9a3fa1e92e615547819",
    "date": "2026-12-13",
    "note": "",
@@ -77,6 +96,7 @@ window.DATA = {
    "id": "meta-llama/Llama-3.1-8B-Instruct",
    "short": "Llama-3.1-8B",
    "mode": "",
+   "quant": "",
    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
    "date": "2026-12-14",
    "note": "",
@@ -89,6 +109,7 @@ window.DATA = {
    "id": "Qwen/Qwen3-8B",
    "short": "Qwen3-8B",
    "mode": "Thinking off",
+   "quant": "",
    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
    "date": "2026-12-17",
    "note": "",
@@ -101,6 +122,7 @@ window.DATA = {
    "id": "Qwen/Qwen3-8B",
    "short": "Qwen3-8B",
    "mode": "Thinking on",
+   "quant": "",
    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
    "date": "2026-12-17",
    "note": "The model could think before each answer, for up to 8,192 tokens, and was then scored in the same way as the others. Seven benchmarks have no question to think about, so their scores come from the run with thinking off: HellaSwag (both translated versions), WinoGrande (Neurotechnology), the three grammar benchmarks and Wiki-40B.",
@@ -113,6 +135,7 @@ window.DATA = {
    "id": "Qwen/Qwen2.5-7B-Instruct",
    "short": "Qwen2.5-7B",
    "mode": "",
+   "quant": "",
    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
    "date": "2026-12-14",
    "note": "",
@@ -125,6 +148,7 @@ window.DATA = {
    "id": "Qwen/Qwen3-4B",
    "short": "Qwen3-4B",
    "mode": "Thinking off",
+   "quant": "",
    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
    "date": "2026-12-20",
    "note": "",
@@ -137,6 +161,7 @@ window.DATA = {
    "id": "Qwen/Qwen3-4B",
    "short": "Qwen3-4B",
    "mode": "Thinking on",
+   "quant": "",
    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
    "date": "2026-12-21",
    "note": "The model could think before each answer, for up to 8,192 tokens, and was then scored in the same way as the others. Seven benchmarks have no question to think about, so their scores come from the run with thinking off: HellaSwag (both translated versions), WinoGrande (Neurotechnology), the three grammar benchmarks and Wiki-40B.",
@@ -149,6 +174,7 @@ window.DATA = {
    "id": "google/gemma-3-4b-it",
    "short": "gemma-3-4b",
    "mode": "",
+   "quant": "",
    "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
    "date": "2026-12-13",
    "note": "",
@@ -161,6 +187,7 @@ window.DATA = {
    "id": "google/gemma-4-E4B-it",
    "short": "gemma-4-E4B",
    "mode": "Thinking off",
+   "quant": "",
    "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
    "date": "2026-12-15",
    "note": "",
@@ -173,6 +200,7 @@ window.DATA = {
    "id": "google/gemma-4-E4B-it",
    "short": "gemma-4-E4B",
    "mode": "Thinking on",
+   "quant": "",
    "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
    "date": "2026-12-16",
    "note": "The model could think before each answer, for up to 8,192 tokens, and was then scored in the same way as the others. Seven benchmarks have no question to think about, so their scores come from the run with thinking off: HellaSwag (both translated versions), WinoGrande (Neurotechnology), the three grammar benchmarks and Wiki-40B.",
@@ -185,6 +213,7 @@ window.DATA = {
    "id": "meta-llama/Llama-3.2-3B-Instruct",
    "short": "Llama-3.2-3B",
    "mode": "",
+   "quant": "",
    "revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
    "date": "2026-12-14",
    "note": "",
@@ -197,6 +226,7 @@ window.DATA = {
    "id": "google/gemma-2-2b-it",
    "short": "gemma-2-2b",
    "mode": "",
+   "quant": "",
    "revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
    "date": "2026-12-14",
    "note": "Some multiple-choice scores are too low, because the model often opens with a phrase the scorer does not recognise.",
@@ -209,6 +239,7 @@ window.DATA = {
    "id": "utter-project/EuroLLM-1.7B-Instruct",
    "short": "EuroLLM-1.7B",
    "mode": "",
+   "quant": "",
    "revision": "a128f91d71776d9798b9006dc142be01f3f92201",
    "date": "2026-12-13",
    "note": "Favours one or two letters on multiple choice, so those scores are close to guessing.",
@@ -221,6 +252,7 @@ window.DATA = {
    "id": "meta-llama/Llama-3.2-1B-Instruct",
    "short": "Llama-3.2-1B",
    "mode": "",
+   "quant": "",
    "revision": "9213176726f574b556790deb65791e0c5aa438b6",
    "date": "2026-12-14",
    "note": "Near guessing on multiple choice. Its scored letters were not compared with its free answers.",
@@ -248,6 +280,7 @@ window.DATA = {
    "chance": 0.25,
    "majority": null,
    "scores": [
+    0.8162,
     0.6796,
     0.7403,
     0.6981,
@@ -287,6 +320,7 @@ window.DATA = {
    "chance": 0.25,
    "majority": null,
    "scores": [
+    0.7939,
     0.6727,
     0.6909,
     0.7091,
@@ -326,6 +360,7 @@ window.DATA = {
    "chance": 0.25,
    "majority": null,
    "scores": [
+    0.7018,
     0.5861,
     0.6297,
     0.6471,
@@ -365,6 +400,7 @@ window.DATA = {
    "chance": 0.2502,
    "majority": null,
    "scores": [
+    0.9422,
     0.863,
     0.9064,
     0.8844,
@@ -404,6 +440,7 @@ window.DATA = {
    "chance": 0.2261,
    "majority": null,
    "scores": [
+    0.355,
     0.3329,
     0.4174,
     0.3158,
@@ -443,6 +480,7 @@ window.DATA = {
    "chance": 0.1108,
    "majority": null,
    "scores": [
+    0.4273,
     0.3182,
     0.3359,
     0.3685,
@@ -482,6 +520,7 @@ window.DATA = {
    "chance": 0.25,
    "majority": null,
    "scores": [
+    0.4219,
     0.3259,
     0.3192,
     0.3817,
@@ -521,6 +560,7 @@ window.DATA = {
    "chance": 0.1067,
    "majority": null,
    "scores": [
+    0.6405,
     0.6242,
     0.6666,
     0.5913,
@@ -560,6 +600,7 @@ window.DATA = {
    "chance": 0.25,
    "majority": null,
    "scores": [
+    0.8044,
     0.6796,
     0.7403,
     0.6981,
@@ -599,6 +640,7 @@ window.DATA = {
    "chance": 0.25,
    "majority": null,
    "scores": [
+    0.8165,
     0.6667,
     0.7116,
     0.7079,
@@ -638,6 +680,7 @@ window.DATA = {
    "chance": 0.25,
    "majority": null,
    "scores": [
+    0.6789,
     0.5674,
     0.6068,
     0.6179,
@@ -677,6 +720,7 @@ window.DATA = {
    "chance": 0.25,
    "majority": null,
    "scores": [
+    0.6958,
     0.5795,
     0.6172,
     0.6321,
@@ -716,6 +760,7 @@ window.DATA = {
    "chance": 0.25,
    "majority": null,
    "scores": [
+    0.7153,
     0.6211,
     0.6383,
     0.6406,
@@ -755,6 +800,7 @@ window.DATA = {
    "chance": 0.2502,
    "majority": null,
    "scores": [
+    0.9448,
     0.8461,
     0.8991,
     0.8813,
@@ -794,6 +840,7 @@ window.DATA = {
    "chance": 0.2261,
    "majority": null,
    "scores": [
+    0.3721,
     0.3305,
     0.4333,
     0.3158,
@@ -833,6 +880,7 @@ window.DATA = {
    "chance": 0.25,
    "majority": null,
    "scores": [
+    0.7026,
     0.6023,
     0.6465,
     0.658,
@@ -872,6 +920,7 @@ window.DATA = {
    "chance": 0.2502,
    "majority": null,
    "scores": [
+    0.9534,
     0.8838,
     0.9296,
     0.8957,
@@ -911,6 +960,7 @@ window.DATA = {
    "chance": 0.2502,
    "majority": null,
    "scores": [
+    0.9064,
     0.811,
     0.8445,
     0.8445,
@@ -950,6 +1000,7 @@ window.DATA = {
    "chance": 0.2251,
    "majority": null,
    "scores": [
+    0.7262,
     0.6003,
     0.6037,
     0.6531,
@@ -989,6 +1040,7 @@ window.DATA = {
    "chance": 0.25,
    "majority": null,
    "scores": [
+    0.6217,
     0.5133,
     0.6138,
     0.3061,
@@ -1028,6 +1080,7 @@ window.DATA = {
    "chance": 0.5,
    "majority": null,
    "scores": [
+    0.5901,
     0.6055,
     0.6284,
     0.502,
@@ -1067,6 +1120,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    0.9204,
     0.9022,
     0.8779,
     0.8999,
@@ -1106,6 +1160,7 @@ window.DATA = {
    "chance": 0.5,
    "majority": null,
    "scores": [
+    0.9776,
     0.9582,
     0.9745,
     0.9675,
@@ -1145,6 +1200,7 @@ window.DATA = {
    "chance": 0.3333,
    "majority": null,
    "scores": [
+    0.6634,
     0.5506,
     0.5876,
     0.6756,
@@ -1184,6 +1240,7 @@ window.DATA = {
    "chance": 0.3333,
    "majority": null,
    "scores": [
+    0.7421,
     0.4449,
     0.5462,
     0.6657,
@@ -1223,6 +1280,7 @@ window.DATA = {
    "chance": 0.25,
    "majority": null,
    "scores": [
+    0.7087,
     0.5534,
     0.6408,
     0.6796,
@@ -1262,6 +1320,7 @@ window.DATA = {
    "chance": 0.25,
    "majority": null,
    "scores": [
+    0.627,
     0.5119,
     0.6129,
     0.3178,
@@ -1301,6 +1360,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    0.8453,
     0.812,
     0.8165,
     0.8203,
@@ -1340,6 +1400,7 @@ window.DATA = {
    "chance": 0.25,
    "majority": null,
    "scores": [
+    0.7743,
     0.6952,
     0.7448,
     0.7193,
@@ -1379,6 +1440,7 @@ window.DATA = {
    "chance": 0.5,
    "majority": null,
    "scores": [
+    0.6678,
     0.5903,
     0.5977,
     0.5655,
@@ -1418,6 +1480,7 @@ window.DATA = {
    "chance": 0.25,
    "majority": null,
    "scores": [
+    0.9089,
     0.8811,
     0.8933,
     0.9022,
@@ -1457,6 +1520,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    0.7719,
     0.7339,
     0.7931,
     0.8087,
@@ -1496,6 +1560,7 @@ window.DATA = {
    "chance": null,
    "majority": 0.5714,
    "scores": [
+    0.9909,
     0.9911,
     0.9924,
     0.9892,
@@ -1535,6 +1600,7 @@ window.DATA = {
    "chance": null,
    "majority": 0.6515,
    "scores": [
+    0.7389,
     0.6591,
     0.5586,
     0.703,
@@ -1574,6 +1640,7 @@ window.DATA = {
    "chance": null,
    "majority": 0.6369,
    "scores": [
+    0.7914,
     0.7836,
     0.7824,
     0.7899,
@@ -1613,6 +1680,7 @@ window.DATA = {
    "chance": 0.5,
    "majority": null,
    "scores": [
+    0.9433,
     0.9411,
     0.9437,
     0.6219,
@@ -1652,6 +1720,7 @@ window.DATA = {
    "chance": 0.5,
    "majority": null,
    "scores": [
+    0.9347,
     0.9627,
     0.9475,
     0.6669,
@@ -1691,6 +1760,7 @@ window.DATA = {
    "chance": 0.5,
    "majority": null,
    "scores": [
+    0.7443,
     0.7213,
     0.6951,
     0.5574,
@@ -1730,6 +1800,7 @@ window.DATA = {
    "chance": null,
    "majority": 0.25,
    "scores": [
+    0.8566,
     0.6585,
     0.7616,
     0.8294,
@@ -1769,6 +1840,7 @@ window.DATA = {
    "chance": null,
    "majority": 0.5259,
    "scores": [
+    0.5683,
     0.5893,
     0.7253,
     0.6896,
@@ -1808,6 +1880,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    0.5106,
     0.3572,
     0.3487,
     0.4314,
@@ -1847,6 +1920,7 @@ window.DATA = {
    "chance": null,
    "majority": 0.3402,
    "scores": [
+    0.3903,
     0.3724,
     0.3895,
     0.4138,
@@ -1886,6 +1960,7 @@ window.DATA = {
    "chance": null,
    "majority": 0.375,
    "scores": [
+    0.3173,
     0.3736,
     0.3204,
     0.344,
@@ -1925,6 +2000,7 @@ window.DATA = {
    "chance": null,
    "majority": 0.339,
    "scores": [
+    0.4262,
     0.3338,
     0.4341,
     0.4442,
@@ -1964,6 +2040,7 @@ window.DATA = {
    "chance": null,
    "majority": 0.2152,
    "scores": [
+    0.876,
     0.8206,
     0.8408,
     0.8575,
@@ -2003,6 +2080,7 @@ window.DATA = {
    "chance": null,
    "majority": 0.3139,
    "scores": [
+    0.6615,
     0.6233,
     0.797,
     0.6877,
@@ -2042,6 +2120,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    0.726,
     0.668,
     0.6789,
     0.6747,
@@ -2081,6 +2160,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    0.4732,
     0.3486,
     0.3443,
     0.3507,
@@ -2120,6 +2200,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    0.6298,
     0.6527,
     0.7405,
     0.6317,
@@ -2159,6 +2240,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    0.23,
     0.2133,
     0.24,
     0.2933,
@@ -2198,6 +2280,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    0.6444,
     0.6778,
     0.7322,
     0.6506,
@@ -2237,6 +2320,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    0.2553,
     0.2036,
     0.2121,
     0.2124,
@@ -2276,6 +2360,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    1.0404,
     1.0957,
     1.1394,
     4.3275,
@@ -2315,6 +2400,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    53.0705,
     45.6555,
     51.2068,
     45.3666,
@@ -2354,6 +2440,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    45.073,
     40.4654,
     43.6232,
     40.6355,
@@ -2393,6 +2480,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    58.5916,
     48.4318,
     54.8532,
     49.1561,
@@ -2432,6 +2520,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    46.4902,
     40.6175,
     45.3069,
     40.2831,
@@ -2471,6 +2560,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    59.5427,
     56.8493,
     58.9185,
     57.5878,
@@ -2510,6 +2600,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    69.6764,
     63.1633,
     65.8121,
     64.6946,
@@ -2549,6 +2640,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    59.2008,
     58.247,
     58.7916,
     59.3208,
@@ -2588,6 +2680,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    52.8147,
     45.5857,
     51.2424,
     44.8437,
@@ -2627,6 +2720,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    59.3305,
     56.8075,
     58.8803,
     57.5383,
@@ -2666,6 +2760,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    49.4995,
     47.5844,
     49.201,
     47.8201,
