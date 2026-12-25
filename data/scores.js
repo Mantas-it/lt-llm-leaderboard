@@ -4,6 +4,19 @@ window.DATA = {
   {
    "id": "unsloth/Qwen4-35B-A3B-GGUF",
    "short": "Qwen4-35B-A3B",
+   "mode": "Thinking low, Unsloth Q4_K_M",
+   "quant": "Unsloth Q4_K_M",
+   "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+   "date": "2026-12-24",
+   "note": "The model could think before each answer, for up to 8,192 tokens, and was then scored in the same way as the others. Seven benchmarks have no question to think about, so their scores come from the run with thinking off: HellaSwag (both translated versions), WinoGrande (Neurotechnology), the three grammar benchmarks and Wiki-40B.",
+   "margin": {
+    "native": 0.69,
+    "all": 0.53
+   }
+  },
+  {
+   "id": "unsloth/Qwen4-35B-A3B-GGUF",
+   "short": "Qwen4-35B-A3B",
    "mode": "Thinking off, Unsloth Q4_K_M",
    "quant": "Unsloth Q4_K_M",
    "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
@@ -280,6 +293,7 @@ window.DATA = {
    "chance": 0.25,
    "majority": null,
    "scores": [
+    0.8752,
     0.8162,
     0.6796,
     0.7403,
@@ -320,6 +334,7 @@ window.DATA = {
    "chance": 0.25,
    "majority": null,
    "scores": [
+    0.8848,
     0.7939,
     0.6727,
     0.6909,
@@ -360,6 +375,7 @@ window.DATA = {
    "chance": 0.25,
    "majority": null,
    "scores": [
+    0.8375,
     0.7018,
     0.5861,
     0.6297,
@@ -400,6 +416,7 @@ window.DATA = {
    "chance": 0.2502,
    "majority": null,
    "scores": [
+    0.9693,
     0.9422,
     0.863,
     0.9064,
@@ -440,6 +457,7 @@ window.DATA = {
    "chance": 0.2261,
    "majority": null,
    "scores": [
+    0.4174,
     0.355,
     0.3329,
     0.4174,
@@ -480,6 +498,7 @@ window.DATA = {
    "chance": 0.1108,
    "majority": null,
    "scores": [
+    0.794,
     0.4273,
     0.3182,
     0.3359,
@@ -520,6 +539,7 @@ window.DATA = {
    "chance": 0.25,
    "majority": null,
    "scores": [
+    0.7254,
     0.4219,
     0.3259,
     0.3192,
@@ -560,6 +580,7 @@ window.DATA = {
    "chance": 0.1067,
    "majority": null,
    "scores": [
+    0.7405,
     0.6405,
     0.6242,
     0.6666,
@@ -600,6 +621,7 @@ window.DATA = {
    "chance": 0.25,
    "majority": null,
    "scores": [
+    0.8803,
     0.8044,
     0.6796,
     0.7403,
@@ -640,6 +662,7 @@ window.DATA = {
    "chance": 0.25,
    "majority": null,
    "scores": [
+    0.8858,
     0.8165,
     0.6667,
     0.7116,
@@ -680,6 +703,7 @@ window.DATA = {
    "chance": 0.25,
    "majority": null,
    "scores": [
+    0.8168,
     0.6789,
     0.5674,
     0.6068,
@@ -720,6 +744,7 @@ window.DATA = {
    "chance": 0.25,
    "majority": null,
    "scores": [
+    0.8092,
     0.6958,
     0.5795,
     0.6172,
@@ -760,6 +785,7 @@ window.DATA = {
    "chance": 0.25,
    "majority": null,
    "scores": [
+    0.8381,
     0.7153,
     0.6211,
     0.6383,
@@ -800,6 +826,7 @@ window.DATA = {
    "chance": 0.2502,
    "majority": null,
    "scores": [
+    0.9659,
     0.9448,
     0.8461,
     0.8991,
@@ -840,6 +867,7 @@ window.DATA = {
    "chance": 0.2261,
    "majority": null,
    "scores": [
+    0.3978,
     0.3721,
     0.3305,
     0.4333,
@@ -880,6 +908,7 @@ window.DATA = {
    "chance": 0.25,
    "majority": null,
    "scores": [
+    0.855,
     0.7026,
     0.6023,
     0.6465,
@@ -920,6 +949,7 @@ window.DATA = {
    "chance": 0.2502,
    "majority": null,
    "scores": [
+    0.9775,
     0.9534,
     0.8838,
     0.9296,
@@ -960,6 +990,7 @@ window.DATA = {
    "chance": 0.2502,
    "majority": null,
    "scores": [
+    0.9562,
     0.9064,
     0.811,
     0.8445,
@@ -1000,6 +1031,7 @@ window.DATA = {
    "chance": 0.2251,
    "majority": null,
    "scores": [
+    0.8299,
     0.7262,
     0.6003,
     0.6037,
@@ -1041,6 +1073,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.6217,
+    0.6217,
     0.5133,
     0.6138,
     0.3061,
@@ -1081,6 +1114,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.5901,
+    0.5901,
     0.6055,
     0.6284,
     0.502,
@@ -1120,6 +1154,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    0.9409,
     0.9204,
     0.9022,
     0.8779,
@@ -1160,6 +1195,7 @@ window.DATA = {
    "chance": 0.5,
    "majority": null,
    "scores": [
+    0.9807,
     0.9776,
     0.9582,
     0.9745,
@@ -1200,6 +1236,7 @@ window.DATA = {
    "chance": 0.3333,
    "majority": null,
    "scores": [
+    0.845,
     0.6634,
     0.5506,
     0.5876,
@@ -1240,6 +1277,7 @@ window.DATA = {
    "chance": 0.3333,
    "majority": null,
    "scores": [
+    0.8326,
     0.7421,
     0.4449,
     0.5462,
@@ -1280,6 +1318,7 @@ window.DATA = {
    "chance": 0.25,
    "majority": null,
    "scores": [
+    0.8932,
     0.7087,
     0.5534,
     0.6408,
@@ -1321,6 +1360,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.627,
+    0.627,
     0.5119,
     0.6129,
     0.3178,
@@ -1360,6 +1400,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    0.8719,
     0.8453,
     0.812,
     0.8165,
@@ -1400,6 +1441,7 @@ window.DATA = {
    "chance": 0.25,
    "majority": null,
    "scores": [
+    0.8403,
     0.7743,
     0.6952,
     0.7448,
@@ -1440,6 +1482,7 @@ window.DATA = {
    "chance": 0.5,
    "majority": null,
    "scores": [
+    0.8425,
     0.6678,
     0.5903,
     0.5977,
@@ -1480,6 +1523,7 @@ window.DATA = {
    "chance": 0.25,
    "majority": null,
    "scores": [
+    0.9356,
     0.9089,
     0.8811,
     0.8933,
@@ -1520,6 +1564,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    0.7729,
     0.7719,
     0.7339,
     0.7931,
@@ -1560,6 +1605,7 @@ window.DATA = {
    "chance": null,
    "majority": 0.5714,
    "scores": [
+    0.9953,
     0.9909,
     0.9911,
     0.9924,
@@ -1600,6 +1646,7 @@ window.DATA = {
    "chance": null,
    "majority": 0.6515,
    "scores": [
+    0.7009,
     0.7389,
     0.6591,
     0.5586,
@@ -1640,6 +1687,7 @@ window.DATA = {
    "chance": null,
    "majority": 0.6369,
    "scores": [
+    0.8073,
     0.7914,
     0.7836,
     0.7824,
@@ -1681,6 +1729,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.9433,
+    0.9433,
     0.9411,
     0.9437,
     0.6219,
@@ -1720,6 +1769,7 @@ window.DATA = {
    "chance": 0.5,
    "majority": null,
    "scores": [
+    0.9347,
     0.9347,
     0.9627,
     0.9475,
@@ -1761,6 +1811,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.7443,
+    0.7443,
     0.7213,
     0.6951,
     0.5574,
@@ -1800,6 +1851,7 @@ window.DATA = {
    "chance": null,
    "majority": 0.25,
    "scores": [
+    0.8932,
     0.8566,
     0.6585,
     0.7616,
@@ -1840,6 +1892,7 @@ window.DATA = {
    "chance": null,
    "majority": 0.5259,
    "scores": [
+    0.6059,
     0.5683,
     0.5893,
     0.7253,
@@ -1880,6 +1933,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    0.5585,
     0.5106,
     0.3572,
     0.3487,
@@ -1920,6 +1974,7 @@ window.DATA = {
    "chance": null,
    "majority": 0.3402,
    "scores": [
+    0.4201,
     0.3903,
     0.3724,
     0.3895,
@@ -1960,6 +2015,7 @@ window.DATA = {
    "chance": null,
    "majority": 0.375,
    "scores": [
+    0.3844,
     0.3173,
     0.3736,
     0.3204,
@@ -2000,6 +2056,7 @@ window.DATA = {
    "chance": null,
    "majority": 0.339,
    "scores": [
+    0.4892,
     0.4262,
     0.3338,
     0.4341,
@@ -2040,6 +2097,7 @@ window.DATA = {
    "chance": null,
    "majority": 0.2152,
    "scores": [
+    0.9201,
     0.876,
     0.8206,
     0.8408,
@@ -2080,6 +2138,7 @@ window.DATA = {
    "chance": null,
    "majority": 0.3139,
    "scores": [
+    0.8481,
     0.6615,
     0.6233,
     0.797,
@@ -2120,6 +2179,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    0.7388,
     0.726,
     0.668,
     0.6789,
@@ -2160,6 +2220,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    0.5548,
     0.4732,
     0.3486,
     0.3443,
@@ -2200,6 +2261,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    0.6641,
     0.6298,
     0.6527,
     0.7405,
@@ -2240,6 +2302,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    0.38,
     0.23,
     0.2133,
     0.24,
@@ -2280,6 +2343,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    0.6632,
     0.6444,
     0.6778,
     0.7322,
@@ -2321,6 +2385,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     0.2553,
+    0.2553,
     0.2036,
     0.2121,
     0.2124,
@@ -2361,6 +2426,7 @@ window.DATA = {
    "majority": null,
    "scores": [
     1.0404,
+    1.0404,
     1.0957,
     1.1394,
     4.3275,
@@ -2400,6 +2466,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    54.777,
     53.0705,
     45.6555,
     51.2068,
@@ -2440,6 +2507,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    46.1062,
     45.073,
     40.4654,
     43.6232,
@@ -2480,6 +2548,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    61.0887,
     58.5916,
     48.4318,
     54.8532,
@@ -2520,6 +2589,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    48.5431,
     46.4902,
     40.6175,
     45.3069,
@@ -2560,6 +2630,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    59.8464,
     59.5427,
     56.8493,
     58.9185,
@@ -2600,6 +2671,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    70.4404,
     69.6764,
     63.1633,
     65.8121,
@@ -2640,6 +2712,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    59.5212,
     59.2008,
     58.247,
     58.7916,
@@ -2680,6 +2753,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    54.8131,
     52.8147,
     45.5857,
     51.2424,
@@ -2720,6 +2794,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    59.8012,
     59.3305,
     56.8075,
     58.8803,
@@ -2760,6 +2835,7 @@ window.DATA = {
    "chance": null,
    "majority": null,
    "scores": [
+    49.6292,
     49.4995,
     47.5844,
     49.201,

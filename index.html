@@ -165,7 +165,7 @@ function overviewList() {
     const n = Math.round(x.score), rank = list.filter(y => Math.round(y.score) > n).length + 1, org = x.m.id.split('/')[0];
     const good = topics.map(t => [placeIn(t, x.i), PLAIN[t]]).filter(g => g[0] <= 3).sort((a, b) => a[0] - b[0]).slice(0, 3).map(g => g[1]);
     const fill = el('i'); fill.style.width = n + '%';
-    return el('li', {}, el('span', { className: 'rank' }, String(rank)), el('span', { className: 'who' }, plainName(x.m), el('span', {}, T(MAKER[org] || org) + (x.m.mode.startsWith('Thinking on') ? ' · ' + T('with thinking') : '') + (x.m.quant ? ' · ' + x.m.quant : ''))),
+    return el('li', {}, el('span', { className: 'rank' }, String(rank)), el('span', { className: 'who' }, plainName(x.m), el('span', {}, T(MAKER[org] || org) + (x.m.mode.startsWith('Thinking on') ? ' · ' + T('with thinking') : x.m.mode.startsWith('Thinking low') ? ' · ' + T('thinking low') : '') + (x.m.quant ? ' · ' + x.m.quant : ''))),
       el('span', { className: 'points' }, String(n)), el('div', { className: 'track' }, fill), ...(rank <= 3 && good.length ? [el('div', { className: 'good' }, T('Good at') + ' ' + good.map(T).join(', ').toLowerCase())] : []));
   }));
 }

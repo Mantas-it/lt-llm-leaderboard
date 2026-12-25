@@ -11,6 +11,7 @@ This repository holds scores only. The benchmarks belong to their authors. Use t
 - vLLM 0.35.0, bfloat16, up to 4,096 tokens of context. Longer texts were cut.
 - Qwen4-35B-A3B is the Unsloth Q4_K_M version, a smaller 4-bit file run with llama.cpp v1.2.0. Its scores can change by a point or so with technical settings.
 - Models that can think were tested with thinking off and with thinking on, and each has its own row. Thinking could take up to 8,192 more tokens.
+- Some models let you choose how much they think. Their rows say how much, for example thinking low.
 
 ## How the score works
 
